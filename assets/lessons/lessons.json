@@ -1,0 +1,2079 @@
+{
+ "version": 1,
+ "count": 31,
+ "units": [
+  {
+   "id": "script",
+   "title_en": "The alphabet",
+   "title_ar": "الحروف الهجائية"
+  },
+  {
+   "id": "basics",
+   "title_en": "First words",
+   "title_ar": "كلمات أولى"
+  },
+  {
+   "id": "grammar",
+   "title_en": "Core grammar",
+   "title_ar": "القواعد الأساسية"
+  },
+  {
+   "id": "daily",
+   "title_en": "Daily life",
+   "title_ar": "الحياة اليومية"
+  },
+  {
+   "id": "dialect",
+   "title_en": "Dialects",
+   "title_ar": "اللهجات"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "l01",
+   "unit": "script",
+   "title_en": "Letters 1: alif, bā', tā', thā'",
+   "title_ar": "الحروف 1: ا ب ت ث",
+   "phrases": [
+    {
+     "ar": "بَاب",
+     "tr": "bāb",
+     "en": "door"
+    },
+    {
+     "ar": "تَاج",
+     "tr": "tāj",
+     "en": "crown"
+    },
+    {
+     "ar": "ثَوْب",
+     "tr": "thawb",
+     "en": "robe, garment"
+    },
+    {
+     "ar": "أَب",
+     "tr": "ab",
+     "en": "father"
+    },
+    {
+     "ar": "بَيْت",
+     "tr": "bayt",
+     "en": "house"
+    }
+   ],
+   "grammar": {
+    "point": "Writing direction",
+    "explain": "Arabic is written and read from right to left. The alphabet has 28 letters, and most of them join to the next letter. The letters ب ت ث share one shape and differ only by their dots: one dot below, two dots above, three dots above."
+   },
+   "quiz": [
+    {
+     "q": "Which letter is bā'?",
+     "choices": [
+      "ب",
+      "ت",
+      "ث"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "Which letter has three dots above?",
+     "choices": [
+      "ب",
+      "ث",
+      "ت"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "Which direction is Arabic written?",
+     "choices": [
+      "Left to right",
+      "Top to bottom",
+      "Right to left"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "unit": "script",
+   "title_en": "Letters 2: jīm, ḥā', khā', dāl",
+   "title_ar": "الحروف 2: ج ح خ د",
+   "phrases": [
+    {
+     "ar": "جَمَل",
+     "tr": "jamal",
+     "en": "camel"
+    },
+    {
+     "ar": "حَلِيب",
+     "tr": "ḥalīb",
+     "en": "milk"
+    },
+    {
+     "ar": "خُبْز",
+     "tr": "khubz",
+     "en": "bread"
+    },
+    {
+     "ar": "دَرْس",
+     "tr": "dars",
+     "en": "lesson"
+    },
+    {
+     "ar": "جَدّ",
+     "tr": "jadd",
+     "en": "grandfather"
+    }
+   ],
+   "grammar": {
+    "point": "Three look-alike letters",
+    "explain": "ج ح خ share one shape. ج has a dot inside (j), ح has no dot (a breathy, throaty h), خ has a dot above (like ch in Scottish loch). The letter د does not join to the letter after it."
+   },
+   "quiz": [
+    {
+     "q": "Which letter has a dot inside its curve?",
+     "choices": [
+      "ج",
+      "ح",
+      "خ"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "Which word means bread?",
+     "choices": [
+      "حَلِيب",
+      "خُبْز",
+      "جَمَل"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "Which letter is dāl?",
+     "choices": [
+      "ج",
+      "خ",
+      "د"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "unit": "script",
+   "title_en": "Letters 3: dhāl, rā', zāy, sīn",
+   "title_ar": "الحروف 3: ذ ر ز س",
+   "phrases": [
+    {
+     "ar": "ذَهَب",
+     "tr": "dhahab",
+     "en": "gold"
+    },
+    {
+     "ar": "رَجُل",
+     "tr": "rajul",
+     "en": "man"
+    },
+    {
+     "ar": "زَهْرَة",
+     "tr": "zahra",
+     "en": "flower"
+    },
+    {
+     "ar": "سَمَك",
+     "tr": "samak",
+     "en": "fish"
+    },
+    {
+     "ar": "زَيْت",
+     "tr": "zayt",
+     "en": "oil"
+    }
+   ],
+   "grammar": {
+    "point": "Letters that do not join",
+    "explain": "Six letters join only to the letter before them, never to the one after: ا د ذ ر ز و. After one of them the next letter starts a new shape, even inside a word."
+   },
+   "quiz": [
+    {
+     "q": "Which letter does NOT join to the letter after it?",
+     "choices": [
+      "ر",
+      "ب",
+      "س"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "Which word means fish?",
+     "choices": [
+      "ذَهَب",
+      "سَمَك",
+      "زَيْت"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "Which letter is zāy?",
+     "choices": [
+      "ر",
+      "ذ",
+      "ز"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "unit": "script",
+   "title_en": "Letters 4: shīn, ṣād, ḍād, ṭā'",
+   "title_ar": "الحروف 4: ش ص ض ط",
+   "phrases": [
+    {
+     "ar": "شَمْس",
+     "tr": "shams",
+     "en": "sun"
+    },
+    {
+     "ar": "صَبَاح",
+     "tr": "ṣabāḥ",
+     "en": "morning"
+    },
+    {
+     "ar": "ضَيْف",
+     "tr": "ḍayf",
+     "en": "guest"
+    },
+    {
+     "ar": "طَالِب",
+     "tr": "ṭālib",
+     "en": "student"
+    },
+    {
+     "ar": "طَاوِلَة",
+     "tr": "ṭāwila",
+     "en": "table"
+    }
+   ],
+   "grammar": {
+    "point": "Heavy letters",
+    "explain": "ص ض ط (and ظ) are called emphatic: say them with the back of the tongue raised, so nearby vowels sound deeper. Compare س (sīn) with ص (ṣād). ش has three dots above and sounds like sh."
+   },
+   "quiz": [
+    {
+     "q": "Which letter sounds like English sh?",
+     "choices": [
+      "ش",
+      "س",
+      "ص"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "Which word means table?",
+     "choices": [
+      "شَمْس",
+      "طَاوِلَة",
+      "ضَيْف"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "Which letter is ṣād?",
+     "choices": [
+      "س",
+      "ش",
+      "ص"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "unit": "script",
+   "title_en": "Letters 5: ẓā', ʿayn, ghayn, fā'",
+   "title_ar": "الحروف 5: ظ ع غ ف",
+   "phrases": [
+    {
+     "ar": "ظُهْر",
+     "tr": "ẓuhr",
+     "en": "noon"
+    },
+    {
+     "ar": "عَيْن",
+     "tr": "ʿayn",
+     "en": "eye"
+    },
+    {
+     "ar": "غُرْفَة",
+     "tr": "ghurfa",
+     "en": "room"
+    },
+    {
+     "ar": "فِيل",
+     "tr": "fīl",
+     "en": "elephant"
+    },
+    {
+     "ar": "عَرَبِيّ",
+     "tr": "ʿarabī",
+     "en": "Arabic, Arab"
+    }
+   ],
+   "grammar": {
+    "point": "Two sounds with no English match",
+    "explain": "ع (ʿayn) is a tight, voiced sound made deep in the throat. غ (ghayn) is like a soft gargled r, similar to the French r. Listen to native speakers and copy them."
+   },
+   "quiz": [
+    {
+     "q": "Which letter is ʿayn?",
+     "choices": [
+      "ع",
+      "غ",
+      "ف"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "Which word means room?",
+     "choices": [
+      "عَيْن",
+      "غُرْفَة",
+      "فِيل"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "Which letter is ghayn?",
+     "choices": [
+      "ع",
+      "ظ",
+      "غ"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "unit": "script",
+   "title_en": "Letters 6: qāf, kāf, lām, mīm",
+   "title_ar": "الحروف 6: ق ك ل م",
+   "phrases": [
+    {
+     "ar": "قَلَم",
+     "tr": "qalam",
+     "en": "pen"
+    },
+    {
+     "ar": "كِتَاب",
+     "tr": "kitāb",
+     "en": "book"
+    },
+    {
+     "ar": "لَيْل",
+     "tr": "layl",
+     "en": "night"
+    },
+    {
+     "ar": "مَاء",
+     "tr": "māʾ",
+     "en": "water"
+    },
+    {
+     "ar": "كَلْب",
+     "tr": "kalb",
+     "en": "dog"
+    }
+   ],
+   "grammar": {
+    "point": "Qāf and kāf",
+    "explain": "ق is a deep k made at the back of the throat. ك is the normal k. Dialects pronounce ق differently: a glottal stop in Cairo, a g in the Gulf. In formal Arabic it stays a deep q."
+   },
+   "quiz": [
+    {
+     "q": "Which word means book?",
+     "choices": [
+      "كِتَاب",
+      "قَلَم",
+      "كَلْب"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "Which letter is mīm?",
+     "choices": [
+      "ل",
+      "م",
+      "ق"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "Which word means water?",
+     "choices": [
+      "لَيْل",
+      "قَلَم",
+      "مَاء"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "unit": "script",
+   "title_en": "Letters 7: nūn, hā', wāw, yā'",
+   "title_ar": "الحروف 7: ن ه و ي",
+   "phrases": [
+    {
+     "ar": "نَهْر",
+     "tr": "nahr",
+     "en": "river"
+    },
+    {
+     "ar": "هَدِيَّة",
+     "tr": "hadiyya",
+     "en": "gift"
+    },
+    {
+     "ar": "وَلَد",
+     "tr": "walad",
+     "en": "boy"
+    },
+    {
+     "ar": "يَد",
+     "tr": "yad",
+     "en": "hand"
+    },
+    {
+     "ar": "نُور",
+     "tr": "nūr",
+     "en": "light"
+    }
+   ],
+   "grammar": {
+    "point": "Consonants and long vowels",
+    "explain": "و and ي are consonants (w, y) and also long vowels (ū, ī). ا is the long vowel ā. ه is a light h. With these the alphabet is complete."
+   },
+   "quiz": [
+    {
+     "q": "Which letter is hā'?",
+     "choices": [
+      "ه",
+      "و",
+      "ن"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "Which word means hand?",
+     "choices": [
+      "وَلَد",
+      "يَد",
+      "نَهْر"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "Which letter can be both w and ū?",
+     "choices": [
+      "ن",
+      "ه",
+      "و"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "unit": "script",
+   "title_en": "Short vowels and marks",
+   "title_ar": "الحركات والعلامات",
+   "phrases": [
+    {
+     "ar": "كَتَبَ",
+     "tr": "kataba",
+     "en": "he wrote"
+    },
+    {
+     "ar": "كُتُب",
+     "tr": "kutub",
+     "en": "books"
+    },
+    {
+     "ar": "مَدْرَسَة",
+     "tr": "madrasa",
+     "en": "school"
+    },
+    {
+     "ar": "مُعَلِّم",
+     "tr": "muʿallim",
+     "en": "teacher"
+    },
+    {
+     "ar": "بِنْت",
+     "tr": "bint",
+     "en": "girl"
+    }
+   ],
+   "grammar": {
+    "point": "Fatḥa, kasra, ḍamma",
+    "explain": "Short vowels are small marks: َ fatḥa (a) above the letter, ِ kasra (i) below it, ُ ḍamma (u) above it. ْ sukūn means no vowel. ّ shadda doubles a letter: مُعَلِّم has a doubled lām. Most books and websites leave these marks out."
+   },
+   "quiz": [
+    {
+     "q": "Which mark gives the sound 'i'?",
+     "choices": [
+      "بِ",
+      "بَ",
+      "بُ"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "Which mark doubles a letter?",
+     "choices": [
+      "ْ",
+      "ّ",
+      "َ"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "How is كَتَبَ read?",
+     "choices": [
+      "kutiba",
+      "katbu",
+      "kataba"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "unit": "basics",
+   "title_en": "Greetings",
+   "title_ar": "التحيات",
+   "phrases": [
+    {
+     "ar": "السَّلَامُ عَلَيْكُمْ",
+     "tr": "as-salāmu ʿalaykum",
+     "en": "peace be upon you"
+    },
+    {
+     "ar": "وَعَلَيْكُمُ السَّلَام",
+     "tr": "wa ʿalaykumu s-salām",
+     "en": "and upon you peace (reply)"
+    },
+    {
+     "ar": "صَبَاحُ الخَيْر",
+     "tr": "ṣabāḥ al-khayr",
+     "en": "good morning"
+    },
+    {
+     "ar": "صَبَاحُ النُّور",
+     "tr": "ṣabāḥ an-nūr",
+     "en": "good morning (reply)"
+    },
+    {
+     "ar": "مَسَاءُ الخَيْر",
+     "tr": "masāʾ al-khayr",
+     "en": "good evening"
+    }
+   ],
+   "grammar": {
+    "point": "Greeting and reply",
+    "explain": "Arabic greetings come in pairs: you answer a greeting with a slightly richer one. Salām greets at any time of day. Say ṣabāḥ al-khayr in the morning and answer ṣabāḥ an-nūr."
+   },
+   "quiz": [
+    {
+     "q": "What do you answer to ṣabāḥ al-khayr?",
+     "choices": [
+      "ṣabāḥ an-nūr",
+      "masāʾ al-khayr",
+      "shukran"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does as-salāmu ʿalaykum mean?",
+     "choices": [
+      "good night",
+      "peace be upon you",
+      "how much is it"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does masāʾ al-khayr mean?",
+     "choices": [
+      "good morning",
+      "thank you",
+      "good evening"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "unit": "basics",
+   "title_en": "Polite words",
+   "title_ar": "كلمات المجاملة",
+   "phrases": [
+    {
+     "ar": "شُكْرًا",
+     "tr": "shukran",
+     "en": "thank you"
+    },
+    {
+     "ar": "عَفْوًا",
+     "tr": "ʿafwan",
+     "en": "you are welcome"
+    },
+    {
+     "ar": "مِنْ فَضْلِكَ",
+     "tr": "min faḍlika",
+     "en": "please (to a man)"
+    },
+    {
+     "ar": "نَعَمْ",
+     "tr": "naʿam",
+     "en": "yes"
+    },
+    {
+     "ar": "لَا",
+     "tr": "lā",
+     "en": "no"
+    }
+   ],
+   "grammar": {
+    "point": "Speaking to a man or a woman",
+    "explain": "Arabic changes some words for the person you address. To a man, add -ka (min faḍlika). To a woman, add -ki (min faḍliki). The written form is the same except for the final vowel mark."
+   },
+   "quiz": [
+    {
+     "q": "What does shukran mean?",
+     "choices": [
+      "thank you",
+      "please",
+      "yes"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "How do you say 'please' to a woman?",
+     "choices": [
+      "min faḍlika",
+      "min faḍliki",
+      "min faḍlihi"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does lā mean?",
+     "choices": [
+      "yes",
+      "please",
+      "no"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "unit": "basics",
+   "title_en": "Introducing yourself",
+   "title_ar": "التعريف بالنفس",
+   "phrases": [
+    {
+     "ar": "اِسْمِي سَارَة",
+     "tr": "ismī Sāra",
+     "en": "my name is Sara"
+    },
+    {
+     "ar": "أَنَا مِنْ مِصْر",
+     "tr": "ana min Miṣr",
+     "en": "I am from Egypt"
+    },
+    {
+     "ar": "أَنَا طَالِب",
+     "tr": "ana ṭālib",
+     "en": "I am a student (man)"
+    },
+    {
+     "ar": "أَنَا طَالِبَة",
+     "tr": "ana ṭāliba",
+     "en": "I am a student (woman)"
+    },
+    {
+     "ar": "تَشَرَّفْنَا",
+     "tr": "tasharrafnā",
+     "en": "pleased to meet you"
+    }
+   ],
+   "grammar": {
+    "point": "No 'to be' in the present",
+    "explain": "Arabic has no word for 'am, is, are' in the present. You put two nouns side by side: ana ṭālib, literally 'I student'. The ending -ī means 'my': ism (name), ismī (my name)."
+   },
+   "quiz": [
+    {
+     "q": "How do you say 'I am from Egypt'?",
+     "choices": [
+      "ana min Miṣr",
+      "ismī Miṣr",
+      "ana Miṣr min"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does ṭāliba mean?",
+     "choices": [
+      "a male student",
+      "a female student",
+      "a school"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "Which word means 'my name'?",
+     "choices": [
+      "ana",
+      "min",
+      "ismī"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "unit": "basics",
+   "title_en": "Pronouns",
+   "title_ar": "الضمائر",
+   "phrases": [
+    {
+     "ar": "أَنَا",
+     "tr": "ana",
+     "en": "I"
+    },
+    {
+     "ar": "أَنْتَ",
+     "tr": "anta",
+     "en": "you (man)"
+    },
+    {
+     "ar": "أَنْتِ",
+     "tr": "anti",
+     "en": "you (woman)"
+    },
+    {
+     "ar": "هُوَ",
+     "tr": "huwa",
+     "en": "he"
+    },
+    {
+     "ar": "هِيَ",
+     "tr": "hiya",
+     "en": "she"
+    }
+   ],
+   "grammar": {
+    "point": "Singular pronouns",
+    "explain": "Arabic has separate words for 'you' to a man and to a woman. Plural forms also exist: naḥnu (we), antum (you, men), hum (they, men). The anta/anti difference is only a final vowel."
+   },
+   "quiz": [
+    {
+     "q": "Which pronoun means 'she'?",
+     "choices": [
+      "هِيَ",
+      "هُوَ",
+      "أَنْتِ"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "Which pronoun means 'you' to a woman?",
+     "choices": [
+      "أَنْتَ",
+      "أَنْتِ",
+      "أَنَا"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does ana mean?",
+     "choices": [
+      "he",
+      "we",
+      "I"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "unit": "basics",
+   "title_en": "Numbers 1 to 10",
+   "title_ar": "الأعداد من 1 إلى 10",
+   "phrases": [
+    {
+     "ar": "١ وَاحِد ، ٢ اثْنَان",
+     "tr": "1 wāḥid, 2 ithnān",
+     "en": "one, two"
+    },
+    {
+     "ar": "٣ ثَلَاثَة ، ٤ أَرْبَعَة",
+     "tr": "3 thalātha, 4 arbaʿa",
+     "en": "three, four"
+    },
+    {
+     "ar": "٥ خَمْسَة ، ٦ سِتَّة",
+     "tr": "5 khamsa, 6 sitta",
+     "en": "five, six"
+    },
+    {
+     "ar": "٧ سَبْعَة ، ٨ ثَمَانِيَة",
+     "tr": "7 sabʿa, 8 thamāniya",
+     "en": "seven, eight"
+    },
+    {
+     "ar": "٩ تِسْعَة ، ١٠ عَشَرَة",
+     "tr": "9 tisʿa, 10 ʿashara",
+     "en": "nine, ten"
+    }
+   ],
+   "grammar": {
+    "point": "Arabic numerals",
+    "explain": "The digits used across most Arab countries look like ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩. The Western digits 0-9 are also common, especially in North Africa. Digits are written left to right even inside Arabic text."
+   },
+   "quiz": [
+    {
+     "q": "Which digit is ٥?",
+     "choices": [
+      "5",
+      "6",
+      "4"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does thalātha mean?",
+     "choices": [
+      "four",
+      "three",
+      "two"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "How do you say 'ten'?",
+     "choices": [
+      "tisʿa",
+      "sabʿa",
+      "ʿashara"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "unit": "basics",
+   "title_en": "Family",
+   "title_ar": "العائلة",
+   "phrases": [
+    {
+     "ar": "أَب",
+     "tr": "ab",
+     "en": "father"
+    },
+    {
+     "ar": "أُمّ",
+     "tr": "umm",
+     "en": "mother"
+    },
+    {
+     "ar": "أَخ",
+     "tr": "akh",
+     "en": "brother"
+    },
+    {
+     "ar": "أُخْت",
+     "tr": "ukht",
+     "en": "sister"
+    },
+    {
+     "ar": "هَذِهِ عَائِلَتِي",
+     "tr": "hādhihi ʿāʾilatī",
+     "en": "this is my family"
+    }
+   ],
+   "grammar": {
+    "point": "My family",
+    "explain": "Add -ī to a noun to say 'my': ab (father) becomes abī (my father); umm becomes ummī (my mother); ʿāʾila becomes ʿāʾilatī. Notice the ة of ʿāʾila becomes ت when a suffix follows."
+   },
+   "quiz": [
+    {
+     "q": "What does umm mean?",
+     "choices": [
+      "mother",
+      "sister",
+      "father"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "How do you say 'my brother'?",
+     "choices": [
+      "ukhtī",
+      "akhī",
+      "abī"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does ʿāʾila mean?",
+     "choices": [
+      "house",
+      "friend",
+      "family"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "unit": "grammar",
+   "title_en": "The definite article",
+   "title_ar": "أداة التعريف ال",
+   "phrases": [
+    {
+     "ar": "الكِتَاب",
+     "tr": "al-kitāb",
+     "en": "the book"
+    },
+    {
+     "ar": "البَيْت",
+     "tr": "al-bayt",
+     "en": "the house"
+    },
+    {
+     "ar": "القَمَر",
+     "tr": "al-qamar",
+     "en": "the moon"
+    },
+    {
+     "ar": "الشَّمْس",
+     "tr": "ash-shams",
+     "en": "the sun"
+    },
+    {
+     "ar": "الطَّالِب",
+     "tr": "aṭ-ṭālib",
+     "en": "the student"
+    }
+   ],
+   "grammar": {
+    "point": "al- and sun letters",
+    "explain": "The article is ال (al-) and is written joined to the noun. Before 14 'sun letters' (such as ش ط ت د ر س ن) the l is not pronounced, and the next letter is doubled: ash-shams, not al-shams. Before the other 'moon letters' (such as ب ق ك م) you say al- as written. There is no word for 'a': an indefinite noun has no article."
+   },
+   "quiz": [
+    {
+     "q": "How is الشَّمْس pronounced?",
+     "choices": [
+      "ash-shams",
+      "al-shams",
+      "as-shams"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does al-bayt mean?",
+     "choices": [
+      "a house",
+      "the house",
+      "my house"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "Which word means 'a book' (no article)?",
+     "choices": [
+      "الكِتَاب",
+      "كِتَابِي",
+      "كِتَاب"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "unit": "grammar",
+   "title_en": "Masculine and feminine",
+   "title_ar": "المذكر والمؤنث",
+   "phrases": [
+    {
+     "ar": "مُعَلِّم – مُعَلِّمَة",
+     "tr": "muʿallim – muʿallima",
+     "en": "teacher (m) – teacher (f)"
+    },
+    {
+     "ar": "صَدِيق – صَدِيقَة",
+     "tr": "ṣadīq – ṣadīqa",
+     "en": "friend (m) – friend (f)"
+    },
+    {
+     "ar": "طَالِب – طَالِبَة",
+     "tr": "ṭālib – ṭāliba",
+     "en": "student (m) – student (f)"
+    },
+    {
+     "ar": "مَدِينَة",
+     "tr": "madīna",
+     "en": "city"
+    },
+    {
+     "ar": "سَيَّارَة",
+     "tr": "sayyāra",
+     "en": "car"
+    }
+   ],
+   "grammar": {
+    "point": "Ta marbūṭa",
+    "explain": "Most feminine nouns end in ة (ta marbūṭa), pronounced -a: madīna, sayyāra. Many masculine nouns become feminine by adding it: muʿallim, muʿallima. A few feminine words have no ة, such as umm (mother)."
+   },
+   "quiz": [
+    {
+     "q": "Which ending usually marks feminine?",
+     "choices": [
+      "ة",
+      "ب",
+      "د"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What is the feminine of ṣadīq (friend)?",
+     "choices": [
+      "ṣadīqī",
+      "ṣadīqa",
+      "ṣadīqūn"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does sayyāra mean?",
+     "choices": [
+      "city",
+      "school",
+      "car"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "unit": "grammar",
+   "title_en": "Plurals",
+   "title_ar": "الجمع",
+   "phrases": [
+    {
+     "ar": "كِتَاب – كُتُب",
+     "tr": "kitāb – kutub",
+     "en": "book – books"
+    },
+    {
+     "ar": "مُعَلِّم – مُعَلِّمُونَ",
+     "tr": "muʿallim – muʿallimūn",
+     "en": "teacher – teachers (men)"
+    },
+    {
+     "ar": "طَالِبَة – طَالِبَات",
+     "tr": "ṭāliba – ṭālibāt",
+     "en": "student – students (women)"
+    },
+    {
+     "ar": "وَلَد – أَوْلَاد",
+     "tr": "walad – awlād",
+     "en": "boy – boys"
+    },
+    {
+     "ar": "بَيْت – بُيُوت",
+     "tr": "bayt – buyūt",
+     "en": "house – houses"
+    }
+   ],
+   "grammar": {
+    "point": "Three kinds of plural",
+    "explain": "Sound masculine plural: add -ūn (or -īn). Sound feminine plural: drop ة and add -āt. Broken plural: the word's inside changes (kitāb, kutub) and must be learned word by word. Most non-human plurals are treated as feminine singular."
+   },
+   "quiz": [
+    {
+     "q": "What is the plural of ṭāliba?",
+     "choices": [
+      "ṭālibāt",
+      "ṭālibūn",
+      "ṭālibāt-ūn"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What is the plural of kitāb?",
+     "choices": [
+      "kitābāt",
+      "kutub",
+      "kitābūn"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "Which plural is 'broken'?",
+     "choices": [
+      "muʿallimūn",
+      "ṭālibāt",
+      "buyūt"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "unit": "grammar",
+   "title_en": "Adjectives",
+   "title_ar": "الصفات",
+   "phrases": [
+    {
+     "ar": "بَيْت كَبِير",
+     "tr": "bayt kabīr",
+     "en": "a big house"
+    },
+    {
+     "ar": "سَيَّارَة كَبِيرَة",
+     "tr": "sayyāra kabīra",
+     "en": "a big car"
+    },
+    {
+     "ar": "طَالِب جَدِيد",
+     "tr": "ṭālib jadīd",
+     "en": "a new student"
+    },
+    {
+     "ar": "مَدِينَة جَمِيلَة",
+     "tr": "madīna jamīla",
+     "en": "a beautiful city"
+    },
+    {
+     "ar": "الكِتَاب الصَّغِير",
+     "tr": "al-kitāb aṣ-ṣaghīr",
+     "en": "the small book"
+    }
+   ],
+   "grammar": {
+    "point": "Adjective after the noun",
+    "explain": "The adjective follows the noun and agrees with it in gender and definiteness: bayt kabīr (indefinite), al-bayt al-kabīr (definite, both get al-). A feminine noun takes a feminine adjective: madīna jamīla."
+   },
+   "quiz": [
+    {
+     "q": "How do you say 'a beautiful city'?",
+     "choices": [
+      "madīna jamīla",
+      "jamīl madīna",
+      "al-madīna jamīl"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "Where does the adjective go?",
+     "choices": [
+      "before the noun",
+      "after the noun",
+      "at the end of the sentence"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does ṣaghīr mean?",
+     "choices": [
+      "big",
+      "new",
+      "small"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "unit": "grammar",
+   "title_en": "Possession: iḍāfa",
+   "title_ar": "الإضافة",
+   "phrases": [
+    {
+     "ar": "كِتَابُ الطَّالِب",
+     "tr": "kitābu ṭ-ṭālib",
+     "en": "the student's book"
+    },
+    {
+     "ar": "بَيْتُ المُعَلِّم",
+     "tr": "baytu l-muʿallim",
+     "en": "the teacher's house"
+    },
+    {
+     "ar": "بَابُ البَيْت",
+     "tr": "bābu l-bayt",
+     "en": "the door of the house"
+    },
+    {
+     "ar": "مِفْتَاحُ السَّيَّارَة",
+     "tr": "miftāḥu s-sayyāra",
+     "en": "the car key"
+    },
+    {
+     "ar": "اِسْمُ المَدِينَة",
+     "tr": "ismu l-madīna",
+     "en": "the name of the city"
+    }
+   ],
+   "grammar": {
+    "point": "Noun + noun",
+    "explain": "To say 'X of Y', put two nouns together: the first has no ال, the second is definite. kitāb + aṭ-ṭālib gives kitābu ṭ-ṭālib, 'the student's book'. The first noun is never given al-."
+   },
+   "quiz": [
+    {
+     "q": "Which is correct for 'the door of the house'?",
+     "choices": [
+      "bābu l-bayt",
+      "al-bābu l-bayt",
+      "bāb bayt al"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does miftāḥ mean?",
+     "choices": [
+      "door",
+      "key",
+      "car"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does kitābu ṭ-ṭālib mean?",
+     "choices": [
+      "the book student",
+      "a student book",
+      "the student's book"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "unit": "grammar",
+   "title_en": "This and that",
+   "title_ar": "أسماء الإشارة",
+   "phrases": [
+    {
+     "ar": "هَذَا كِتَاب",
+     "tr": "hādhā kitāb",
+     "en": "this is a book"
+    },
+    {
+     "ar": "هَذِهِ سَيَّارَة",
+     "tr": "hādhihi sayyāra",
+     "en": "this is a car"
+    },
+    {
+     "ar": "ذَلِكَ بَيْت",
+     "tr": "dhālika bayt",
+     "en": "that is a house"
+    },
+    {
+     "ar": "تِلْكَ مَدِينَة",
+     "tr": "tilka madīna",
+     "en": "that is a city"
+    },
+    {
+     "ar": "مَا هَذَا؟",
+     "tr": "mā hādhā?",
+     "en": "what is this?"
+    }
+   ],
+   "grammar": {
+    "point": "Masculine and feminine",
+    "explain": "Use hādhā for masculine things and hādhihi for feminine ones. For 'that': dhālika (m) and tilka (f). With al- on the noun, the meaning changes from a sentence to a phrase: hādhā al-kitāb means 'this book'."
+   },
+   "quiz": [
+    {
+     "q": "Which word means 'this' for a feminine noun?",
+     "choices": [
+      "hādhihi",
+      "hādhā",
+      "dhālika"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does dhālika mean?",
+     "choices": [
+      "this (f)",
+      "that (m)",
+      "what"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "How do you ask 'What is this?'",
+     "choices": [
+      "hādhā mā?",
+      "ayna hādhā?",
+      "mā hādhā?"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "unit": "grammar",
+   "title_en": "Prepositions",
+   "title_ar": "حروف الجر",
+   "phrases": [
+    {
+     "ar": "فِي البَيْت",
+     "tr": "fī l-bayt",
+     "en": "in the house"
+    },
+    {
+     "ar": "مِنْ مِصْر",
+     "tr": "min Miṣr",
+     "en": "from Egypt"
+    },
+    {
+     "ar": "إِلَى المَدْرَسَة",
+     "tr": "ilā l-madrasa",
+     "en": "to the school"
+    },
+    {
+     "ar": "عَلَى الطَّاوِلَة",
+     "tr": "ʿalā ṭ-ṭāwila",
+     "en": "on the table"
+    },
+    {
+     "ar": "مَعَ صَدِيقِي",
+     "tr": "maʿa ṣadīqī",
+     "en": "with my friend"
+    }
+   ],
+   "grammar": {
+    "point": "Short words, big use",
+    "explain": "Common prepositions are fī (in), min (from), ilā (to), ʿalā (on), maʿa (with). A noun after a preposition takes the genitive case, normally shown by a final -i that spoken Arabic often drops."
+   },
+   "quiz": [
+    {
+     "q": "What does ʿalā mean?",
+     "choices": [
+      "on",
+      "in",
+      "with"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "How do you say 'to the school'?",
+     "choices": [
+      "min al-madrasa",
+      "ilā l-madrasa",
+      "fī al-madrasa"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does maʿa mean?",
+     "choices": [
+      "from",
+      "to",
+      "with"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "unit": "grammar",
+   "title_en": "Present tense",
+   "title_ar": "المضارع",
+   "phrases": [
+    {
+     "ar": "أَكْتُبُ",
+     "tr": "aktubu",
+     "en": "I write"
+    },
+    {
+     "ar": "تَكْتُبُ",
+     "tr": "taktubu",
+     "en": "you write (m)"
+    },
+    {
+     "ar": "يَكْتُبُ",
+     "tr": "yaktubu",
+     "en": "he writes"
+    },
+    {
+     "ar": "تَكْتُبُ",
+     "tr": "taktubu",
+     "en": "she writes"
+    },
+    {
+     "ar": "نَكْتُبُ",
+     "tr": "naktubu",
+     "en": "we write"
+    }
+   ],
+   "grammar": {
+    "point": "Prefixes",
+    "explain": "The present tense adds a prefix to the verb stem: أ (a-) for I, ت (ta-) for you, ي (ya-) for he, ن (na-) for we. Here the stem is -ktub-. Taktubu means both 'you write' and 'she writes'. Context tells you which."
+   },
+   "quiz": [
+    {
+     "q": "Which prefix means 'he'?",
+     "choices": [
+      "ya-",
+      "ta-",
+      "na-"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does naktubu mean?",
+     "choices": [
+      "I write",
+      "we write",
+      "he writes"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does aktubu mean?",
+     "choices": [
+      "you write",
+      "she writes",
+      "I write"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "unit": "grammar",
+   "title_en": "Past tense",
+   "title_ar": "الماضي",
+   "phrases": [
+    {
+     "ar": "كَتَبْتُ",
+     "tr": "katabtu",
+     "en": "I wrote"
+    },
+    {
+     "ar": "كَتَبْتَ",
+     "tr": "katabta",
+     "en": "you wrote (m)"
+    },
+    {
+     "ar": "كَتَبَ",
+     "tr": "kataba",
+     "en": "he wrote"
+    },
+    {
+     "ar": "كَتَبَتْ",
+     "tr": "katabat",
+     "en": "she wrote"
+    },
+    {
+     "ar": "كَتَبْنَا",
+     "tr": "katabnā",
+     "en": "we wrote"
+    }
+   ],
+   "grammar": {
+    "point": "Suffixes",
+    "explain": "The past tense adds suffixes to the stem katab-: -tu (I), -ta (you, m), none (he), -at (she), -nā (we). The 'he' form, kataba, is the dictionary form of the verb."
+   },
+   "quiz": [
+    {
+     "q": "Which ending means 'I'?",
+     "choices": [
+      "-tu",
+      "-ta",
+      "-nā"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does katabnā mean?",
+     "choices": [
+      "I wrote",
+      "we wrote",
+      "she wrote"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does kataba mean?",
+     "choices": [
+      "he writes",
+      "I wrote",
+      "he wrote"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "unit": "grammar",
+   "title_en": "Questions and 'not'",
+   "title_ar": "الأسئلة والنفي",
+   "phrases": [
+    {
+     "ar": "مَا اسْمُكَ؟",
+     "tr": "mā ismuka?",
+     "en": "what is your name?"
+    },
+    {
+     "ar": "أَيْنَ البَيْت؟",
+     "tr": "ayna l-bayt?",
+     "en": "where is the house?"
+    },
+    {
+     "ar": "مَتَى؟",
+     "tr": "matā?",
+     "en": "when?"
+    },
+    {
+     "ar": "لَا أَعْرِف",
+     "tr": "lā aʿrif",
+     "en": "I do not know"
+    },
+    {
+     "ar": "لَسْتُ طَالِبًا",
+     "tr": "lastu ṭāliban",
+     "en": "I am not a student"
+    }
+   ],
+   "grammar": {
+    "point": "Question words and negation",
+    "explain": "Question words: mā (what), ayna (where), matā (when), kayfa (how), limādhā (why), kam (how many). Put lā before a present-tense verb to negate it: lā aʿrif. Use laysa (lastu, laysa...) to negate 'is/am/are' sentences."
+   },
+   "quiz": [
+    {
+     "q": "What does ayna mean?",
+     "choices": [
+      "where",
+      "when",
+      "what"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "How do you say 'I do not know'?",
+     "choices": [
+      "aʿrif lā",
+      "lā aʿrif",
+      "laysa aʿrif"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does matā mean?",
+     "choices": [
+      "why",
+      "how",
+      "when"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "unit": "daily",
+   "title_en": "Food and drink",
+   "title_ar": "الطعام والشراب",
+   "phrases": [
+    {
+     "ar": "أُرِيدُ مَاء",
+     "tr": "urīdu māʾ",
+     "en": "I want water"
+    },
+    {
+     "ar": "أُرِيدُ قَهْوَة",
+     "tr": "urīdu qahwa",
+     "en": "I want coffee"
+    },
+    {
+     "ar": "الخُبْز وَالجُبْن",
+     "tr": "al-khubz wa-l-jubn",
+     "en": "bread and cheese"
+    },
+    {
+     "ar": "هَذَا لَذِيذ",
+     "tr": "hādhā ladhīdh",
+     "en": "this is delicious"
+    },
+    {
+     "ar": "الحِسَاب مِنْ فَضْلِك",
+     "tr": "al-ḥisāb min faḍlik",
+     "en": "the bill, please"
+    }
+   ],
+   "grammar": {
+    "point": "Wanting things",
+    "explain": "Say urīdu + noun for 'I want': urīdu qahwa. The word wa- means 'and' and is written joined to the next word: wa-l-jubn, 'and the cheese'."
+   },
+   "quiz": [
+    {
+     "q": "What does urīdu mean?",
+     "choices": [
+      "I want",
+      "I drink",
+      "I like"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does wa- mean?",
+     "choices": [
+      "with",
+      "and",
+      "from"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does ladhīdh mean?",
+     "choices": [
+      "expensive",
+      "hot",
+      "delicious"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l26",
+   "unit": "daily",
+   "title_en": "Shopping",
+   "title_ar": "التسوق",
+   "phrases": [
+    {
+     "ar": "بِكَم هَذَا؟",
+     "tr": "bikam hādhā?",
+     "en": "how much is this?"
+    },
+    {
+     "ar": "هَذَا غَالٍ",
+     "tr": "hādhā ghālin",
+     "en": "this is expensive"
+    },
+    {
+     "ar": "هَلْ عِنْدَكَ أَرْخَص؟",
+     "tr": "hal ʿindaka arkhaṣ?",
+     "en": "do you have a cheaper one?"
+    },
+    {
+     "ar": "أُرِيدُ هَذَا",
+     "tr": "urīdu hādhā",
+     "en": "I want this"
+    },
+    {
+     "ar": "هَلْ تَقْبَلُونَ بِطَاقَة؟",
+     "tr": "hal taqbalūna biṭāqa?",
+     "en": "do you accept cards?"
+    }
+   ],
+   "grammar": {
+    "point": "Yes-no questions with hal",
+    "explain": "Put hal at the start of a sentence to turn it into a yes-no question: hal ʿindaka...? 'do you have...?'. The word ʿinda + pronoun is how Arabic says 'have': ʿindī (I have), ʿindaka (you have, m)."
+   },
+   "quiz": [
+    {
+     "q": "What does bikam mean?",
+     "choices": [
+      "how much",
+      "how many",
+      "where"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does hal do?",
+     "choices": [
+      "means 'and'",
+      "starts a yes-no question",
+      "means 'not'"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does ghālin mean?",
+     "choices": [
+      "cheap",
+      "small",
+      "expensive"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "unit": "daily",
+   "title_en": "Days and time",
+   "title_ar": "الأيام والوقت",
+   "phrases": [
+    {
+     "ar": "اليَوْم الِاثْنَيْن",
+     "tr": "al-yawm al-ithnayn",
+     "en": "today is Monday"
+    },
+    {
+     "ar": "غَدًا الثُّلَاثَاء",
+     "tr": "ghadan ath-thulāthāʾ",
+     "en": "tomorrow is Tuesday"
+    },
+    {
+     "ar": "الجُمُعَة",
+     "tr": "al-jumuʿa",
+     "en": "Friday"
+    },
+    {
+     "ar": "كَمِ السَّاعَة؟",
+     "tr": "kami s-sāʿa?",
+     "en": "what time is it?"
+    },
+    {
+     "ar": "السَّاعَة الوَاحِدَة",
+     "tr": "as-sāʿa al-wāḥida",
+     "en": "it is one o'clock"
+    }
+   ],
+   "grammar": {
+    "point": "Names of days",
+    "explain": "The week: al-aḥad (Sunday), al-ithnayn (Monday), ath-thulāthāʾ (Tuesday), al-arbiʿāʾ (Wednesday), al-khamīs (Thursday), al-jumuʿa (Friday), as-sabt (Saturday). Friday is the main prayer day, and many Arab countries have a weekend around it."
+   },
+   "quiz": [
+    {
+     "q": "Which day is al-jumuʿa?",
+     "choices": [
+      "Friday",
+      "Monday",
+      "Sunday"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does ghadan mean?",
+     "choices": [
+      "today",
+      "tomorrow",
+      "yesterday"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "How do you ask the time?",
+     "choices": [
+      "matā s-sāʿa?",
+      "ayna s-sāʿa?",
+      "kami s-sāʿa?"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l28",
+   "unit": "daily",
+   "title_en": "Directions",
+   "title_ar": "الاتجاهات",
+   "phrases": [
+    {
+     "ar": "أَيْنَ المَحَطَّة؟",
+     "tr": "ayna l-maḥaṭṭa?",
+     "en": "where is the station?"
+    },
+    {
+     "ar": "يَمِين",
+     "tr": "yamīn",
+     "en": "right"
+    },
+    {
+     "ar": "يَسَار",
+     "tr": "yasār",
+     "en": "left"
+    },
+    {
+     "ar": "إِلَى الأَمَام",
+     "tr": "ilā l-amām",
+     "en": "straight ahead"
+    },
+    {
+     "ar": "قَرِيب مِنْ هُنَا",
+     "tr": "qarīb min hunā",
+     "en": "near here"
+    }
+   ],
+   "grammar": {
+    "point": "Getting around",
+    "explain": "Use ayna + place to ask where something is. Direction words: yamīn (right), yasār (left), ilā l-amām (straight ahead). Add ilā or ʿalā to say 'to the right': ilā l-yamīn."
+   },
+   "quiz": [
+    {
+     "q": "What does yasār mean?",
+     "choices": [
+      "left",
+      "right",
+      "straight"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does qarīb mean?",
+     "choices": [
+      "far",
+      "near",
+      "here"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "How do you ask 'Where is the station?'",
+     "choices": [
+      "matā l-maḥaṭṭa?",
+      "mā l-maḥaṭṭa?",
+      "ayna l-maḥaṭṭa?"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l29",
+   "unit": "dialect",
+   "title_en": "Egyptian Arabic",
+   "title_ar": "العامية المصرية",
+   "phrases": [
+    {
+     "ar": "إِزَّيَّك؟",
+     "tr": "izzayyak?",
+     "en": "how are you? (to a man)"
+    },
+    {
+     "ar": "أَنَا كُوَيِّس",
+     "tr": "ana kuwayyis",
+     "en": "I am fine"
+    },
+    {
+     "ar": "دِلْوَقْتِي",
+     "tr": "dilwaʾti",
+     "en": "now"
+    },
+    {
+     "ar": "مَعْلِش",
+     "tr": "maʿlesh",
+     "en": "sorry, never mind"
+    },
+    {
+     "ar": "يَلَّا",
+     "tr": "yalla",
+     "en": "let's go"
+    }
+   ],
+   "grammar": {
+    "point": "Dialect, not formal Arabic",
+    "explain": "Everyday speech differs from the formal Arabic (Modern Standard Arabic) you see in books and news. Egyptian Arabic is widely understood because of film and TV. Dialect words are rarely written in formal texts."
+   },
+   "quiz": [
+    {
+     "q": "What does yalla mean?",
+     "choices": [
+      "let's go",
+      "thank you",
+      "good night"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does dilwaʾti mean?",
+     "choices": [
+      "later",
+      "now",
+      "yesterday"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does ana kuwayyis mean?",
+     "choices": [
+      "I am hungry",
+      "I am tired",
+      "I am fine"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "unit": "dialect",
+   "title_en": "Gulf Arabic",
+   "title_ar": "اللهجة الخليجية",
+   "phrases": [
+    {
+     "ar": "شْلُونَك؟",
+     "tr": "shlōnak?",
+     "en": "how are you? (to a man)"
+    },
+    {
+     "ar": "هَلَا",
+     "tr": "hala",
+     "en": "hello"
+    },
+    {
+     "ar": "زَيْن",
+     "tr": "zayn",
+     "en": "good, fine"
+    },
+    {
+     "ar": "وَيْن",
+     "tr": "wayn",
+     "en": "where"
+    },
+    {
+     "ar": "إِنْ شَاءَ اللّٰه",
+     "tr": "in shāʾ Allāh",
+     "en": "God willing"
+    }
+   ],
+   "grammar": {
+    "point": "Gulf phrases",
+    "explain": "Gulf Arabic (Kuwait, Saudi Arabia, Qatar, UAE and others) has its own greetings. In shāʾ Allāh is used across the Arabic-speaking world for plans. Dialect spelling varies, so treat these spellings as a guide."
+   },
+   "quiz": [
+    {
+     "q": "What does hala mean?",
+     "choices": [
+      "hello",
+      "goodbye",
+      "sorry"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does zayn mean?",
+     "choices": [
+      "bad",
+      "good, fine",
+      "far"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does wayn mean?",
+     "choices": [
+      "when",
+      "who",
+      "where"
+     ],
+     "ans": 2
+    }
+   ]
+  },
+  {
+   "id": "l31",
+   "unit": "dialect",
+   "title_en": "Formal Arabic and dialects",
+   "title_ar": "الفصحى واللهجات",
+   "phrases": [
+    {
+     "ar": "كَيْفَ حَالُكَ؟",
+     "tr": "kayfa ḥāluka?",
+     "en": "how are you? (formal)"
+    },
+    {
+     "ar": "مَاذَا تُرِيد؟",
+     "tr": "mādhā turīd?",
+     "en": "what do you want? (formal)"
+    },
+    {
+     "ar": "مَا فِي مُشْكِلَة",
+     "tr": "mā fī mushkila",
+     "en": "no problem (spoken)"
+    },
+    {
+     "ar": "لَا بَأْس",
+     "tr": "lā baʾs",
+     "en": "never mind, fine"
+    },
+    {
+     "ar": "شُكْرًا جَزِيلًا",
+     "tr": "shukran jazīlan",
+     "en": "thank you very much"
+    }
+   ],
+   "grammar": {
+    "point": "Which Arabic should I learn first?",
+    "explain": "Start with the formal Arabic taught in this course: it is understood everywhere and is the language of writing and news. Then add one dialect for speaking, chosen by where you will use it. Spoken dialects can differ a lot between regions."
+   },
+   "quiz": [
+    {
+     "q": "What is formal Arabic good for?",
+     "choices": [
+      "reading, writing and news",
+      "only talking with friends",
+      "only cooking recipes"
+     ],
+     "ans": 0
+    },
+    {
+     "q": "What does shukran jazīlan mean?",
+     "choices": [
+      "you are welcome",
+      "thank you very much",
+      "good morning"
+     ],
+     "ans": 1
+    },
+    {
+     "q": "What does kayfa ḥāluka mean?",
+     "choices": [
+      "where are you?",
+      "who are you?",
+      "how are you?"
+     ],
+     "ans": 2
+    }
+   ]
+  }
+ ]
+}
