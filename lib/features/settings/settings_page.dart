@@ -10,6 +10,7 @@ import '../../core/billing/billing.dart';
 import '../../core/l10n/strings.dart';
 import '../paywall/paywall_page.dart';
 import '../../core/state/app_state.dart';
+import 'reminder_tile.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -32,6 +33,7 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const ReminderTile(),
           Card(
             child: Column(
               children: [

@@ -13,6 +13,7 @@ import 'features/home/home_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'features/paywall/paywall_page.dart';
 import 'features/lesson/lesson_page.dart';
+import 'features/review/review_page.dart';
 import 'features/saved/saved_page.dart';
 import 'features/settings/settings_page.dart';
 
@@ -37,6 +38,7 @@ final _router = GoRouter(
       path: '/lesson',
       builder: (_, state) => LessonPage(lesson: state.extra as Lesson),
     ),
+    GoRoute(path: '/review', builder: (_, _) => const ReviewPage()),
     GoRoute(
       path: '/onboarding',
       builder: (_, _) => const OnboardingPage(),

@@ -6,6 +6,7 @@ import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/lesson.dart';
+import '../../core/review/review_store.dart';
 import '../../core/state/app_state.dart';
 import '../paywall/paywall_page.dart';
 
@@ -263,10 +264,14 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               ),
               onPressed: answered
                   ? null
-                  : () => setState(() {
-                      _picked = i;
-                      if (i == q.ans) _correct++;
-                    }),
+                  : () {
+                      setState(() {
+                        _picked = i;
+                        if (i == q.ans) _correct++;
+                      });
+                      ReviewStore.record(ref.read(prefsProvider), lesson.id,
+                          _qi, i == q.ans);
+                    },
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(

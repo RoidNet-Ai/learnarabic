@@ -8,6 +8,7 @@ import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/lesson.dart';
 import '../../core/state/app_state.dart';
+import '../review/review_card.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -41,6 +42,8 @@ class HomePage extends ConsumerWidget {
                       .tr('streakDays', {'n': '${progress.streakDays}'})),
                 ),
             ]),
+            const SizedBox(height: 8),
+            const ReviewCard(),
             const SizedBox(height: 4),
             Text(
                 context.tr('homeOfBank', {'total': '${course.lessons.length}'}),
