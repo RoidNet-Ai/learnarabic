@@ -40,6 +40,8 @@ class Strings {
       'langSystem': 'Device language',
       // home
       'homeGreeting': 'What will you learn today?',
+      'homeContinue': 'Continue learning',
+      'homeLessonsDone': '{done} of {total} lessons done',
       'homeOfBank': '{total} lessons from the alphabet to everyday Arabic',
       'lessonDone': 'Done',
       'quizScore': 'Quiz: {n}/3',
@@ -144,6 +146,8 @@ class Strings {
       'settingsLanguage': 'اللغة',
       'langSystem': 'لغة الجهاز',
       'homeGreeting': 'ماذا ستتعلّم اليوم؟',
+      'homeContinue': 'تابع التعلّم',
+      'homeLessonsDone': 'أنجزت {done} من {total} درسًا',
       'homeOfBank': '{total} درسًا من الحروف إلى العربية اليومية',
       'lessonDone': 'مكتمل',
       'quizScore': 'الاختبار: {n}/3',

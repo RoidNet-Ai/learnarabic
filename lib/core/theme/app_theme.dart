@@ -44,6 +44,9 @@ class AppTheme {
       brightness: brightness,
     );
     return ThemeData(
+      scaffoldBackgroundColor: brightness == Brightness.light
+          ? const Color(0xFFF6F2FA)
+          : null,
       fontFamily: 'Fira Sans',
       fontFamilyFallback: const ['Almarai'],
       useMaterial3: true,
