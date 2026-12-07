@@ -25,6 +25,6 @@ class AppConfig {
 
   // Brand color (seed for the Material 3 scheme): energetic orange,
   // paired with blue accents in the theme.
-  static const int seedColorValue = 0xFF00695C;
+  static const int seedColorValue = 0xFF6A1B9A;
   static const int accentColorValue = 0xFFB8860B;
 }

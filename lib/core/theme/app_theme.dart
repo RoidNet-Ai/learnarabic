@@ -44,6 +44,8 @@ class AppTheme {
       brightness: brightness,
     );
     return ThemeData(
+      fontFamily: 'Fira Sans',
+      fontFamilyFallback: const ['Almarai'],
       useMaterial3: true,
       colorScheme: scheme,
       cardTheme: CardThemeData(
