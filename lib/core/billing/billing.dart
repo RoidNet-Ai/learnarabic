@@ -26,7 +26,7 @@ class BillingConfig {
     return defaultTargetPlatform == TargetPlatform.iOS ? iosKey : androidKey;
   }
 
-  /// Store product ids follow com.roidnet.petpoison.`<product>`. Matching is done
+  /// Store product ids follow com.roidnet.learnarabic.`<product>`. Matching is done
   /// with "contains" because Google appends the base plan to subscription ids.
   static const String monthly = 'pro_monthly';
   static const String yearly = 'pro_yearly';
