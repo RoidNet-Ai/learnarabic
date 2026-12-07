@@ -20,17 +20,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<void> _loadFonts() async {
   Future<ByteData> b(String path) =>
       Future.value(File(path).readAsBytesSync().buffer.asByteData());
-  final roboto = FontLoader('Roboto')
-    ..addFont(b('test/fonts/Roboto-Regular.ttf'))
-    ..addFont(b('test/fonts/Roboto-Medium.ttf'))
-    ..addFont(b('test/fonts/Roboto-Bold.ttf'));
-  await roboto.load();
-  final deva = FontLoader('NotoAr')
-    ..addFont(b('test/fonts/NotoNaskhArabic-Regular.ttf'))
-    ..addFont(b('test/fonts/NotoNaskhArabic-Bold.ttf'));
-  await deva.load();
-  final ns = FontLoader('NotoSansL')..addFont(b('test/fonts/NotoSans-Regular.ttf'));
-  await ns.load();
+  final fira = FontLoader('Fira Sans')
+    ..addFont(b('assets/fonts/firasans/FiraSans-Regular.ttf'))
+    ..addFont(b('assets/fonts/firasans/FiraSans-Bold.ttf'));
+  await fira.load();
+  final alm = FontLoader('Almarai')
+    ..addFont(b('assets/fonts/almarai/Almarai-Regular.ttf'))
+    ..addFont(b('assets/fonts/almarai/Almarai-Bold.ttf'))
+    ..addFont(b('assets/fonts/almarai/Almarai-ExtraBold.ttf'));
+  await alm.load();
   final icons = File(
       '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
   if (icons.existsSync()) {
@@ -39,9 +37,6 @@ Future<void> _loadFonts() async {
     await l.load();
   }
 }
-
-ThemeData _withDeva(ThemeData t) => t.copyWith(
-    textTheme: t.textTheme.apply(fontFamilyFallback: const ['NotoSansL', 'NotoAr']));
 
 String _lang = 'ar';
 
@@ -58,7 +53,7 @@ Future<void> _pumpScreen(
       overrides: [prefsProvider.overrideWithValue(prefs)],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: _withDeva(AppTheme.build(Brightness.light)),
+        theme: AppTheme.build(Brightness.light),
         locale: Locale(_lang),
         supportedLocales: const [Locale('en'), Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -114,21 +109,37 @@ void main() {
     await _pumpScreen(tester, const HomePage(), prefs);
     await _pumpScreen(tester, const HomePage(), prefs);
 
+    final l01 = lessons.firstWhere((s) => s.id == 'l01');
+    final l20 = lessons.firstWhere((s) => s.id == 'l20');
+    Future<void> scroll(double dy) async {
+      await tester.fling(find.byType(ListView).first, Offset(0, -dy), 10000);
+      await tester.pumpAndSettle();
+    }
+
     for (final lang in ['ar', 'en']) {
       _lang = lang;
       await _pumpScreen(tester, const HomePage(), prefs);
       await shot('01_home');
+      await _pumpScreen(tester, LessonPage(lesson: l01), prefs);
+      await shot('02_letters');
       await _pumpScreen(tester, LessonPage(lesson: yusuf), prefs);
-      await shot('02_lesson');
-      // quiz first question
+      await shot('03_greetings');
+      await _pumpScreen(tester, LessonPage(lesson: yusuf), prefs);
+      await scroll(700);
+      await shot('04_greetings_more');
+      await _pumpScreen(tester, LessonPage(lesson: l20), prefs);
+      await shot('05_grammar_lesson');
+      await _pumpScreen(tester, LessonPage(lesson: l20), prefs);
+      await scroll(900);
+      await shot('06_grammar_note');
       await _pumpScreen(tester, LessonPage(lesson: yusuf), prefs);
       await tester.fling(find.byType(ListView), const Offset(0, -5000), 10000);
       await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.quiz_outlined));
       await tester.pumpAndSettle();
-      await shot('03_quiz');
+      await shot('07_quiz');
       await _pumpScreen(tester, const SettingsPage(), prefs);
-      await shot('04_settings');
+      await shot('08_settings');
     }
   });
 }
