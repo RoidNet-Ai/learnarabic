@@ -382,7 +382,7 @@
     },
     {
      "ar": "مَاء",
-     "tr": "māʾ",
+     "tr": "mā’",
      "en": "water"
     },
     {
@@ -585,7 +585,7 @@
     },
     {
      "ar": "مَسَاءُ الخَيْر",
-     "tr": "masāʾ al-khayr",
+     "tr": "masā’ al-khayr",
      "en": "good evening"
     }
    ],
@@ -598,7 +598,7 @@
      "q": "What do you answer to ṣabāḥ al-khayr?",
      "choices": [
       "ṣabāḥ an-nūr",
-      "masāʾ al-khayr",
+      "masā’ al-khayr",
       "shukran"
      ],
      "ans": 0
@@ -613,7 +613,7 @@
      "ans": 1
     },
     {
-     "q": "What does masāʾ al-khayr mean?",
+     "q": "What does masā’ al-khayr mean?",
      "choices": [
       "good morning",
       "thank you",
@@ -915,13 +915,13 @@
     },
     {
      "ar": "هَذِهِ عَائِلَتِي",
-     "tr": "hādhihi ʿāʾilatī",
+     "tr": "hādhihi ʿā’ilatī",
      "en": "this is my family"
     }
    ],
    "grammar": {
     "point": "My family",
-    "explain": "Add -ī to a noun to say 'my': ab (father) becomes abī (my father); umm becomes ummī (my mother); ʿāʾila becomes ʿāʾilatī. Notice the ة of ʿāʾila becomes ت when a suffix follows."
+    "explain": "Add -ī to a noun to say 'my': ab (father) becomes abī (my father); umm becomes ummī (my mother); ʿā’ila becomes ʿā’ilatī. Notice the ة of ʿā’ila becomes ت when a suffix follows."
    },
    "quiz": [
     {
@@ -943,7 +943,7 @@
      "ans": 1
     },
     {
-     "q": "What does ʿāʾila mean?",
+     "q": "What does ʿā’ila mean?",
      "choices": [
       "house",
       "friend",
@@ -1621,7 +1621,7 @@
    "phrases": [
     {
      "ar": "أُرِيدُ مَاء",
-     "tr": "urīdu māʾ",
+     "tr": "urīdu mā’",
      "en": "I want water"
     },
     {
@@ -1758,7 +1758,7 @@
     },
     {
      "ar": "غَدًا الثُّلَاثَاء",
-     "tr": "ghadan ath-thulāthāʾ",
+     "tr": "ghadan ath-thulāthā’",
      "en": "tomorrow is Tuesday"
     },
     {
@@ -1779,7 +1779,7 @@
    ],
    "grammar": {
     "point": "Names of days",
-    "explain": "The week: al-aḥad (Sunday), al-ithnayn (Monday), ath-thulāthāʾ (Tuesday), al-arbiʿāʾ (Wednesday), al-khamīs (Thursday), al-jumuʿa (Friday), as-sabt (Saturday). Friday is the main prayer day, and many Arab countries have a weekend around it."
+    "explain": "The week: al-aḥad (Sunday), al-ithnayn (Monday), ath-thulāthā’ (Tuesday), al-arbiʿā’ (Wednesday), al-khamīs (Thursday), al-jumuʿa (Friday), as-sabt (Saturday). Friday is the main prayer day, and many Arab countries have a weekend around it."
    },
    "quiz": [
     {
@@ -1895,7 +1895,7 @@
     },
     {
      "ar": "دِلْوَقْتِي",
-     "tr": "dilwaʾti",
+     "tr": "dilwa’ti",
      "en": "now"
     },
     {
@@ -1924,7 +1924,7 @@
      "ans": 0
     },
     {
-     "q": "What does dilwaʾti mean?",
+     "q": "What does dilwa’ti mean?",
      "choices": [
       "later",
       "now",
@@ -1971,13 +1971,13 @@
     },
     {
      "ar": "إِنْ شَاءَ اللّٰه",
-     "tr": "in shāʾ Allāh",
+     "tr": "in shā’ Allāh",
      "en": "God willing"
     }
    ],
    "grammar": {
     "point": "Gulf phrases",
-    "explain": "Gulf Arabic (Kuwait, Saudi Arabia, Qatar, UAE and others) has its own greetings. In shāʾ Allāh is used across the Arabic-speaking world for plans. Dialect spelling varies, so treat these spellings as a guide."
+    "explain": "Gulf Arabic (Kuwait, Saudi Arabia, Qatar, UAE and others) has its own greetings. In shā’ Allāh is used across the Arabic-speaking world for plans. Dialect spelling varies, so treat these spellings as a guide."
    },
    "quiz": [
     {
@@ -2032,7 +2032,7 @@
     },
     {
      "ar": "لَا بَأْس",
-     "tr": "lā baʾs",
+     "tr": "lā ba’s",
      "en": "never mind, fine"
     },
     {
