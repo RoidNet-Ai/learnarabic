@@ -124,7 +124,7 @@ class Strings {
       'plan_lifetime': 'Lifetime',
     },
     'ar': {
-      'appName': 'تعلّم العربية',
+      'appName': 'تعلم العربية',
       'tabHome': 'الدروس',
       'tabSaved': 'المحفوظة',
       'tabSettings': 'الإعدادات',
