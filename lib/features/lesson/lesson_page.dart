@@ -1,3 +1,4 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/lesson.dart';
 import '../../core/review/review_store.dart';
 import '../../core/state/app_state.dart';
+import '../../core/ads/fullscreen_ads.dart';
 import '../paywall/paywall_page.dart';
 
 class LessonPage extends ConsumerStatefulWidget {
@@ -20,6 +22,53 @@ class LessonPage extends ConsumerStatefulWidget {
 
 class _LessonPageState extends ConsumerState<LessonPage> {
   int _qi = -1; // -1 = lesson; 0..n-1 = quiz index; n = result
+  bool _interShown = false;
+  Set<String> _adUnlocked = {};
+
+  static const _adUnlockDayKey = 'la_ad_unlock_day';
+  static const _adUnlockIdsKey = 'la_ad_unlock_ids';
+
+  String _today() {
+    final n = DateTime.now();
+    return '${n.year}-${n.month}-${n.day}';
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    FullScreenAds.preloadInterstitial();
+    SharedPreferences.getInstance().then((prefs) {
+      if (!mounted) return;
+      if (prefs.getString(_adUnlockDayKey) == _today()) {
+        setState(() =>
+            _adUnlocked = (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet());
+      }
+    });
+  }
+
+  Future<void> _adUnlock() async {
+    final prefs = await SharedPreferences.getInstance();
+    final ids = prefs.getString(_adUnlockDayKey) == _today()
+        ? (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet()
+        : <String>{};
+    ids.add(lesson.id);
+    await prefs.setString(_adUnlockDayKey, _today());
+    await prefs.setStringList(_adUnlockIdsKey, ids.toList());
+  }
+
+  Future<void> _watchAdToUnlock() async {
+    // Strictly opt-in: unlock only on the SDK reward callback.
+    final shown = await FullScreenAds.showRewarded(onEarned: _adUnlock);
+    if (!mounted) return;
+    if (!shown) {
+      context.push('/paywall',
+          extra: const PaywallArgs(source: PaywallSource.limit));
+      return;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    setState(() =>
+        _adUnlocked = (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet());
+  }
   int _correct = 0;
   int? _picked;
   bool _recorded = false;
@@ -31,7 +80,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
     final all = ref.watch(courseProvider).value?.lessons ?? const <Lesson>[];
     final free = lesson.index < AppConfig.freeLessons;
     final billing = ref.watch(billingProvider);
-    final locked = billing.gating && !free;
+    final locked = billing.gating && !free && !_adUnlocked.contains(lesson.id);
 
     return Scaffold(
       appBar: AppBar(title: Text(lesson.title(Localizations.localeOf(context).languageCode))),
@@ -57,6 +106,11 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                         extra: const PaywallArgs(source: PaywallSource.limit),
                       ),
                       child: Text(context.tr('viewPro')),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton(
+                      onPressed: _watchAdToUnlock,
+                      child: Text(context.tr('watchAdUnlock')),
                     ),
                   ],
                 ),
@@ -182,6 +236,13 @@ class _LessonPageState extends ConsumerState<LessonPage> {
   Widget _quiz(BuildContext context) {
     final strings = Strings.of(context);
     if (_qi >= lesson.quiz.length) {
+      if (!_interShown) {
+        _interShown = true;
+        // Natural break: the lesson quiz is finished, result is on screen.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          FullScreenAds.maybeShowInterstitial();
+        });
+      }
       final good = _correct == lesson.quiz.length;
       if (!_recorded) {
         _recorded = true;

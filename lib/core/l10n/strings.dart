@@ -62,6 +62,7 @@ class Strings {
       'lockedTitle': 'Pro lesson',
       'lockedBody': 'The first 10 lessons are free. Unlock all 31 lessons with Pro.',
       'viewPro': 'Unlock all lessons',
+      'watchAdUnlock': 'Watch an ad to open this lesson today',
       'freeTag': 'Free',
       // saved
       'savedEmpty': 'No saved lessons yet. Tap the bookmark on any lesson to keep it here.',
@@ -176,6 +177,7 @@ class Strings {
       'lockedTitle': 'درس Pro',
       'lockedBody': 'أول 10 دروس مجانية. افتح الدروس الـ 31 كلها مع Pro.',
       'viewPro': 'افتح كل الدروس',
+      'watchAdUnlock': 'شاهد إعلاناً لفتح هذا الدرس اليوم',
       'freeTag': 'مجاني',
       'savedEmpty': 'لا توجد دروس محفوظة بعد. اضغط على علامة الحفظ في أي درس لتجدها هنا.',
       'reviewTitle': 'مراجعة الأسئلة الخاطئة',
