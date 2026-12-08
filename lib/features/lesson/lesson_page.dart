@@ -1,3 +1,4 @@
+import '../../core/ads/native_ad_card.dart';
 import '../../core/tts/speak.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -349,6 +350,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               ),
             ),
           ),
+        const NativeAdCard(),
         if (answered)
           FilledButton(
             onPressed: () => setState(() {

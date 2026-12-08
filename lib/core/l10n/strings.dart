@@ -84,6 +84,7 @@ class Strings {
       'reminderDenied': 'Notifications are not allowed, so the reminder stays off.',
       // disclaimer
       'disclaimerTitle': 'Before we start',
+      'adLabel': 'Ad',
       'listen': 'Listen',
       'ttsUnavailable': 'No Arabic voice found on this device. Install an Arabic text-to-speech voice in the system settings to hear pronunciation.',
       'disclaimerBody': 'This app teaches Modern Standard Arabic to English speakers with 31 original lessons written for RoidNet. Every lesson has Arabic phrases with short vowels, a Latin transliteration and an English meaning, a grammar note and a 3-question quiz. Lesson text is in English; app screens are in English and Arabic.\n\nThe speaker button reads phrases with the device Arabic text-to-speech voice, which can mispronounce words; transliteration is only an aid. Listen to native speakers every day and practise speaking out loud. Two lessons give short notes on Egyptian and Gulf speech; spoken dialects vary a lot between regions.\n\nQuiz results are for self-assessment only. The app is not affiliated with any exam body.',
@@ -199,6 +200,7 @@ class Strings {
       'reminderChannel': 'تذكيرات الدراسة',
       'reminderDenied': 'الإشعارات غير مسموحة، لذلك يبقى التذكير متوقفًا.',
       'disclaimerTitle': 'قبل أن نبدأ',
+      'adLabel': 'إعلان',
       'listen': 'استمع',
       'ttsUnavailable': 'لم يُعثر على صوت عربي على هذا الجهاز. ثبّت صوت تحويل النص إلى كلام بالعربية من إعدادات النظام لسماع النطق.',
       'disclaimerBody': 'يعلّم هذا التطبيق العربية الفصحى المعاصرة لمتحدثي الإنجليزية بـ 31 درسًا أصليًا كتبها RoidNet. في كل درس عبارات عربية بالحركات مع نقل حرفي لاتيني ومعنى بالإنجليزية، وملاحظة نحوية، واختبار من 3 أسئلة. نص الدروس بالإنجليزية، وشاشات التطبيق بالإنجليزية والعربية.\n\nيقرأ زر السماع العبارات بصوت تحويل النص إلى كلام العربي على الجهاز وقد يخطئ في النطق، والنقل الحرفي وسيلة مساعدة فقط. استمع إلى متحدثين أصليين كل يوم وتدرّب على الكلام بصوت عالٍ. في درسين ملاحظات قصيرة عن اللهجتين المصرية والخليجية، وتختلف اللهجات المحكية كثيرًا من منطقة إلى أخرى.\n\nنتائج الاختبارات للتقييم الذاتي فقط. التطبيق غير تابع لأي جهة امتحانات.',
