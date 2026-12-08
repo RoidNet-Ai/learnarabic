@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
+import '../../widgets/back_scope.dart';
 
 class OnboardingPage extends ConsumerWidget {
   const OnboardingPage({super.key});
@@ -12,7 +13,9 @@ class OnboardingPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
     final theme = Theme.of(context);
-    return Scaffold(
+    return BackScope(
+      message: context.tr('pressBackAgain'),
+      child: Scaffold(
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(24),
@@ -52,6 +55,7 @@ class OnboardingPage extends ConsumerWidget {
           ],
         ),
       ),
+    ),
     );
   }
 
