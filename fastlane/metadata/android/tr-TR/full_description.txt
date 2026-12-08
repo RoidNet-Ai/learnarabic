@@ -9,3 +9,7 @@ Alfabeden günlük konuşma kalıplarına götüren 31 çevrimdışı ders; her 
 - İnternet olmadan çalışır, hesap yok
 
 Ücretsiz kullanım mümkündür. Pro: tüm reklamları kaldır ve tüm içeriğin kilidini aç.
+
+Uygulamada reklamlar bulunur (Google AdMob); reklamlar cihazınızın reklam kimliğini kullanabilir. Herhangi bir satın alma tüm reklamları kaldırır.
+
+Pro abonelikleri (aylık veya yıllık) yenilenme tarihinden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir; Google Play abonelikleri bölümünden yönetilebilir veya iptal edilebilir. Tek seferlik ömür boyu Pro satın alma seçeneği de vardır.
