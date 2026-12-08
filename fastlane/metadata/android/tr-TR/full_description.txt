@@ -10,6 +10,8 @@ Alfabeden günlük konuşma kalıplarına götüren 31 çevrimdışı ders; her 
 
 Not: Ders anlatımı İngilizce'dir; uygulama arayüzü İngilizce ve Arapça destekler.
 
+- İsteğe bağlı: kilitli bir dersi açmak için kısa bir reklam izle
+
 Ücretsiz: ilk 10 ders. Pro: tüm dersler. Her ücretli plan tüm reklamları kaldırır.
 
 Uygulamada reklamlar bulunur (Google AdMob); reklamlar cihazınızın reklam kimliğini kullanabilir. Herhangi bir satın alma tüm reklamları kaldırır.

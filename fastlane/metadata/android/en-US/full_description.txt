@@ -8,6 +8,8 @@ Learn Arabic from zero, in short lessons.
 - Quizzes and progress tracking
 - Works offline, no account
 
+- Optional: watch a short ad to open a locked lesson
+
 Free: the first 10 lessons. Pro: all lessons. Any paid plan removes all ads.
 
 Contains ads (Google AdMob), which may use your device advertising ID. Any purchase removes all ads.
