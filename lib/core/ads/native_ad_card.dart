@@ -32,10 +32,25 @@ class _NativeAdCardState extends ConsumerState<NativeAdCard> {
     if (_requested ||
         _isTest ||
         ref.read(billingProvider).pro ||
-        !AdConfig.hasNative ||
-        !AdConfig.adsReady.value) {
+        !AdConfig.hasNative) {
       return;
     }
+    if (AdConfig.adsReady.value) {
+      _loadAd();
+    } else {
+      // SDK not initialized yet (consent/init still running): wait for it.
+      AdConfig.adsReady.addListener(_onReady);
+    }
+  }
+
+  void _onReady() {
+    if (AdConfig.adsReady.value) {
+      AdConfig.adsReady.removeListener(_onReady);
+      if (mounted && !_requested) _loadAd();
+    }
+  }
+
+  void _loadAd() {
     _requested = true;
     _ad = NativeAd(
       adUnitId: AdConfig.nativeUnitId,
@@ -57,6 +72,7 @@ class _NativeAdCardState extends ConsumerState<NativeAdCard> {
 
   @override
   void dispose() {
+    AdConfig.adsReady.removeListener(_onReady);
     _ad?.dispose();
     super.dispose();
   }
