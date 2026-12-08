@@ -1,3 +1,4 @@
+import '../../core/tts/speak.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -138,17 +139,22 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      p.ar,
-                      textDirection: TextDirection.rtl,
-                      textAlign: TextAlign.right,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        height: 1.8,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          p.ar,
+                          textDirection: TextDirection.rtl,
+                          textAlign: TextAlign.right,
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            height: 1.8,
+                          ),
+                        ),
                       ),
-                    ),
+                      SpeakPhraseButton(text: p.ar),
+                    ],
                   ),
                   Text(
                     p.tr,

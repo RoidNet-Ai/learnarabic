@@ -40,16 +40,26 @@ Future<void> main() async {
   if (AppConfig.adsEnabled && !kIsWeb) {
     // Ask for consent where required (EEA/UK), then start the ads SDK.
     // Never block app start on it.
+    Future<void> startAdsWhenAllowed() async {
+      // canRequestAds() reflects the UMP state, so this stays policy-safe:
+      // it only starts the SDK when consent is not required or was given.
+      if (await ConsentInformation.instance.canRequestAds()) {
+        await MobileAds.instance.initialize();
+        AdConfig.adsReady.value = true;
+      }
+    }
+
     ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
       () async {
         await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
-        if (await ConsentInformation.instance.canRequestAds()) {
-          await MobileAds.instance.initialize();
-          AdConfig.adsReady.value = true;
-        }
+        await startAdsWhenAllowed();
       },
-      (_) {},
+      (_) {
+        // Consent-info failure (e.g. fresh AdMob app with no UMP message
+        // published yet) must not silently kill ads: start when allowed.
+        startAdsWhenAllowed();
+      },
     );
   }
 
