@@ -2,11 +2,13 @@ Arapça'yı sıfırdan, kısa derslerle öğren.
 
 Alfabeden günlük konuşma kalıplarına götüren 31 çevrimdışı ders; her dersin ardından gramer notları ve testler.
 
-- Alfabe, sesler ve yazı
+- Alfabe ve sesler
 - Günlük kalıplar ve kelimeler
-- Sade Türkçe ile anlatılan gramer
+- İngilizce anlatılan gramer notları
 - Testler ve ilerleme takibi
 - İnternet olmadan çalışır, hesap yok
+
+Not: Ders anlatımı İngilizce'dir; uygulama arayüzü İngilizce ve Arapça destekler.
 
 Ücretsiz: ilk 10 ders. Pro: tüm dersler. Her ücretli plan tüm reklamları kaldırır.
 
