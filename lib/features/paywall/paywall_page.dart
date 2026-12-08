@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../../core/billing/billing.dart';
+import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 
@@ -133,23 +134,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
               const SizedBox(height: 6),
               Text(context.tr('paywallSub'), style: theme.textTheme.bodyMedium),
               const SizedBox(height: 16),
-              for (final k in [
-                'paywallB1',
-                'paywallB2',
-                'paywallB3',
-                'paywallB4',
-              ])
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
-                    children: [
-                      Icon(Icons.check_circle,
-                          color: theme.colorScheme.primary, size: 20),
-                      const SizedBox(width: 10),
-                      Expanded(child: Text(context.tr(k))),
-                    ],
-                  ),
-                ),
+              const _CompareTable(),
               const SizedBox(height: 16),
               if (pk.isEmpty)
                 Padding(
@@ -312,4 +297,93 @@ class _FrtState extends ConsumerState<FirstResultPaywallTrigger> {
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+
+/// Free vs Pro, so the user sees exactly what the paid plan changes.
+class _CompareTable extends StatelessWidget {
+  const _CompareTable();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final small =
+        theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w800);
+    final rows = <(IconData, String, String, String)>[
+      (
+        Icons.menu_book_rounded,
+        context.tr('pwRowLessons'),
+        context.tr('pwLFree', {'n': '${AppConfig.freeLessons}'}),
+        context.tr('pwLPro')
+      ),
+      (
+        Icons.block_rounded,
+        context.tr('pwRowAds'),
+        context.tr('pwAFree'),
+        context.tr('pwAPro')
+      ),
+    ];
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+        child: Column(
+          children: [
+            Row(children: [
+              const Expanded(flex: 5, child: SizedBox()),
+              Expanded(
+                  flex: 3,
+                  child: Center(
+                      child: Text(context.tr('pwColFree'), style: small))),
+              Expanded(
+                flex: 3,
+                child: Center(
+                  child: Text(context.tr('pwColPro'),
+                      style: small?.copyWith(color: scheme.primary)),
+                ),
+              ),
+            ]),
+            const Divider(height: 16),
+            for (final r in rows)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(children: [
+                  Expanded(
+                    flex: 5,
+                    child: Row(children: [
+                      Icon(r.$1, size: 18, color: scheme.primary),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(r.$2,
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w700)),
+                      ),
+                    ]),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Center(
+                      child: Text(r.$3,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Center(
+                      child: Text(r.$4,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                              color: scheme.primary)),
+                    ),
+                  ),
+                ]),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }
