@@ -34,9 +34,16 @@ final _router = GoRouter(
         ]),
       ],
     ),
+    // The lesson page needs the Lesson it was pushed with. A route can be
+    // re-resolved without it - a restore after the app was killed, a deep link,
+    // or a shell rebuild - and an unchecked cast then throws while the page
+    // builds, which is the grey screen. Send the user back to the lesson list
+    // instead of painting a broken page.
     GoRoute(
       path: '/lesson',
-      builder: (_, state) => LessonPage(lesson: state.extra as Lesson),
+      builder: (_, state) => state.extra is Lesson
+          ? LessonPage(lesson: state.extra! as Lesson)
+          : const HomePage(),
     ),
     GoRoute(path: '/review', builder: (_, _) => const ReviewPage()),
     GoRoute(
