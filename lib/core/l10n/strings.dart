@@ -66,7 +66,14 @@ class Strings {
     'streakDays': {
       'n': ['يوم واحد متتالٍ', 'يومان متتاليان', 'N أيام متتالية', 'N يومًا متتاليًا', 'يومين متتاليين']
     },
+    'homeLessonsDone': {'done': lesson, 'total': lesson},
+    'homeOfBank': {'total': lesson},
+    'reviewCardTitle': {'n': question},
+    'quizResult': {'n': answer},
   };
+  static const List<String> lesson = ['درس واحد', 'درسان', 'N دروس', 'N درسًا', 'درسين'];
+  static const List<String> question = ['سؤال واحد', 'سؤالان', 'N أسئلة', 'N سؤالًا', 'سؤالين'];
+  static const List<String> answer = ['إجابة واحدة', 'إجابتان', 'N إجابات', 'N إجابة', 'إجابتين'];
 
   static const Map<String, Map<String, String>> _table = {
     'en': {
@@ -214,8 +221,8 @@ class Strings {
       'langSystem': 'لغة الجهاز',
       'homeGreeting': 'ماذا ستتعلّم اليوم؟',
       'homeContinue': 'تابع التعلّم',
-      'homeLessonsDone': 'أنجزت {done} من {total} درسًا',
-      'homeOfBank': '{total} درسًا من الحروف إلى العربية اليومية',
+      'homeLessonsDone': 'أنجزت {done} من {total}',
+      'homeOfBank': '{total} من الحروف إلى العربية اليومية',
       'lessonDone': 'مكتمل',
       'quizScore': 'الاختبار: {n}/3',
       'quizStart': 'اختبار الدرس',
@@ -239,7 +246,7 @@ class Strings {
       'freeTag': 'مجاني',
       'savedEmpty': 'لا توجد دروس محفوظة بعد. اضغط على علامة الحفظ في أي درس لتجدها هنا.',
       'reviewTitle': 'مراجعة الأسئلة الخاطئة',
-      'reviewCardTitle': 'المراجعة: {n} مستحقة اليوم',
+      'reviewCardTitle': 'المراجعة اليوم: {n}',
       'answersNone': 'لا توجد إجابات مسجلة بعد. ابدأ باختبار درس.',
       'answersTally': '{c} من {t} إجابة صحيحة حتى الآن (على هذا الجهاز فقط).',
       'reviewStart': 'راجع {n} مستحقة اليوم',
