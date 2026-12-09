@@ -22,64 +22,74 @@ class HomePage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('appName'))),
-      bottomNavigationBar: billing.gating ? const BannerAdBar() : null,
-      body: courseAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('$e')),
-        data: (course) => ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    context.tr('homeGreeting'),
-                    style: Theme.of(context).textTheme.titleLarge,
+      body: Column(
+        children: [
+          Expanded(
+            child: courseAsync.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Center(child: Text('$e')),
+              data: (course) => ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          context.tr('homeGreeting'),
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ),
+                      if (progress.streakDays > 0)
+                        Chip(
+                          avatar: const Icon(
+                            Icons.local_fire_department,
+                            color: Colors.deepOrange,
+                            size: 18,
+                          ),
+                          label: Text(
+                            context.tr('streakDays', {
+                              'n': '${progress.streakDays}',
+                            }),
+                          ),
+                        ),
+                    ],
                   ),
-                ),
-                if (progress.streakDays > 0)
-                  Chip(
-                    avatar: const Icon(
-                      Icons.local_fire_department,
-                      color: Colors.deepOrange,
-                      size: 18,
+                  const SizedBox(height: 4),
+                  _Hero(course: course, progress: progress, billing: billing),
+                  const SizedBox(height: 12),
+                  const ReviewCard(),
+                  const SizedBox(height: 4),
+                  for (final unit in course.units) ...[
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16, bottom: 4),
+                      child: Text(
+                        hi ? unit.titleAr : unit.titleEn,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                      ),
                     ),
-                    label: Text(
-                      context.tr('streakDays', {'n': '${progress.streakDays}'}),
+                    for (final l in course.lessonsOf(unit.id)) ...[
+                      _LessonTile(lesson: l),
+                      const SizedBox(height: 6),
+                    ],
+                  ],
+                  if (billing.gating)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: Text(
+                        context.tr('customAppPitch'),
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
-            const SizedBox(height: 4),
-            _Hero(course: course, progress: progress, billing: billing),
-            const SizedBox(height: 12),
-            const ReviewCard(),
-            const SizedBox(height: 4),
-            for (final unit in course.units) ...[
-              Padding(
-                padding: const EdgeInsets.only(top: 16, bottom: 4),
-                child: Text(
-                  hi ? unit.titleAr : unit.titleEn,
-                  style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(color: Theme.of(context).colorScheme.primary),
-                ),
-              ),
-              for (final l in course.lessonsOf(unit.id)) ...[
-                _LessonTile(lesson: l),
-                const SizedBox(height: 6),
-              ],
-            ],
-            if (billing.gating)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(
-                  context.tr('customAppPitch'),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-          ],
-        ),
+          ),
+          if (billing.gating) const BannerAdBar(),
+        ],
       ),
     );
   }
