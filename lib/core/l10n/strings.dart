@@ -159,6 +159,9 @@ class Strings {
       'plan_monthly': 'Monthly',
       'plan_yearly': 'Yearly',
       'plan_lifetime': 'Lifetime',
+      'plan_pro_monthly': 'Monthly',
+      'plan_pro_yearly': 'Yearly',
+      'plan_pro_lifetime': 'Lifetime',
     },
     'ar': {
       'appName': 'تعلم العربية',
@@ -273,6 +276,9 @@ class Strings {
       'plan_monthly': 'شهري',
       'plan_yearly': 'سنوي',
       'plan_lifetime': 'مدى الحياة',
+      'plan_pro_monthly': 'شهري',
+      'plan_pro_yearly': 'سنوي',
+      'plan_pro_lifetime': 'مدى الحياة',
     },
   };
 }
