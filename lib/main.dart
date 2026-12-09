@@ -40,12 +40,35 @@ Future<void> main() async {
   if (AppConfig.adsEnabled && !kIsWeb) {
     // Ask for consent where required (EEA/UK), then start the ads SDK.
     // Never block app start on it.
-    Future<void> startAdsWhenAllowed() async {
+    Future<void> startAdsWhenAllowed([int attempt = 0]) async {
+      if (AdConfig.adsReady.value) return;
       // canRequestAds() reflects the UMP state, so this stays policy-safe:
       // it only starts the SDK when consent is not required or was given.
-      if (await ConsentInformation.instance.canRequestAds()) {
+      // A single false here used to leave the app with no ads for the whole
+      // session, so re-check and retry with backoff instead of checking once.
+      var allowed = false;
+      try {
+        allowed = await ConsentInformation.instance.canRequestAds();
+      } catch (_) {
+        // Treat an SDK error as "not yet": the retry below covers it.
+      }
+      if (!allowed) {
+        if (attempt < 4) {
+          await Future<void>.delayed(Duration(seconds: 3 * (attempt + 1)));
+          return startAdsWhenAllowed(attempt + 1);
+        }
+        debugPrint('Ads: consent not granted after ${attempt + 1} checks');
+        return;
+      }
+      try {
         await MobileAds.instance.initialize();
         AdConfig.adsReady.value = true;
+      } catch (e) {
+        debugPrint('MobileAds init failed: $e');
+        if (attempt < 4) {
+          await Future<void>.delayed(Duration(seconds: 3 * (attempt + 1)));
+          return startAdsWhenAllowed(attempt + 1);
+        }
       }
     }
 
