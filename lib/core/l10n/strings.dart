@@ -17,13 +17,18 @@ class Strings {
       final forms = formMap == null ? null : formMap[k];
       final n = forms == null ? null : int.tryParse(v);
       if (forms != null && n != null) {
-        final f = n == 1
+        var f = n == 1
             ? forms[0]
             : n == 2
                 ? forms[1]
                 : (n >= 3 && n <= 10)
                     ? forms[2]
                     : forms[3];
+        if (n == 2 &&
+            forms.length > 4 &&
+            _arObliqueContext(value, '{$k}')) {
+          f = forms[4];
+        }
         value = value.replaceAll('{$k}', f.replaceAll('N', '$n'));
       } else {
         value = value.replaceAll('{$k}', v);
@@ -32,10 +37,32 @@ class Strings {
     return value;
   }
 
-  /// Arabic count phrases per key+arg: [one, two, few (3-10), many (11+)].
+  /// Arabic prepositions and construct (idafa) heads that put a following
+  /// dual into the oblique form (في يومين / سلسلة يومين / مراجعة سؤالين,
+  /// not يومان/سؤالان).
+  static const Set<String> _arPrepositions = {
+    'في', 'من', 'إلى', 'الى', 'على', 'عن', 'ب', 'ل', 'خلال', 'نحو', 'مع',
+    'حتى', 'مذ', 'منذ', 'بعد', 'قبل', 'بين', 'لدى', 'ضمن',
+    // construct (idafa) heads also govern the genitive: سلسلة يومين
+    'سلسلة', 'مراجعة',
+  };
+
+  /// True when [placeholder] in [value] directly follows an Arabic
+  /// preposition, so a dual count form must use its oblique variant.
+  static bool _arObliqueContext(String value, String placeholder) {
+    final i = value.indexOf(placeholder);
+    if (i <= 0) return false;
+    final before = value.substring(0, i).trimRight();
+    final sp = before.lastIndexOf(' ');
+    final word = sp < 0 ? before : before.substring(sp + 1);
+    return _arPrepositions.contains(word);
+  }
+
+  /// Arabic count phrases per key+arg: [one, two, few (3-10), many (11+),
+  /// oblique two].
   static const Map<String, Map<String, List<String>>> _arCountForms = {
     'streakDays': {
-      'n': ['يوم واحد متتالٍ', 'يومان متتاليان', 'N أيام متتالية', 'N يومًا متتاليًا']
+      'n': ['يوم واحد متتالٍ', 'يومان متتاليان', 'N أيام متتالية', 'N يومًا متتاليًا', 'يومين متتاليين']
     },
   };
 
