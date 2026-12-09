@@ -183,7 +183,37 @@ void main() {
     }
 
     final sp = await SharedPreferences.getInstance();
-    await sp.setString('learnarabic_progress_v1', jsonEncode({'onboarded': true, 'disclaimerAccepted': true, 'welcomeShown': true, 'firstPaywallShown': true, 'resultPaywallShown': true}));
+    // Fixture: a plausible used device, for screenshots only. Never runs in a real install.
+    final _now = DateTime.now();
+    final _todayN = DateTime.utc(_now.year, _now.month, _now.day).millisecondsSinceEpoch ~/ 86400000;
+    final _day = '${_now.year}-${_now.month.toString().padLeft(2, '0')}-${_now.day.toString().padLeft(2, '0')}';
+    await sp.setString('learnarabic_progress_v1', jsonEncode({
+      'themeCode': 'system',
+      'localeCode': 'system',
+      'onboarded': true,
+      'disclaimerAccepted': true,
+      'firstPaywallShown': true,
+      'resultPaywallShown': true,
+      'welcomeShown': true,
+      'testWindow': '',
+      'showPron': true,
+      'streakDays': 12,
+      'lastActiveDay': _day,
+      'doneIds': ['l01', 'l02', 'l03', 'l04', 'l05', 'l06', 'l07', 'l08', 'l09', 'l10', 'l11', 'l12'],
+      'quizBest': {'l01': 10, 'l02': 9, 'l03': 8, 'l04': 10, 'l05': 7, 'l06': 9, 'l07': 10, 'l08': 8},
+      'savedIds': ['l03', 'l07', 'l15', 'l21'],
+    }));
+    await sp.setInt('answers_total_v1', 148);
+    await sp.setInt('answers_correct_v1', 131);
+    await sp.setString('leitner_v1', jsonEncode({
+      'l02:3': [1, _todayN - 2],
+      'l05:1': [2, _todayN - 1],
+      'l06:4': [1, _todayN - 2],
+      'l09:2': [3, _todayN - 3],
+      'l11:0': [1, _todayN - 4],
+      'l12:5': [2, _todayN - 5],
+      'l08:1': [1, _todayN - 6],
+    }));
     await Future.any([app.main(), Future<void>.delayed(const Duration(seconds: 45))]);
     await pumpFor(t, 7000);
 
