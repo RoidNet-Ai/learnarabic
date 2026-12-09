@@ -12,9 +12,32 @@ class Strings {
   String t(String key, [Map<String, String> args = const {}]) {
     var value =
         (_table[code] ?? _table['en']!)[key] ?? _table['en']![key] ?? key;
-    args.forEach((k, v) => value = value.replaceAll('{$k}', v));
+    args.forEach((k, v) {
+      final formMap = code == 'ar' ? _arCountForms[key] : null;
+      final forms = formMap == null ? null : formMap[k];
+      final n = forms == null ? null : int.tryParse(v);
+      if (forms != null && n != null) {
+        final f = n == 1
+            ? forms[0]
+            : n == 2
+                ? forms[1]
+                : (n >= 3 && n <= 10)
+                    ? forms[2]
+                    : forms[3];
+        value = value.replaceAll('{$k}', f.replaceAll('N', '$n'));
+      } else {
+        value = value.replaceAll('{$k}', v);
+      }
+    });
     return value;
   }
+
+  /// Arabic count phrases per key+arg: [one, two, few (3-10), many (11+)].
+  static const Map<String, Map<String, List<String>>> _arCountForms = {
+    'streakDays': {
+      'n': ['يوم واحد متتالٍ', 'يومان متتاليان', 'N أيام متتالية', 'N يومًا متتاليًا']
+    },
+  };
 
   static const Map<String, Map<String, String>> _table = {
     'en': {
@@ -165,7 +188,7 @@ class Strings {
       'quizScore': 'الاختبار: {n}/3',
       'quizStart': 'اختبار الدرس',
       'lessonN': 'الدرس {n}',
-      'streakDays': 'سلسلة {n} يوم',
+      'streakDays': 'سلسلة: {n}',
       'phrasesTitle': 'العبارات',
       'pronShow': 'إظهار النطق',
       'pronHide': 'إخفاء النطق',
