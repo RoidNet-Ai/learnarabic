@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../core/ads/banner_ad_bar.dart';
+import '../../core/ads/fullscreen_ads.dart';
 import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
@@ -154,6 +157,12 @@ class _LessonTile extends ConsumerWidget {
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (locked)
+              IconButton(
+                icon: const Icon(Icons.ondemand_video_rounded, size: 22),
+                tooltip: context.tr('watchAdUnlock'),
+                onPressed: () => _watchToUnlock(context),
+              ),
             if (locked) const Icon(Icons.lock_outline),
             IconButton(
               icon: Icon(
@@ -169,6 +178,30 @@ class _LessonTile extends ConsumerWidget {
         onTap: () => context.push('/lesson', extra: lesson),
       ),
     );
+  }
+
+  /// One rewarded video opens this lesson for the rest of the day, from the
+  /// list, so a user who never opens a locked lesson still sees the option.
+  /// The same prefs keys the lesson screen reads, so the unlock is shared.
+  Future<void> _watchToUnlock(BuildContext context) async {
+    var earned = false;
+    final shown = await FullScreenAds.showRewarded(onEarned: () => earned = true);
+    if (!context.mounted) return;
+    if (!shown || !earned) {
+      context.push('/paywall');
+      return;
+    }
+    final n = DateTime.now();
+    final today = '${n.year}-${n.month}-${n.day}';
+    final prefs = await SharedPreferences.getInstance();
+    final ids = prefs.getString('la_ad_unlock_day') == today
+        ? (prefs.getStringList('la_ad_unlock_ids') ?? const []).toSet()
+        : <String>{};
+    ids.add(lesson.id);
+    await prefs.setString('la_ad_unlock_day', today);
+    await prefs.setStringList('la_ad_unlock_ids', ids.toList());
+    if (!context.mounted) return;
+    context.push('/lesson', extra: lesson);
   }
 }
 
