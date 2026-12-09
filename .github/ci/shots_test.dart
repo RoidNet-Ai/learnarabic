@@ -197,14 +197,17 @@ void main() {
       'welcomeShown': true,
       'testWindow': '',
       'showPron': true,
-      'streakDays': 12,
+      'streakDays': 16,
       'lastActiveDay': _day,
-      'doneIds': ['l01', 'l02', 'l03', 'l04', 'l05', 'l06', 'l07', 'l08', 'l09', 'l10', 'l11', 'l12'],
-      'quizBest': {'l01': 10, 'l02': 9, 'l03': 8, 'l04': 10, 'l05': 7, 'l06': 9, 'l07': 10, 'l08': 8},
+      'doneIds': ['l01', 'l02', 'l03', 'l04', 'l05', 'l06', 'l07', 'l08', 'l09', 'l10',
+                  'l11', 'l12', 'l13', 'l14', 'l15', 'l16', 'l17', 'l18', 'l19', 'l20',
+                  'l21', 'l22'],
+      'quizBest': {'l01': 10, 'l02': 9, 'l03': 8, 'l04': 10, 'l05': 7, 'l06': 9, 'l07': 10,
+                   'l08': 8, 'l09': 10, 'l10': 9, 'l11': 8, 'l12': 10},
       'savedIds': ['l03', 'l07', 'l15', 'l21'],
     }));
-    await sp.setInt('answers_total_v1', 148);
-    await sp.setInt('answers_correct_v1', 131);
+    await sp.setInt('answers_total_v1', 486);
+    await sp.setInt('answers_correct_v1', 419);
     await sp.setString('leitner_v1', jsonEncode({
       'l02:3': [1, _todayN - 2],
       'l05:1': [2, _todayN - 1],
