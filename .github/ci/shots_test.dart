@@ -496,6 +496,10 @@ void main() {
           'name ${missing.length} missing or empty files: ${missing.join(", ")}');
     }
     debugPrint('FLUSH ok frames=$n');
-    exit(0);
+    // End the process, but only after the test framework has reported this test as
+    // passed: exiting inside the body makes the runner count "0 tests passed" and
+    // fail the capture. On this app the process never ends on its own after the
+    // last frame, so a short timer is what ends it.
+    Future<void>.delayed(const Duration(seconds: 5), () => exit(0));
   });
 }
