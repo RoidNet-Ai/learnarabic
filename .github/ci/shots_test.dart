@@ -421,7 +421,28 @@ void main() {
           await pumpFor(t, 2500);
           await shotScreen('quiz');
         } else {
-          debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen');
+          // The button can sit below the fold on a phone. Scroll once and look
+          // again before recording that this screen has no quiz button.
+          final sc = find.byType(Scrollable);
+          if (sc.evaluate().isNotEmpty) {
+            await t.drag(sc.first, const Offset(0, -420));
+            await pumpFor(t, 1200);
+            final qz2 = labelTap(t, const [
+              'lesson quiz',
+              'ders testi',
+              '\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u062f\u0631\u0633',
+            ]);
+            if (qz2 != null) {
+              debugPrint('STEP quiz');
+              await t.tapAt(qz2);
+              await pumpFor(t, 2500);
+              await shotScreen('quiz');
+            } else {
+              debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen');
+            }
+          } else {
+            debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen');
+          }
         }
         await t.binding.handlePopRoute();
         await pumpFor(t, 1500);
@@ -437,8 +458,18 @@ void main() {
     // The lessons tab, not the leftmost one: in Arabic the bar is mirrored.
     final home = homeTab(t) ?? tabs.first;
     var tabNo = 0;
-    for (final p in tabs) {
+    for (var i = 0; i < tabs.length; i++) {
       if (n >= 9) break;
+      // Positions are re-read for every tab: switching tabs can move the bar
+      // (a badge, a label that only draws when selected), and a stale offset
+      // then taps the tab we are already on, which is what made tab2 come back
+      // identical to tab1 in the Arabic pass.
+      final live = navTargets(t);
+      if (live.length != tabs.length) {
+        debugPrint('NOTE tabs: the bar changed shape mid-walk '
+            '(${tabs.length} then ${live.length})');
+      }
+      final p = i < live.length ? live[i] : tabs[i];
       // The bar's own home target is the screen already shot as `main`; tapping
       // it again can only produce a duplicate, and in Arabic it was the third
       // tab that came back identical and then failed verification for a
