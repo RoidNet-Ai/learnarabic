@@ -451,3 +451,11 @@ extension Tr on BuildContext {
   String tr(String key, [Map<String, String> args = const {}]) =>
       Strings.of(this).t(key, args);
 }
+
+/// A "1 / 3" counter that keeps its own order on an Arabic line.
+///
+/// Two numbers around a slash form a pair a right-to-left paragraph flips
+/// ("3 / 1"), so the whole counter is isolated with LRI/PDI instead of the
+/// numbers being reordered: that would read wrong in English.
+String counterText(int current, int total) =>
+    '\u2066$current / $total\u2069';

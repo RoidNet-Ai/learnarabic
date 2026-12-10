@@ -326,7 +326,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
       padding: const EdgeInsets.all(20),
       children: [
         Text(
-          '${_qi + 1} / ${lesson.quiz.length}',
+          counterText(_qi + 1, lesson.quiz.length),
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 8),

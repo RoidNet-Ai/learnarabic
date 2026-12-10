@@ -5,10 +5,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:learnarabic/core/l10n/strings.dart';
 import 'package:learnarabic/core/models/lesson.dart';
 import 'package:learnarabic/core/state/app_state.dart';
 import 'package:learnarabic/core/theme/app_theme.dart';
@@ -54,6 +56,28 @@ Future<void> _pump(
   }
 }
 
+/// The counter reads left to right in both locales: the current number sits
+/// left of the total, so a right-to-left paragraph never flips "1 / 3" into
+/// "3 / 1".
+void expectCounterOrder(WidgetTester tester, int current, int total) {
+  final label = counterText(current, total);
+  final finder = find.text(label);
+  expect(finder, findsOneWidget, reason: 'counter $current / $total');
+  final para = tester.renderObject<RenderParagraph>(finder);
+  final curStart = 1; // after the LRI
+  final totalStart = label.indexOf(' / ') + 3;
+  final a = para
+      .getBoxesForSelection(
+          TextSelection(baseOffset: curStart, extentOffset: curStart + 1))
+      .first;
+  final b = para
+      .getBoxesForSelection(
+          TextSelection(baseOffset: totalStart, extentOffset: totalStart + 1))
+      .first;
+  expect(a.left, lessThan(b.left),
+      reason: 'counter $current / $total reads right to left');
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final lessons = _loadLessons();
@@ -87,7 +111,7 @@ void main() {
       for (var i = 0; i < lesson.quiz.length; i++) {
         final q = lesson.quiz[i];
         final shown = q.prompt(lang);
-        expect(find.text('${i + 1} / ${lesson.quiz.length}'), findsOneWidget);
+        expectCounterOrder(tester, i + 1, lesson.quiz.length);
         expect(find.text(shown), findsOneWidget,
             reason: 'question ${i + 1} of l09 in $lang');
         if (lang == 'ar') {

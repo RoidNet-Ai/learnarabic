@@ -141,7 +141,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
     final q = l.quiz[qi];
     final answered = _picked != null;
     return ListView(padding: const EdgeInsets.all(20), children: [
-      Text('${_i + 1} / ${s.length}',
+      Text(counterText(_i + 1, s.length),
           style: Theme.of(context).textTheme.bodySmall),
       const SizedBox(height: 8),
       Text(q.prompt(lang), style: Theme.of(context).textTheme.titleLarge),
