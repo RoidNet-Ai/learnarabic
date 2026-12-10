@@ -2,13 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared_preferences/shared_preferences.dart';
-
 import '../../core/ads/banner_ad_bar.dart';
 import '../../core/ads/fullscreen_ads.dart';
 import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/lesson_ad_unlock.dart';
 import '../../core/models/lesson.dart';
 import '../../core/state/app_state.dart';
 import '../review/review_card.dart';
@@ -98,16 +97,37 @@ class HomePage extends ConsumerWidget {
   }
 }
 
-class _LessonTile extends ConsumerWidget {
+class _LessonTile extends ConsumerStatefulWidget {
   const _LessonTile({required this.lesson});
   final Lesson lesson;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_LessonTile> createState() => _LessonTileState();
+}
+
+class _LessonTileState extends ConsumerState<_LessonTile> {
+  /// Lessons an ad has opened today. Read once and kept in step after a grant,
+  /// so a lesson opened by an ad stops showing a lock straight away instead of
+  /// staying locked until the screen is rebuilt from scratch.
+  Set<String> _adUnlocked = {};
+
+  Lesson get lesson => widget.lesson;
+
+  @override
+  void initState() {
+    super.initState();
+    LessonAdUnlock.unlocked().then((ids) {
+      if (!mounted) return;
+      setState(() => _adUnlocked = ids);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final progress = ref.watch(progressProvider);
     final billing = ref.watch(billingProvider);
     final free = lesson.index < AppConfig.freeLessons;
-    final locked = billing.gating && !free;
+    final locked = billing.gating && !free && !_adUnlocked.contains(lesson.id);
     final done = progress.doneIds.contains(lesson.id);
     final best = progress.quizBest[lesson.id];
     final saved = progress.savedIds.contains(lesson.id);
@@ -161,7 +181,7 @@ class _LessonTile extends ConsumerWidget {
               IconButton(
                 icon: const Icon(Icons.ondemand_video_rounded, size: 22),
                 tooltip: context.tr('watchAdUnlock'),
-                onPressed: () => _watchToUnlock(context),
+                onPressed: _watchToUnlock,
               ),
             if (locked) const Icon(Icons.lock_outline),
             IconButton(
@@ -181,26 +201,40 @@ class _LessonTile extends ConsumerWidget {
   }
 
   /// One rewarded video opens this lesson for the rest of the day, from the
-  /// list, so a user who never opens a locked lesson still sees the option.
-  /// The same prefs keys the lesson screen reads, so the unlock is shared.
-  Future<void> _watchToUnlock(BuildContext context) async {
+  /// list. The ceiling and the last-lesson rule live in LessonAdUnlock, the same
+  /// place the lesson screen asks, so the two paths cannot drift apart: a user
+  /// cannot sit on the list and watch video after video past the day's three.
+  Future<void> _watchToUnlock() async {
+    final all = ref.read(courseProvider).value?.lessons ?? const <Lesson>[];
+    final refused = LessonAdUnlock.refuseReason(
+      index: lesson.index,
+      total: all.length,
+      used: _adUnlocked.length,
+    );
+    if (refused != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.tr('adBonusUsed'))));
+      return;
+    }
     var earned = false;
     final shown = await FullScreenAds.showRewarded(onEarned: () => earned = true);
-    if (!context.mounted) return;
+    if (!mounted) return;
     if (!shown || !earned) {
       context.push('/paywall');
       return;
     }
-    final n = DateTime.now();
-    final today = '${n.year}-${n.month}-${n.day}';
-    final prefs = await SharedPreferences.getInstance();
-    final ids = prefs.getString('la_ad_unlock_day') == today
-        ? (prefs.getStringList('la_ad_unlock_ids') ?? const []).toSet()
-        : <String>{};
-    ids.add(lesson.id);
-    await prefs.setString('la_ad_unlock_day', today);
-    await prefs.setStringList('la_ad_unlock_ids', ids.toList());
-    if (!context.mounted) return;
+    final ok = await LessonAdUnlock.grant(
+      lessonId: lesson.id,
+      index: lesson.index,
+      total: all.length,
+    );
+    if (!mounted) return;
+    if (!ok) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.tr('adBonusUsed'))));
+      return;
+    }
+    setState(() => _adUnlocked = {..._adUnlocked, lesson.id});
     context.push('/lesson', extra: lesson);
   }
 }

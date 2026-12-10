@@ -1,6 +1,6 @@
+import '../../core/lesson_ad_unlock.dart';
 import '../../core/ads/native_ad_card.dart';
 import '../../core/tts/speak.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,48 +27,39 @@ class _LessonPageState extends ConsumerState<LessonPage> {
   bool _interShown = false;
   Set<String> _adUnlocked = {};
 
-  /// Lessons one day may open by ad. Without a ceiling a user could unlock the
-  /// whole paid part of the course three lessons at a time.
-  static const int _adUnlocksPerDay = 3;
-
-  static const _adUnlockDayKey = 'la_ad_unlock_day';
-  static const _adUnlockIdsKey = 'la_ad_unlock_ids';
-
-  String _today() {
-    final n = DateTime.now();
-    return '${n.year}-${n.month}-${n.day}';
-  }
+  /// Lessons one day may open by ad, and the last-lesson rule, both live in
+  /// LessonAdUnlock so the home list and this screen cannot disagree.
+  static const int _adUnlocksPerDay = LessonAdUnlock.perDay;
 
   @override
   void initState() {
     super.initState();
     FullScreenAds.preloadInterstitial();
-    SharedPreferences.getInstance().then((prefs) {
+    LessonAdUnlock.unlocked().then((ids) {
       if (!mounted) return;
-      if (prefs.getString(_adUnlockDayKey) == _today()) {
-        setState(() =>
-            _adUnlocked = (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet());
-      }
+      setState(() => _adUnlocked = ids);
     });
   }
 
   Future<void> _adUnlock() async {
-    final prefs = await SharedPreferences.getInstance();
-    final ids = prefs.getString(_adUnlockDayKey) == _today()
-        ? (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet()
-        : <String>{};
-    if (ids.length >= _adUnlocksPerDay) return;
-    ids.add(lesson.id);
-    await prefs.setString(_adUnlockDayKey, _today());
-    await prefs.setStringList(_adUnlockIdsKey, ids.toList());
+    final all = ref.read(courseProvider).value?.lessons ?? const <Lesson>[];
+    await LessonAdUnlock.grant(
+      lessonId: lesson.id,
+      index: lesson.index,
+      total: all.length,
+    );
   }
 
   Future<void> _watchAdToUnlock() async {
     // No ad is shown once the day's three lessons are used, and the last
     // lesson of the course is never opened by an ad.
     final all = ref.read(courseProvider).value?.lessons ?? const <Lesson>[];
-    if (_adUnlocked.length >= _adUnlocksPerDay ||
-        lesson.index >= all.length - 1) {
+    final refused = LessonAdUnlock.refuseReason(
+      index: lesson.index,
+      total: all.length,
+      used: _adUnlocked.length,
+    );
+    if (refused != null) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.tr('adBonusUsed'))));
@@ -82,9 +73,9 @@ class _LessonPageState extends ConsumerState<LessonPage> {
           extra: const PaywallArgs(source: PaywallSource.limit));
       return;
     }
-    final prefs = await SharedPreferences.getInstance();
-    setState(() =>
-        _adUnlocked = (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet());
+    final now = await LessonAdUnlock.unlocked();
+    if (!mounted) return;
+    setState(() => _adUnlocked = now);
   }
   int _correct = 0;
   int? _picked;
