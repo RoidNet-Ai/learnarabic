@@ -20,7 +20,6 @@ class HomePage extends ConsumerWidget {
     final courseAsync = ref.watch(courseProvider);
     final billing = ref.watch(billingProvider);
     final progress = ref.watch(progressProvider);
-    final hi = Localizations.localeOf(context).languageCode == 'ar';
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('appName'))),
