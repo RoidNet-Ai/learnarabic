@@ -479,6 +479,23 @@ void main() {
     // test, and on this app that wait never returns: two passes finished their
     // walk, printed this marker, and the job still died at its 45-minute limit.
     // Exiting with 0 after the last frame is the honest end of a capture run.
+    // Before exiting, prove the frames are on disk: every file the manifest names
+    // must exist and be non-empty, and there must be as many of them as frames the
+    // walk took. A process that exits before its writes land would lose exactly
+    // the frames we just paid for, so a short count fails the run instead.
+    final rows = File('$dirPath/manifest.txt')
+        .readAsLinesSync()
+        .where((l) => l.trim().isNotEmpty && !l.startsWith('-'))
+        .toList();
+    final missing = rows
+        .map((l) => l.split(' ').first)
+        .where((p) => !File(p).existsSync() || File(p).lengthSync() == 0)
+        .toList();
+    if (missing.isNotEmpty || rows.length != n) {
+      throw StateError('the capture took $n frames but ${rows.length} manifest rows '
+          'name ${missing.length} missing or empty files: ${missing.join(", ")}');
+    }
+    debugPrint('FLUSH ok frames=$n');
     exit(0);
   });
 }
