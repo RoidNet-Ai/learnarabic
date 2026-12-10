@@ -55,7 +55,7 @@ Future<void> _pumpScreen(
         debugShowCheckedModeBanner: false,
         theme: AppTheme.build(Brightness.light),
         locale: Locale(_lang),
-        supportedLocales: const [Locale('en'), Locale('ar')],
+        supportedLocales: const [Locale('en'), Locale('ar'), Locale('tr')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: child,
       ),
@@ -116,7 +116,8 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    for (final lang in ['ar', 'en']) {
+    for (final lang in (Platform.environment['SHOT_LANGS']?.split(',') ??
+        const ['ar', 'en', 'tr'])) {
       _lang = lang;
       await _pumpScreen(tester, const HomePage(), prefs);
       await shot('01_home');
