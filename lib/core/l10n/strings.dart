@@ -75,6 +75,10 @@ class Strings {
   static const List<String> question = ['سؤال واحد', 'سؤالان', 'N أسئلة', 'N سؤالًا', 'سؤالين'];
   static const List<String> answer = ['إجابة واحدة', 'إجابتان', 'N إجابات', 'N إجابة', 'إجابتين'];
 
+  /// The whole table, for the shared locale-completeness guard.
+  /// Test-facing only; nothing in the app reads it.
+  static Map<String, Map<String, String>> get debugTables => _table;
+
   static const Map<String, Map<String, String>> _table = {
     'en': {
       'appName': 'Learn Arabic',
