@@ -52,7 +52,15 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     GoRouter.of(tester.element(find.byType(HomePage))).go('/lesson');
-    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    // The home page shows a spinner while the course asset loads. pumpAndSettle
+    // only advances the fake clock, so a load that takes real time never
+    // finishes under it and the spinner animates forever. Yield real time and
+    // pump in between.
+    for (var i = 0; i < 20; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
 
     expect(tester.takeException(), isNull, reason: 'no exception on /lesson');
     expect(find.byType(LessonPage), findsNothing, reason: 'lesson page not built');
