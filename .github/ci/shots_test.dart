@@ -1,7 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter/material.dart';
+// The app builds its widgets from package:material_ui, a vendored copy of the
+// material library with its own ListTile and NavigationDestination classes. A
+// walker importing flutter/material.dart gets types that never match, so every
+// byType lookup here found nothing and fell back to pixel guesses: that is how
+// the Arabic pass photographed the review card as its lesson frame.
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:learnarabic/main.dart' as app;
