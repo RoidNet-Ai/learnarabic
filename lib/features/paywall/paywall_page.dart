@@ -6,6 +6,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/l10n/num_format.dart';
 import '../../core/state/app_state.dart';
 
 /// Where the paywall was opened from. Only used to pick the headline.
@@ -83,7 +84,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   String _perMonth(BuildContext context, Package p) {
     final sp = p.storeProduct;
     return context.tr('perMonth', {
-      'price': '${sp.currencyCode} ${(sp.price / 12).toStringAsFixed(2)}'
+      'price':
+          '${sp.currencyCode} ${formatDecimal(Localizations.localeOf(context).languageCode, sp.price / 12)}'
     });
   }
 
