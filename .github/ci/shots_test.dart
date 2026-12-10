@@ -144,7 +144,10 @@ String pageSig(WidgetTester t) {
 // "any avatar" opened the review instead of a lesson, which is why the Arabic
 // pass photographed the mistakes list as its detail frame.
 Offset? lessonTile(WidgetTester t) {
-  for (final e in find.byType(ListTile).evaluate()) {
+  final tiles = find.byType(ListTile).evaluate().toList();
+  final avatars = <Offset>[];
+  Offset? badged;
+  for (final e in tiles) {
     final w = e.widget as ListTile;
     final lead = w.leading;
     if (lead is! CircleAvatar) continue;
@@ -152,10 +155,25 @@ Offset? lessonTile(WidgetTester t) {
     final badge = child is Text ||
         (child is Icon &&
             (child.icon == Icons.check_rounded || child.icon == Icons.check));
-    if (!badge) continue;
+    Offset? c;
     try {
-      return t.getCenter(find.byElementPredicate((x) => x == e));
+      c = t.getCenter(find.byElementPredicate((x) => x == e));
     } catch (_) {}
+    if (c == null) continue;
+    avatars.add(c);
+    if (badge && badged == null) badged = c;
+  }
+  debugPrint('DBG lesson rows: ${tiles.length} tiles, ${avatars.length} with an avatar, '
+      'badged=${badged != null}');
+  if (badged != null) return badged;
+  // No badge anywhere: the list is showing a screen whose rows are not lesson
+  // rows, or this build draws the badge another way. Take the second avatar tile
+  // rather than the first, because the review card at the top of the home screen
+  // is a tile with a circular avatar too, and opening it is what made the detail
+  // frame a photograph of the mistakes list.
+  if (avatars.length >= 2) {
+    debugPrint('DBG lesson rows: no badge; taking the second avatar tile');
+    return avatars[1];
   }
   return null;
 }
@@ -485,6 +503,10 @@ void main() {
     debugPrint('STEP tabs ${tabs.length} lang=$shotLang');
     // The lessons tab, not the leftmost one: in Arabic the bar is mirrored.
     final home = homeTab(t) ?? tabs.first;
+    debugPrint('DBG tabs: '
+        '${tabs.map((o) => o.dx.toStringAsFixed(0)).join(",")} '
+        'home=${home.dx.toStringAsFixed(0)} '
+        'labels=${find.byType(NavigationDestination).evaluate().map((e) => (e.widget as NavigationDestination).label).join(",")}');
     var tabNo = 0;
     for (var i = 0; i < tabs.length; i++) {
       if (n >= 9) break;
@@ -498,6 +520,8 @@ void main() {
             '(${tabs.length} then ${live.length})');
       }
       final p = i < live.length ? live[i] : tabs[i];
+      debugPrint('DBG tab $i: tap ${p.dx.toStringAsFixed(0)} '
+          'home=${((p - home).distance < 12)}');
       // The bar's own home target is the screen already shot as `main`; tapping
       // it again can only produce a duplicate, and in Arabic it was the third
       // tab that came back identical and then failed verification for a
