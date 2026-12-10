@@ -96,6 +96,7 @@ class Strings {
       'welcomeB3': 'A grammar note and a quiz in every lesson',
       'onboardingDone': 'Start learning',
       'settingsLanguage': 'Language',
+      'langTr': 'Türkçe',
       'langSystem': 'Device language',
       // home
       'homeGreeting': 'What will you learn today?',
@@ -220,6 +221,7 @@ class Strings {
       'welcomeB3': 'ملاحظة نحوية واختبار في كل درس',
       'onboardingDone': 'ابدأ التعلّم',
       'settingsLanguage': 'اللغة',
+      'langTr': 'التركية',
       'langSystem': 'لغة الجهاز',
       'homeGreeting': 'ماذا ستتعلّم اليوم؟',
       'homeContinue': 'تابع التعلّم',
@@ -338,6 +340,7 @@ class Strings {
       'welcomeB3': 'Her derste bir dilbilgisi notu ve bir test',
       'onboardingDone': 'Öğrenmeye başla',
       'settingsLanguage': 'Dil',
+      'langTr': 'Türkçe',
       'langSystem': 'Cihaz dili',
       'homeGreeting': 'Bugün ne öğreneceksin?',
       'homeContinue': 'Öğrenmeye devam et',
