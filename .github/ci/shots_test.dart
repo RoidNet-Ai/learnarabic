@@ -226,6 +226,59 @@ Offset requireHomeTab(WidgetTester t, List<Offset> tabs) {
       'label; labels=[$labels] targets=${tabs.map((o) => o.dx.toStringAsFixed(0)).join(",")}');
 }
 
+// True once the app is in the foreground. A system sheet (share, sign-in,
+// permission) takes the app out of the resumed state and would otherwise be
+// photographed as a screen of this app. [dismiss] is given two rounds to close
+// it, so a sheet costs a retake rather than the whole pass.
+Future<bool> awaitForeground({
+  required AppLifecycleState? Function() state,
+  required Future<void> Function(int ms) pump,
+  Future<void> Function()? dismiss,
+  int tries = 3,
+  int dismissRounds = 2,
+}) async {
+  bool up() {
+    final s = state();
+    return s == null || s == AppLifecycleState.resumed;
+  }
+
+  for (var i = 0; i < tries; i++) {
+    if (up()) return true;
+    await pump(400);
+  }
+  if (dismiss == null) return false;
+  for (var round = 0; round < dismissRounds; round++) {
+    await dismiss();
+    for (var i = 0; i < tries; i++) {
+      if (up()) return true;
+      await pump(400);
+    }
+  }
+  return false;
+}
+
+// The guard the shot calls: dismiss a sheet and let the frame be retaken, and
+// fail only if it is still on top after that. A red capture costs a whole pass
+// and says nothing a retake inside the same pass would not fix.
+Future<void> requireForeground(WidgetTester t, String label) async {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  final ok = await awaitForeground(
+    state: () => WidgetsBinding.instance.lifecycleState,
+    pump: (ms) => pumpFor(t, ms),
+    dismiss: () async {
+      // The sheet covers the app, so a tap above it lands on the dimmed backdrop
+      // and closes it rather than reaching a control underneath.
+      debugPrint('SHEET $label: a system sheet is on top; tapping outside it');
+      await t.tapAt(Offset(size.width / 2, size.height * 0.05));
+      await pumpFor(t, 1500);
+    },
+  );
+  if (!ok) {
+    throw StateError('$label: a system sheet is still on top after dismissing it, '
+        'so this frame would not be a screen of this app');
+  }
+}
+
 // The first row of the list itself, by position in the content band rather than
 // by text: a right-to-left locale reverses the tab order, so "the first tab" is
 // not the lessons tab in Arabic and the walk used to end on settings.
@@ -364,9 +417,13 @@ void main() {
       // A screenshot taken too early can return the previous surface, so an
       // image that repeats an earlier frame is retried before it is dropped.
       for (var attempt = 0; attempt < 3; attempt++) {
+        await requireForeground(t, label);
         await b.convertFlutterSurfaceToImage();
         await t.pump();
         final bytes = await b.takeScreenshot('s${shotCalls++}');
+        // A sheet can come up between the check and the shot, so the frame just
+        // taken is thrown away and retaken rather than written.
+        await requireForeground(t, label);
         if (sameAsEarlier(bytes)) {
           debugPrint('SKIP $label: identical to an earlier frame (try ${attempt + 1})');
           await pumpFor(t, 800);

@@ -83,4 +83,64 @@ void main() {
         reason: 'the old fallback walked from the leftmost tab, shot settings '
             'as tab1 and dropped the lessons tab as a duplicate frame');
   });
+
+  group('a system sheet is retaken, not shipped', () {
+    // No dismissRounds here on purpose: the walker's own default is what the
+    // capture runs with, so a change to it has to fail these tests.
+    Future<bool> run(List<AppLifecycleState?> states, {List<String>? log}) async {
+      var i = 0;
+      var dismissed = 0;
+      return walker.awaitForeground(
+        state: () => states[i < states.length ? i++ : states.length - 1],
+        pump: (_) async {},
+        dismiss: () async {
+          dismissed++;
+          log?.add('dismiss $dismissed');
+        },
+      );
+    }
+
+    test('a foreground app needs no dismissal', () async {
+      final log = <String>[];
+      expect(await run([AppLifecycleState.resumed], log: log), isTrue);
+      expect(log, isEmpty);
+    });
+
+    test('a sheet that closes on its own is waited out, not dismissed', () async {
+      final log = <String>[];
+      expect(
+          await run([AppLifecycleState.inactive, AppLifecycleState.inactive,
+              AppLifecycleState.resumed], log: log),
+          isTrue);
+      expect(log, isEmpty);
+    });
+
+    test('a sheet is dismissed and the app comes back', () async {
+      final log = <String>[];
+      expect(
+          await run([
+            AppLifecycleState.inactive, AppLifecycleState.inactive,
+            AppLifecycleState.inactive, // first wait runs out
+            AppLifecycleState.inactive, AppLifecycleState.resumed, // after dismiss
+          ], log: log),
+          isTrue);
+      expect(log, ['dismiss 1']);
+    });
+
+    test('a sheet that never closes fails the capture, after both rounds',
+        () async {
+      final log = <String>[];
+      expect(await run([AppLifecycleState.paused], log: log), isFalse);
+      expect(log, ['dismiss 1', 'dismiss 2']);
+    });
+
+    test('no dismisser means no retake, so the caller decides', () async {
+      var i = 0;
+      final ok = await walker.awaitForeground(
+        state: () => i++ == 0 ? AppLifecycleState.paused : AppLifecycleState.paused,
+        pump: (_) async {},
+      );
+      expect(ok, isFalse);
+    });
+  });
 }
