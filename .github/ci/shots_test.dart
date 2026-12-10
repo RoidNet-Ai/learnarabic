@@ -456,5 +456,23 @@ void main() {
         await shotScreen('detail');
       }
     }
+    // Leave the app on its shell before the test ends. A walk that finishes on a
+    // pushed route leaves teardown waiting for the app, and the capture is then
+    // reported as failed even though every frame landed.
+    for (var i = 0; i < 4 && navTargets(t).length < 2; i++) {
+      await t.binding.handlePopRoute();
+      await pumpFor(t, 800);
+    }
+    // Bounded settle, then fail loud: a capture that dies in a minute naming the
+    // screen it was stuck on is worth more than one killed at the job timeout
+    // with no marker at all.
+    for (var i = 0; i < 10 && navTargets(t).length < 2; i++) {
+      await pumpFor(t, 500);
+    }
+    if (navTargets(t).length < 2) {
+      throw StateError('the walk never came back to the shell after its last '
+          'screen, so teardown would hang; the app is on: ${pageSig(t)}');
+    }
+    debugPrint('TEST body end shots=$n');
   });
 }
