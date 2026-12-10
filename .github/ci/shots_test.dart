@@ -474,5 +474,11 @@ void main() {
           'screen, so teardown would hang; the app is on: ${pageSig(t)}');
     }
     debugPrint('TEST body end shots=$n');
+    // End the process here. Every frame is on disk and the app is back on its
+    // shell, but flutter_test still waits for the app to settle after the last
+    // test, and on this app that wait never returns: two passes finished their
+    // walk, printed this marker, and the job still died at its 45-minute limit.
+    // Exiting with 0 after the last frame is the honest end of a capture run.
+    exit(0);
   });
 }
