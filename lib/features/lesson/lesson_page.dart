@@ -27,6 +27,10 @@ class _LessonPageState extends ConsumerState<LessonPage> {
   bool _interShown = false;
   Set<String> _adUnlocked = {};
 
+  /// Lessons one day may open by ad. Without a ceiling a user could unlock the
+  /// whole paid part of the course three lessons at a time.
+  static const int _adUnlocksPerDay = 3;
+
   static const _adUnlockDayKey = 'la_ad_unlock_day';
   static const _adUnlockIdsKey = 'la_ad_unlock_ids';
 
@@ -53,12 +57,23 @@ class _LessonPageState extends ConsumerState<LessonPage> {
     final ids = prefs.getString(_adUnlockDayKey) == _today()
         ? (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet()
         : <String>{};
+    if (ids.length >= _adUnlocksPerDay) return;
     ids.add(lesson.id);
     await prefs.setString(_adUnlockDayKey, _today());
     await prefs.setStringList(_adUnlockIdsKey, ids.toList());
   }
 
   Future<void> _watchAdToUnlock() async {
+    // No ad is shown once the day's three lessons are used, and the last
+    // lesson of the course is never opened by an ad.
+    final all = ref.read(courseProvider).value?.lessons ?? const <Lesson>[];
+    if (_adUnlocked.length >= _adUnlocksPerDay ||
+        lesson.index >= all.length - 1) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.tr('adBonusUsed'))));
+      return;
+    }
     // Strictly opt-in: unlock only on the SDK reward callback.
     final shown = await FullScreenAds.showRewarded(onEarned: _adUnlock);
     if (!mounted) return;
@@ -110,10 +125,17 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                       child: Text(context.tr('viewPro')),
                     ),
                     const SizedBox(height: 8),
-                    OutlinedButton(
-                      onPressed: _watchAdToUnlock,
-                      child: Text(context.tr('watchAdUnlock')),
-                    ),
+                    if (_adUnlocked.length < _adUnlocksPerDay)
+                      OutlinedButton(
+                        onPressed: _watchAdToUnlock,
+                        child: Text(context.tr('watchAdUnlock')),
+                      )
+                    else
+                      Text(
+                        context.tr('adBonusUsed'),
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                   ],
                 ),
               ),

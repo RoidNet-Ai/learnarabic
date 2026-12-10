@@ -122,6 +122,8 @@ class Strings {
       'lockedBody': 'The first 10 lessons are free. Unlock all 31 lessons with Pro.',
       'viewPro': 'Unlock all lessons',
       'watchAdUnlock': 'Watch an ad to open this lesson today',
+      'adBonusUsed':
+          'The daily bonus is used up. It comes back after midnight.',
       'freeTag': 'Free',
       // saved
       'savedEmpty': 'No saved lessons yet. Tap the bookmark on any lesson to keep it here.',
@@ -243,6 +245,7 @@ class Strings {
       'lockedBody': 'أول 10 دروس مجانية. افتح الدروس الـ 31 كلها مع Pro.',
       'viewPro': 'افتح كل الدروس',
       'watchAdUnlock': 'شاهد إعلاناً لفتح هذا الدرس اليوم',
+      'adBonusUsed': 'مكافأة اليوم انتهت. تعود بعد منتصف الليل.',
       'freeTag': 'مجاني',
       'savedEmpty': 'لا توجد دروس محفوظة بعد. اضغط على علامة الحفظ في أي درس لتجدها هنا.',
       'reviewTitle': 'مراجعة الأسئلة الخاطئة',
