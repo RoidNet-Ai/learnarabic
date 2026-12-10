@@ -132,6 +132,7 @@ class Strings {
       'freeTag': 'Free',
       // saved
       'savedEmpty': 'No saved lessons yet. Tap the bookmark on any lesson to keep it here.',
+      'suggestedForYou': 'Start with these',
       'reviewTitle': 'Review missed questions',
       'reviewCardTitle': 'Review: {n} due today',
       'answersNone': 'No answers recorded yet. Take a lesson quiz to start.',
@@ -254,6 +255,7 @@ class Strings {
       'adBonusUsed': 'مكافأة اليوم انتهت. تعود بعد منتصف الليل.',
       'freeTag': 'مجاني',
       'savedEmpty': 'لا توجد دروس محفوظة بعد. اضغط على علامة الحفظ في أي درس لتجدها هنا.',
+      'suggestedForYou': 'ابدأ بهذه الدروس',
       'reviewTitle': 'مراجعة الأسئلة الخاطئة',
       'reviewCardTitle': 'المراجعة اليوم: {n}',
       'answersNone': 'لا توجد إجابات مسجلة بعد. ابدأ باختبار درس.',
@@ -373,6 +375,7 @@ class Strings {
       'adBonusUsed': 'Günlük bonus bitti. Gece yarısından sonra yenilenir.',
       'freeTag': 'Ücretsiz',
       'savedEmpty': 'Henüz kaydedilen ders yok. Bir dersin yer imi simgesine dokun, burada kalsın.',
+      'suggestedForYou': 'Bunlarla başla',
       'reviewTitle': 'Yanlış soruları tekrar et',
       'reviewCardTitle': 'Tekrar: bugün {n} soru',
       'answersNone': 'Henüz cevap kaydı yok. Başlamak için bir ders testi çöz.',
