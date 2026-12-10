@@ -330,7 +330,13 @@ class _LessonPageState extends ConsumerState<LessonPage> {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
-        Text(q.q, textDirection: TextDirection.ltr, textAlign: TextAlign.left, style: Theme.of(context).textTheme.titleLarge),
+        Text(
+          q.prompt(strings.code),
+          textDirection:
+              strings.code == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+          textAlign: strings.code == 'ar' ? TextAlign.right : TextAlign.left,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
         const SizedBox(height: 20),
         for (int i = 0; i < q.choices.length; i++)
           Padding(

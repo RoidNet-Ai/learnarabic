@@ -34,6 +34,13 @@ void main() {
         expect(q.choices.length, 3, reason: '${l.id}/${q.q}');
         expect(q.choices.toSet().length, 3, reason: '${l.id}/${q.q}');
         expect(q.ans, inInclusiveRange(0, 2));
+        // Every prompt has an Arabic version, and the locale picks it.
+        expect(q.qAr.trim(), isNotEmpty, reason: '${l.id}/${q.q}');
+        expect(RegExp(r'[\u0600-\u06FF]').hasMatch(q.qAr), isTrue,
+            reason: 'no Arabic script in ${l.id}/${q.q}');
+        expect(q.qAr, isNot(q.q), reason: '${l.id}/${q.q}');
+        expect(q.prompt('ar'), q.qAr, reason: '${l.id}/${q.q}');
+        expect(q.prompt('en'), q.q, reason: '${l.id}/${q.q}');
       }
     }
   });

@@ -68,6 +68,7 @@
    "quiz": [
     {
      "q": "Which letter is bā'?",
+     "q_ar": "أي حرف هو الباء؟",
      "choices": [
       "ب",
       "ت",
@@ -77,6 +78,7 @@
     },
     {
      "q": "Which letter has three dots above?",
+     "q_ar": "أي حرف فوقه ثلاث نقاط؟",
      "choices": [
       "ب",
       "ث",
@@ -86,6 +88,7 @@
     },
     {
      "q": "Which direction is Arabic written?",
+     "q_ar": "في أي اتجاه تُكتب اللغة العربية؟",
      "choices": [
       "Left to right",
       "Top to bottom",
@@ -134,6 +137,7 @@
    "quiz": [
     {
      "q": "Which letter has a dot inside its curve?",
+     "q_ar": "أي حرف فيه نقطة داخل المنحنى؟",
      "choices": [
       "ج",
       "ح",
@@ -143,6 +147,7 @@
     },
     {
      "q": "Which word means bread?",
+     "q_ar": "أي كلمة تعني «الخبز»؟",
      "choices": [
       "حَلِيب",
       "خُبْز",
@@ -152,6 +157,7 @@
     },
     {
      "q": "Which letter is dāl?",
+     "q_ar": "أي حرف هو الدال؟",
      "choices": [
       "ج",
       "خ",
@@ -200,6 +206,7 @@
    "quiz": [
     {
      "q": "Which letter does NOT join to the letter after it?",
+     "q_ar": "أي حرف لا يتصل بالحرف الذي بعده؟",
      "choices": [
       "ر",
       "ب",
@@ -209,6 +216,7 @@
     },
     {
      "q": "Which word means fish?",
+     "q_ar": "أي كلمة تعني «السمك»؟",
      "choices": [
       "ذَهَب",
       "سَمَك",
@@ -218,6 +226,7 @@
     },
     {
      "q": "Which letter is zāy?",
+     "q_ar": "أي حرف هو الزاي؟",
      "choices": [
       "ر",
       "ذ",
@@ -266,6 +275,7 @@
    "quiz": [
     {
      "q": "Which letter sounds like English sh?",
+     "q_ar": "أي حرف يُنطق مثل «sh» في الإنجليزية؟",
      "choices": [
       "ش",
       "س",
@@ -275,6 +285,7 @@
     },
     {
      "q": "Which word means table?",
+     "q_ar": "أي كلمة تعني «الطاولة»؟",
      "choices": [
       "شَمْس",
       "طَاوِلَة",
@@ -284,6 +295,7 @@
     },
     {
      "q": "Which letter is ṣād?",
+     "q_ar": "أي حرف هو الصاد؟",
      "choices": [
       "س",
       "ش",
@@ -332,6 +344,7 @@
    "quiz": [
     {
      "q": "Which letter is ʿayn?",
+     "q_ar": "أي حرف هو العين؟",
      "choices": [
       "ع",
       "غ",
@@ -341,6 +354,7 @@
     },
     {
      "q": "Which word means room?",
+     "q_ar": "أي كلمة تعني «الغرفة»؟",
      "choices": [
       "عَيْن",
       "غُرْفَة",
@@ -350,6 +364,7 @@
     },
     {
      "q": "Which letter is ghayn?",
+     "q_ar": "أي حرف هو الغين؟",
      "choices": [
       "ع",
       "ظ",
@@ -398,6 +413,7 @@
    "quiz": [
     {
      "q": "Which word means book?",
+     "q_ar": "أي كلمة تعني «الكتاب»؟",
      "choices": [
       "كِتَاب",
       "قَلَم",
@@ -407,6 +423,7 @@
     },
     {
      "q": "Which letter is mīm?",
+     "q_ar": "أي حرف هو الميم؟",
      "choices": [
       "ل",
       "م",
@@ -416,6 +433,7 @@
     },
     {
      "q": "Which word means water?",
+     "q_ar": "أي كلمة تعني «الماء»؟",
      "choices": [
       "لَيْل",
       "قَلَم",
@@ -464,6 +482,7 @@
    "quiz": [
     {
      "q": "Which letter is hā'?",
+     "q_ar": "أي حرف هو الهاء؟",
      "choices": [
       "ه",
       "و",
@@ -473,6 +492,7 @@
     },
     {
      "q": "Which word means hand?",
+     "q_ar": "أي كلمة تعني «اليد»؟",
      "choices": [
       "وَلَد",
       "يَد",
@@ -482,6 +502,7 @@
     },
     {
      "q": "Which letter can be both w and ū?",
+     "q_ar": "أي حرف يُقرأ w أو ū؟",
      "choices": [
       "ن",
       "ه",
@@ -530,6 +551,7 @@
    "quiz": [
     {
      "q": "Which mark gives the sound 'i'?",
+     "q_ar": "أي علامة تُعطي صوت «i»؟",
      "choices": [
       "بِ",
       "بَ",
@@ -539,6 +561,7 @@
     },
     {
      "q": "Which mark doubles a letter?",
+     "q_ar": "أي علامة تُضاعف الحرف؟",
      "choices": [
       "ْ",
       "ّ",
@@ -548,6 +571,7 @@
     },
     {
      "q": "How is كَتَبَ read?",
+     "q_ar": "كيف تُقرأ كلمة «كَتَبَ»؟",
      "choices": [
       "kutiba",
       "katbu",
@@ -596,6 +620,7 @@
    "quiz": [
     {
      "q": "What do you answer to ṣabāḥ al-khayr?",
+     "q_ar": "بماذا ترد على «صَبَاح الخَيْر»؟",
      "choices": [
       "ṣabāḥ an-nūr",
       "masā’ al-khayr",
@@ -605,6 +630,7 @@
     },
     {
      "q": "What does as-salāmu ʿalaykum mean?",
+     "q_ar": "ما معنى «السَّلَامُ عَلَيْكُم»؟",
      "choices": [
       "good night",
       "peace be upon you",
@@ -614,6 +640,7 @@
     },
     {
      "q": "What does masā’ al-khayr mean?",
+     "q_ar": "ما معنى «مَسَاء الخَيْر»؟",
      "choices": [
       "good morning",
       "thank you",
@@ -662,6 +689,7 @@
    "quiz": [
     {
      "q": "What does shukran mean?",
+     "q_ar": "ما معنى «شُكْرًا»؟",
      "choices": [
       "thank you",
       "please",
@@ -671,6 +699,7 @@
     },
     {
      "q": "How do you say 'please' to a woman?",
+     "q_ar": "كيف تقول «من فضلك» لامرأة؟",
      "choices": [
       "min faḍlika",
       "min faḍliki",
@@ -680,6 +709,7 @@
     },
     {
      "q": "What does lā mean?",
+     "q_ar": "ما معنى «لَا»؟",
      "choices": [
       "yes",
       "please",
@@ -728,6 +758,7 @@
    "quiz": [
     {
      "q": "How do you say 'I am from Egypt'?",
+     "q_ar": "كيف تقول «أنا من مصر»؟",
      "choices": [
       "ana min Miṣr",
       "ismī Miṣr",
@@ -737,6 +768,7 @@
     },
     {
      "q": "What does ṭāliba mean?",
+     "q_ar": "ما معنى «طَالِبَة»؟",
      "choices": [
       "a male student",
       "a female student",
@@ -746,6 +778,7 @@
     },
     {
      "q": "Which word means 'my name'?",
+     "q_ar": "أي كلمة تعني «اسمي»؟",
      "choices": [
       "ana",
       "min",
@@ -794,6 +827,7 @@
    "quiz": [
     {
      "q": "Which pronoun means 'she'?",
+     "q_ar": "أي ضمير يُستخدم للحديث عن امرأة غائبة؟",
      "choices": [
       "هِيَ",
       "هُوَ",
@@ -803,6 +837,7 @@
     },
     {
      "q": "Which pronoun means 'you' to a woman?",
+     "q_ar": "أي ضمير تخاطب به امرأة؟",
      "choices": [
       "أَنْتَ",
       "أَنْتِ",
@@ -812,6 +847,7 @@
     },
     {
      "q": "What does ana mean?",
+     "q_ar": "ما معنى «أنا»؟",
      "choices": [
       "he",
       "we",
@@ -860,6 +896,7 @@
    "quiz": [
     {
      "q": "Which digit is ٥?",
+     "q_ar": "أي رقم هو ٥؟",
      "choices": [
       "5",
       "6",
@@ -869,6 +906,7 @@
     },
     {
      "q": "What does thalātha mean?",
+     "q_ar": "ما معنى «ثَلَاثَة»؟",
      "choices": [
       "four",
       "three",
@@ -878,6 +916,7 @@
     },
     {
      "q": "How do you say 'ten'?",
+     "q_ar": "كيف تقول «عشرة»؟",
      "choices": [
       "tisʿa",
       "sabʿa",
@@ -926,6 +965,7 @@
    "quiz": [
     {
      "q": "What does umm mean?",
+     "q_ar": "ما معنى «أُمّ»؟",
      "choices": [
       "mother",
       "sister",
@@ -935,6 +975,7 @@
     },
     {
      "q": "How do you say 'my brother'?",
+     "q_ar": "كيف تقول «أخي»؟",
      "choices": [
       "ukhtī",
       "akhī",
@@ -944,6 +985,7 @@
     },
     {
      "q": "What does ʿā’ila mean?",
+     "q_ar": "ما معنى «عَائِلَة»؟",
      "choices": [
       "house",
       "friend",
@@ -992,6 +1034,7 @@
    "quiz": [
     {
      "q": "How is الشَّمْس pronounced?",
+     "q_ar": "كيف تُنطق «الشَّمْس»؟",
      "choices": [
       "ash-shams",
       "al-shams",
@@ -1001,6 +1044,7 @@
     },
     {
      "q": "What does al-bayt mean?",
+     "q_ar": "ما معنى «البَيْت»؟",
      "choices": [
       "a house",
       "the house",
@@ -1010,6 +1054,7 @@
     },
     {
      "q": "Which word means 'a book' (no article)?",
+     "q_ar": "أي كلمة تعني «كتاب» بدون أداة تعريف؟",
      "choices": [
       "الكِتَاب",
       "كِتَابِي",
@@ -1058,6 +1103,7 @@
    "quiz": [
     {
      "q": "Which ending usually marks feminine?",
+     "q_ar": "أي نهاية تدل عادةً على المؤنث؟",
      "choices": [
       "ة",
       "ب",
@@ -1067,6 +1113,7 @@
     },
     {
      "q": "What is the feminine of ṣadīq (friend)?",
+     "q_ar": "ما مؤنث «صَدِيق»؟",
      "choices": [
       "ṣadīqī",
       "ṣadīqa",
@@ -1076,6 +1123,7 @@
     },
     {
      "q": "What does sayyāra mean?",
+     "q_ar": "ما معنى «سَيَّارَة»؟",
      "choices": [
       "city",
       "school",
@@ -1124,6 +1172,7 @@
    "quiz": [
     {
      "q": "What is the plural of ṭāliba?",
+     "q_ar": "ما جمع «طَالِبَة»؟",
      "choices": [
       "ṭālibāt",
       "ṭālibūn",
@@ -1133,6 +1182,7 @@
     },
     {
      "q": "What is the plural of kitāb?",
+     "q_ar": "ما جمع «كِتَاب»؟",
      "choices": [
       "kitābāt",
       "kutub",
@@ -1142,6 +1192,7 @@
     },
     {
      "q": "Which plural is 'broken'?",
+     "q_ar": "أي جمع هو جمع تكسير؟",
      "choices": [
       "muʿallimūn",
       "ṭālibāt",
@@ -1190,6 +1241,7 @@
    "quiz": [
     {
      "q": "How do you say 'a beautiful city'?",
+     "q_ar": "كيف تقول «مدينة جميلة»؟",
      "choices": [
       "madīna jamīla",
       "jamīl madīna",
@@ -1199,6 +1251,7 @@
     },
     {
      "q": "Where does the adjective go?",
+     "q_ar": "أين تأتي الصفة بالنسبة إلى الاسم؟",
      "choices": [
       "before the noun",
       "after the noun",
@@ -1208,6 +1261,7 @@
     },
     {
      "q": "What does ṣaghīr mean?",
+     "q_ar": "ما معنى «صَغِير»؟",
      "choices": [
       "big",
       "new",
@@ -1256,6 +1310,7 @@
    "quiz": [
     {
      "q": "Which is correct for 'the door of the house'?",
+     "q_ar": "أي صيغة صحيحة لعبارة «باب البيت»؟",
      "choices": [
       "bābu l-bayt",
       "al-bābu l-bayt",
@@ -1265,6 +1320,7 @@
     },
     {
      "q": "What does miftāḥ mean?",
+     "q_ar": "ما معنى «مِفْتَاح»؟",
      "choices": [
       "door",
       "key",
@@ -1274,6 +1330,7 @@
     },
     {
      "q": "What does kitābu ṭ-ṭālib mean?",
+     "q_ar": "ما معنى «كِتَابُ الطَّالِب»؟",
      "choices": [
       "the book student",
       "a student book",
@@ -1322,6 +1379,7 @@
    "quiz": [
     {
      "q": "Which word means 'this' for a feminine noun?",
+     "q_ar": "أي كلمة تُستخدم للإشارة إلى اسم مؤنث قريب؟",
      "choices": [
       "hādhihi",
       "hādhā",
@@ -1331,6 +1389,7 @@
     },
     {
      "q": "What does dhālika mean?",
+     "q_ar": "ما معنى «ذَلِكَ»؟",
      "choices": [
       "this (f)",
       "that (m)",
@@ -1340,6 +1399,7 @@
     },
     {
      "q": "How do you ask 'What is this?'",
+     "q_ar": "كيف تسأل: ما هذا؟",
      "choices": [
       "hādhā mā?",
       "ayna hādhā?",
@@ -1388,6 +1448,7 @@
    "quiz": [
     {
      "q": "What does ʿalā mean?",
+     "q_ar": "ما معنى «عَلَى»؟",
      "choices": [
       "on",
       "in",
@@ -1397,6 +1458,7 @@
     },
     {
      "q": "How do you say 'to the school'?",
+     "q_ar": "كيف تقول «إلى المدرسة»؟",
      "choices": [
       "min al-madrasa",
       "ilā l-madrasa",
@@ -1406,6 +1468,7 @@
     },
     {
      "q": "What does maʿa mean?",
+     "q_ar": "ما معنى «مَعَ»؟",
      "choices": [
       "from",
       "to",
@@ -1454,6 +1517,7 @@
    "quiz": [
     {
      "q": "Which prefix means 'he'?",
+     "q_ar": "أي حرف مضارعة يدل على «هو»؟",
      "choices": [
       "ya-",
       "ta-",
@@ -1463,6 +1527,7 @@
     },
     {
      "q": "What does naktubu mean?",
+     "q_ar": "ما معنى «نَكْتُبُ»؟",
      "choices": [
       "I write",
       "we write",
@@ -1472,6 +1537,7 @@
     },
     {
      "q": "What does aktubu mean?",
+     "q_ar": "ما معنى «أَكْتُبُ»؟",
      "choices": [
       "you write",
       "she writes",
@@ -1520,6 +1586,7 @@
    "quiz": [
     {
      "q": "Which ending means 'I'?",
+     "q_ar": "أي لاحقة تدل على «أنا»؟",
      "choices": [
       "-tu",
       "-ta",
@@ -1529,6 +1596,7 @@
     },
     {
      "q": "What does katabnā mean?",
+     "q_ar": "ما معنى «كَتَبْنَا»؟",
      "choices": [
       "I wrote",
       "we wrote",
@@ -1538,6 +1606,7 @@
     },
     {
      "q": "What does kataba mean?",
+     "q_ar": "ما معنى «كَتَبَ»؟",
      "choices": [
       "he writes",
       "I wrote",
@@ -1586,6 +1655,7 @@
    "quiz": [
     {
      "q": "What does ayna mean?",
+     "q_ar": "ما معنى «أَيْنَ»؟",
      "choices": [
       "where",
       "when",
@@ -1595,6 +1665,7 @@
     },
     {
      "q": "How do you say 'I do not know'?",
+     "q_ar": "كيف تقول «لا أعرف»؟",
      "choices": [
       "aʿrif lā",
       "lā aʿrif",
@@ -1604,6 +1675,7 @@
     },
     {
      "q": "What does matā mean?",
+     "q_ar": "ما معنى «مَتَى»؟",
      "choices": [
       "why",
       "how",
@@ -1652,6 +1724,7 @@
    "quiz": [
     {
      "q": "What does urīdu mean?",
+     "q_ar": "ما معنى «أُرِيدُ»؟",
      "choices": [
       "I want",
       "I drink",
@@ -1661,6 +1734,7 @@
     },
     {
      "q": "What does wa- mean?",
+     "q_ar": "ماذا تعني «واو» العطف؟",
      "choices": [
       "with",
       "and",
@@ -1670,6 +1744,7 @@
     },
     {
      "q": "What does ladhīdh mean?",
+     "q_ar": "ما معنى «لَذِيذ»؟",
      "choices": [
       "expensive",
       "hot",
@@ -1718,6 +1793,7 @@
    "quiz": [
     {
      "q": "What does bikam mean?",
+     "q_ar": "ما معنى «بِكَم»؟",
      "choices": [
       "how much",
       "how many",
@@ -1727,6 +1803,7 @@
     },
     {
      "q": "What does hal do?",
+     "q_ar": "ما وظيفة «هل» في الجملة؟",
      "choices": [
       "means 'and'",
       "starts a yes-no question",
@@ -1736,6 +1813,7 @@
     },
     {
      "q": "What does ghālin mean?",
+     "q_ar": "ما معنى «غَالٍ»؟",
      "choices": [
       "cheap",
       "small",
@@ -1784,6 +1862,7 @@
    "quiz": [
     {
      "q": "Which day is al-jumuʿa?",
+     "q_ar": "أي يوم هو «الجُمُعَة»؟",
      "choices": [
       "Friday",
       "Monday",
@@ -1793,6 +1872,7 @@
     },
     {
      "q": "What does ghadan mean?",
+     "q_ar": "ما معنى «غَدًا»؟",
      "choices": [
       "today",
       "tomorrow",
@@ -1802,6 +1882,7 @@
     },
     {
      "q": "How do you ask the time?",
+     "q_ar": "كيف تسأل عن الوقت؟",
      "choices": [
       "matā s-sāʿa?",
       "ayna s-sāʿa?",
@@ -1850,6 +1931,7 @@
    "quiz": [
     {
      "q": "What does yasār mean?",
+     "q_ar": "ما معنى «يَسَار»؟",
      "choices": [
       "left",
       "right",
@@ -1859,6 +1941,7 @@
     },
     {
      "q": "What does qarīb mean?",
+     "q_ar": "ما معنى «قَرِيب»؟",
      "choices": [
       "far",
       "near",
@@ -1868,6 +1951,7 @@
     },
     {
      "q": "How do you ask 'Where is the station?'",
+     "q_ar": "كيف تسأل: أين المحطة؟",
      "choices": [
       "matā l-maḥaṭṭa?",
       "mā l-maḥaṭṭa?",
@@ -1916,6 +2000,7 @@
    "quiz": [
     {
      "q": "What does yalla mean?",
+     "q_ar": "ما معنى «يَلَّا» في اللهجة المصرية؟",
      "choices": [
       "let's go",
       "thank you",
@@ -1925,6 +2010,7 @@
     },
     {
      "q": "What does dilwa’ti mean?",
+     "q_ar": "ما معنى «دِلْوَأْتِي» في اللهجة المصرية؟",
      "choices": [
       "later",
       "now",
@@ -1934,6 +2020,7 @@
     },
     {
      "q": "What does ana kuwayyis mean?",
+     "q_ar": "ما معنى «أنا كُوَيِّس» في اللهجة المصرية؟",
      "choices": [
       "I am hungry",
       "I am tired",
@@ -1982,6 +2069,7 @@
    "quiz": [
     {
      "q": "What does hala mean?",
+     "q_ar": "ما معنى «هلا» في اللهجة الخليجية؟",
      "choices": [
       "hello",
       "goodbye",
@@ -1991,6 +2079,7 @@
     },
     {
      "q": "What does zayn mean?",
+     "q_ar": "ما معنى «زَيْن» في اللهجة الخليجية؟",
      "choices": [
       "bad",
       "good, fine",
@@ -2000,6 +2089,7 @@
     },
     {
      "q": "What does wayn mean?",
+     "q_ar": "ما معنى «وين» في اللهجة الخليجية؟",
      "choices": [
       "when",
       "who",
@@ -2048,6 +2138,7 @@
    "quiz": [
     {
      "q": "What is formal Arabic good for?",
+     "q_ar": "فيمَ تُستخدم العربية الفصحى؟",
      "choices": [
       "reading, writing and news",
       "only talking with friends",
@@ -2057,6 +2148,7 @@
     },
     {
      "q": "What does shukran jazīlan mean?",
+     "q_ar": "ما معنى «شُكْرًا جَزِيلًا»؟",
      "choices": [
       "you are welcome",
       "thank you very much",
@@ -2066,6 +2158,7 @@
     },
     {
      "q": "What does kayfa ḥāluka mean?",
+     "q_ar": "ما معنى «كَيْفَ حَالُك»؟",
      "choices": [
       "where are you?",
       "who are you?",

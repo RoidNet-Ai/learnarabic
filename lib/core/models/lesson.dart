@@ -35,17 +35,26 @@ class GrammarNote {
 }
 
 class LessonQuiz {
-  const LessonQuiz({required this.q, required this.choices, required this.ans});
+  const LessonQuiz({
+    required this.q,
+    required this.qAr,
+    required this.choices,
+    required this.ans,
+  });
 
   factory LessonQuiz.fromJson(Map<String, dynamic> j) => LessonQuiz(
         q: j['q'] as String,
+        qAr: j['q_ar'] as String,
         choices: (j['choices'] as List).cast<String>(),
         ans: j['ans'] as int,
       );
 
   final String q;
+  final String qAr;
   final List<String> choices;
   final int ans;
+
+  String prompt(String code) => _pick(code, q, qAr);
 }
 
 class Lesson {

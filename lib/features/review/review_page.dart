@@ -96,7 +96,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
         if (_find(lessons, id) case (final l, final qi))
           Card(
             child: ListTile(
-              title: Text(l.quiz[qi].q),
+              title: Text(l.quiz[qi].prompt(lang)),
               subtitle: Text(
                 '${l.title(lang)}\n${l.quiz[qi].choices[l.quiz[qi].ans]}',
                 textDirection: TextDirection.ltr,
@@ -144,7 +144,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
       Text('${_i + 1} / ${s.length}',
           style: Theme.of(context).textTheme.bodySmall),
       const SizedBox(height: 8),
-      Text(q.q, style: Theme.of(context).textTheme.titleLarge),
+      Text(q.prompt(lang), style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 20),
       for (var i = 0; i < q.choices.length; i++)
         Padding(
