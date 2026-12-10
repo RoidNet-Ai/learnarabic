@@ -102,6 +102,25 @@ String pageSig(WidgetTester t) {
   return parts.join('|');
 }
 
+// The first row of the list itself, by position in the content band rather than
+// by text: a right-to-left locale reverses the tab order, so "the first tab" is
+// not the lessons tab in Arabic and the walk used to end on settings.
+Offset? firstListRow(WidgetTester t) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  Offset? best;
+  for (final e in find.byType(Text).evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+    if (s.length < 4) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.38 || c.dy > size.height * 0.82) continue;
+      if (best == null || c.dy < best.dy) best = c;
+    } catch (_) {}
+  }
+  return best;
+}
+
 List<Offset> navBar(WidgetTester t) {
   final size = t.view.physicalSize / t.view.devicePixelRatio;
   final pts = <Offset>[];
@@ -310,6 +329,30 @@ void main() {
       steps++;
     }
     await shotScreen('main');
+    // The lesson detail comes from the list itself: tap the first lesson row.
+    // Waiting for the tab walk to reach it failed in Arabic, where the tabs are
+    // laid out right to left and the walk ended on settings instead.
+    if (n < 9) {
+      final row = firstListRow(t) ?? goButton(t);
+      if (row != null) {
+        debugPrint('STEP lesson-row');
+        await t.tapAt(row);
+        await pumpFor(t, 2500);
+        if (!await shotScreen('detail')) {
+          // An identical frame means the tap did not open a new screen. Go one
+          // level deeper instead of treating that as the end of the pass.
+          final g = goButton(t);
+          if (g != null) {
+            debugPrint('STEP lesson-open');
+            await t.tapAt(g);
+            await pumpFor(t, 2500);
+            await shotScreen('detail');
+          }
+        }
+        await t.binding.handlePopRoute();
+        await pumpFor(t, 1500);
+      }
+    }
     final tabs = navTargets(t);
     // The tab loop is only meaningful on the home screen. If onboarding never
     // finished, fail here instead of photographing the same screen four times.
@@ -335,7 +378,22 @@ void main() {
         await pumpFor(t, 1500);
         continue;
       }
-      if (await shotScreen('tab${tabNo + 1}')) tabNo++;
+      if (await shotScreen('tab${tabNo + 1}')) {
+        tabNo++;
+      } else {
+        // A frame identical to an earlier one means this tab shows a screen we
+        // already have. Go one level deeper through its own call to action
+        // rather than accepting a short set.
+        final g = goButton(t);
+        if (g != null) {
+          debugPrint('STEP tab${tabNo + 1}-deep');
+          await t.tapAt(g);
+          await pumpFor(t, 2500);
+          await shotScreen('tab${tabNo + 1}-deep');
+          await t.binding.handlePopRoute();
+          await pumpFor(t, 1500);
+        }
+      }
     }
     await t.tapAt(home);
     await pumpFor(t, 2000);
