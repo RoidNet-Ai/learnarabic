@@ -52,6 +52,21 @@ List<Offset> navTargets(WidgetTester t) {
   return navBar(t);
 }
 
+// What the screen actually says, so a failed step explains itself in the log
+// instead of needing another run to guess at.
+List<String> visibleTexts(WidgetTester t, {int max = 14}) {
+  final out = <String>[];
+  for (final e in find.byType(Text).evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+    if (s.isEmpty) continue;
+    if (out.contains(s)) continue;
+    out.add(s);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
 Offset? goButton(WidgetTester t) {
   Offset? best;
   for (final e in find.byType(Text).evaluate()) {
@@ -123,10 +138,21 @@ String pageSig(WidgetTester t) {
 // A lesson row: a ListTile whose leading is the round lesson badge. Position and
 // text both lie here - in Arabic the first row in the band is the review card,
 // and the tab order is mirrored - so the walk picks the row by what it is.
+// A lesson row, identified by its badge: a circular avatar holding either the
+// lesson number or a tick for a finished lesson. The review card at the top of
+// the home screen is a ListTile with a circular avatar as well, and matching on
+// "any avatar" opened the review instead of a lesson, which is why the Arabic
+// pass photographed the mistakes list as its detail frame.
 Offset? lessonTile(WidgetTester t) {
   for (final e in find.byType(ListTile).evaluate()) {
     final w = e.widget as ListTile;
-    if (w.leading is! CircleAvatar) continue;
+    final lead = w.leading;
+    if (lead is! CircleAvatar) continue;
+    final child = lead.child;
+    final badge = child is Text ||
+        (child is Icon &&
+            (child.icon == Icons.check_rounded || child.icon == Icons.check));
+    if (!badge) continue;
     try {
       return t.getCenter(find.byElementPredicate((x) => x == e));
     } catch (_) {}
@@ -438,10 +464,12 @@ void main() {
               await pumpFor(t, 2500);
               await shotScreen('quiz');
             } else {
-              debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen');
+              debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen; '
+                  'texts=${visibleTexts(t).join(" | ")}');
             }
           } else {
-            debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen');
+            debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen; '
+                'texts=${visibleTexts(t).join(" | ")}');
           }
         }
         await t.binding.handlePopRoute();
@@ -485,9 +513,10 @@ void main() {
       await t.tapAt(p);
       await pumpFor(t, 2500);
       if (navTargets(t).length < 2) {
-        // That tap opened a nested flow instead of switching tabs. Back out so
-        // the next shot is not taken inside it.
-        debugPrint('BACK tab${tabNo + 1}: left the shell');
+        // That tab opens a screen of its own rather than switching tabs, and it
+        // is a screen the store set wants. Shoot it, then come back.
+        debugPrint('STEP tab${tabNo + 1}: the tab opens a screen of its own');
+        if (await shotScreen('tab${tabNo + 1}')) tabNo++;
         await t.binding.handlePopRoute();
         await pumpFor(t, 1500);
         continue;
