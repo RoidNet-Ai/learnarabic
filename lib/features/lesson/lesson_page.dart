@@ -144,6 +144,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
   Widget _lessonBody(BuildContext context, List<Lesson> all) {
     final progress = ref.watch(progressProvider);
     final theme = Theme.of(context);
+    final code = Localizations.localeOf(context).languageCode;
     final done = progress.doneIds.contains(lesson.id);
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -183,7 +184,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(p.en, textDirection: TextDirection.ltr, style: theme.textTheme.bodyMedium),
+                  Text(p.gloss(code), textDirection: TextDirection.ltr, style: theme.textTheme.bodyMedium),
                 ],
               ),
             ),
@@ -197,12 +198,12 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${context.tr('grammarTitle')}: ${lesson.grammar.point}',
+                  '${context.tr('grammarTitle')}: ${lesson.grammar.pointFor(code)}',
                   style: theme.textTheme.titleSmall,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  lesson.grammar.explain,
+                  lesson.grammar.explainFor(code),
                   textDirection: TextDirection.ltr,
                   style: theme.textTheme.bodyMedium?.copyWith(height: 1.6),
                 ),
@@ -366,7 +367,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  q.choices[i],
+                  q.options(strings.code)[i],
                   textDirection: TextDirection.ltr,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),

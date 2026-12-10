@@ -65,7 +65,7 @@ class HomePage extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 16, bottom: 4),
                       child: Text(
-                        hi ? unit.titleAr : unit.titleEn,
+                        unit.title(Localizations.localeOf(context).languageCode),
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(
                               color: Theme.of(context).colorScheme.primary,
@@ -320,9 +320,8 @@ class _Hero extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      Localizations.localeOf(context).languageCode == 'ar'
-                          ? next.title('ar')
-                          : next.title('en'),
+                      next.title(
+                          Localizations.localeOf(context).languageCode),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: t.bodyMedium?.copyWith(color: Colors.white70),

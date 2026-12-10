@@ -98,7 +98,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
             child: ListTile(
               title: Text(l.quiz[qi].prompt(lang)),
               subtitle: Text(
-                '${l.title(lang)}\n${l.quiz[qi].choices[l.quiz[qi].ans]}',
+                '${l.title(lang)}\n${l.quiz[qi].options(lang)[l.quiz[qi].ans]}',
                 textDirection: TextDirection.ltr,
               ),
               isThreeLine: true,
@@ -172,7 +172,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
                   },
             child: Align(
               alignment: Alignment.centerLeft,
-              child: Text(q.choices[i],
+              child: Text(q.options(lang)[i],
                   textDirection: TextDirection.ltr,
                   style: Theme.of(context).textTheme.bodyLarge),
             ),

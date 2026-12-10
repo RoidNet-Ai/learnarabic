@@ -5,27 +5,32 @@
   {
    "id": "script",
    "title_en": "The alphabet",
-   "title_ar": "الحروف الهجائية"
+   "title_ar": "الحروف الهجائية",
+   "title_tr": "Alfabe"
   },
   {
    "id": "basics",
    "title_en": "First words",
-   "title_ar": "كلمات أولى"
+   "title_ar": "كلمات أولى",
+   "title_tr": "İlk kelimeler"
   },
   {
    "id": "grammar",
    "title_en": "Core grammar",
-   "title_ar": "القواعد الأساسية"
+   "title_ar": "القواعد الأساسية",
+   "title_tr": "Temel dilbilgisi"
   },
   {
    "id": "daily",
    "title_en": "Daily life",
-   "title_ar": "الحياة اليومية"
+   "title_ar": "الحياة اليومية",
+   "title_tr": "Günlük hayat"
   },
   {
    "id": "dialect",
    "title_en": "Dialects",
-   "title_ar": "اللهجات"
+   "title_ar": "اللهجات",
+   "title_tr": "Lehçeler"
   }
  ],
  "lessons": [
@@ -34,41 +39,50 @@
    "unit": "script",
    "title_en": "Letters 1: alif, bā', tā', thā'",
    "title_ar": "الحروف 1: ا ب ت ث",
+   "title_tr": "Harfler 1: elif, be, te, se",
    "phrases": [
     {
      "ar": "بَاب",
      "tr": "bāb",
-     "en": "door"
+     "en": "door",
+     "gloss_tr": "kapı"
     },
     {
      "ar": "تَاج",
      "tr": "tāj",
-     "en": "crown"
+     "en": "crown",
+     "gloss_tr": "taç"
     },
     {
      "ar": "ثَوْب",
      "tr": "thawb",
-     "en": "robe, garment"
+     "en": "robe, garment",
+     "gloss_tr": "cübbe, giysi"
     },
     {
      "ar": "أَب",
      "tr": "ab",
-     "en": "father"
+     "en": "father",
+     "gloss_tr": "baba"
     },
     {
      "ar": "بَيْت",
      "tr": "bayt",
-     "en": "house"
+     "en": "house",
+     "gloss_tr": "ev"
     }
    ],
    "grammar": {
     "point": "Writing direction",
-    "explain": "Arabic is written and read from right to left. The alphabet has 28 letters, and most of them join to the next letter. The letters ب ت ث share one shape and differ only by their dots: one dot below, two dots above, three dots above."
+    "explain": "Arabic is written and read from right to left. The alphabet has 28 letters, and most of them join to the next letter. The letters ب ت ث share one shape and differ only by their dots: one dot below, two dots above, three dots above.",
+    "point_tr": "Yazı yönü",
+    "explain_tr": "Arapça sağdan sola yazılır ve okunur. Alfabede 28 harf vardır ve çoğu kendinden sonraki harfe bağlanır. ب ت ث aynı gövdeyi paylaşır, yalnızca noktaları farklıdır: biri altta, ikisi üstte, üçü üstte."
    },
    "quiz": [
     {
      "q": "Which letter is bā'?",
      "q_ar": "أي حرف هو الباء؟",
+     "q_tr": "Hangisi bâ harfi?",
      "choices": [
       "ب",
       "ت",
@@ -79,6 +93,7 @@
     {
      "q": "Which letter has three dots above?",
      "q_ar": "أي حرف فوقه ثلاث نقاط؟",
+     "q_tr": "Hangi harfin üstünde üç nokta var?",
      "choices": [
       "ب",
       "ث",
@@ -89,10 +104,16 @@
     {
      "q": "Which direction is Arabic written?",
      "q_ar": "في أي اتجاه تُكتب اللغة العربية؟",
+     "q_tr": "Arapça hangi yönde yazılır?",
      "choices": [
       "Left to right",
       "Top to bottom",
       "Right to left"
+     ],
+     "choices_tr": [
+      "Soldan sağa",
+      "Yukarıdan aşağıya",
+      "Sağdan sola"
      ],
      "ans": 2
     }
@@ -103,41 +124,50 @@
    "unit": "script",
    "title_en": "Letters 2: jīm, ḥā', khā', dāl",
    "title_ar": "الحروف 2: ج ح خ د",
+   "title_tr": "Harfler 2: cim, ha, hı, dal",
    "phrases": [
     {
      "ar": "جَمَل",
      "tr": "jamal",
-     "en": "camel"
+     "en": "camel",
+     "gloss_tr": "deve"
     },
     {
      "ar": "حَلِيب",
      "tr": "ḥalīb",
-     "en": "milk"
+     "en": "milk",
+     "gloss_tr": "süt"
     },
     {
      "ar": "خُبْز",
      "tr": "khubz",
-     "en": "bread"
+     "en": "bread",
+     "gloss_tr": "ekmek"
     },
     {
      "ar": "دَرْس",
      "tr": "dars",
-     "en": "lesson"
+     "en": "lesson",
+     "gloss_tr": "ders"
     },
     {
      "ar": "جَدّ",
      "tr": "jadd",
-     "en": "grandfather"
+     "en": "grandfather",
+     "gloss_tr": "dede"
     }
    ],
    "grammar": {
     "point": "Three look-alike letters",
-    "explain": "ج ح خ share one shape. ج has a dot inside (j), ح has no dot (a breathy, throaty h), خ has a dot above (like ch in Scottish loch). The letter د does not join to the letter after it."
+    "explain": "ج ح خ share one shape. ج has a dot inside (j), ح has no dot (a breathy, throaty h), خ has a dot above (like ch in Scottish loch). The letter د does not join to the letter after it.",
+    "point_tr": "Üç benzer harf",
+    "explain_tr": "ج ح خ aynı gövdeyi paylaşır. ج'nin gövdesinin içinde nokta vardır (c), ح noktasızdır (boğazdan gelen yumuşak bir h), خ'nin üstünde nokta vardır (Türkçedeki hırıltılı h gibi). د harfi kendinden sonraki harfe bağlanmaz."
    },
    "quiz": [
     {
      "q": "Which letter has a dot inside its curve?",
      "q_ar": "أي حرف فيه نقطة داخل المنحنى؟",
+     "q_tr": "Hangi harfin gövdesinin içinde nokta var?",
      "choices": [
       "ج",
       "ح",
@@ -148,6 +178,7 @@
     {
      "q": "Which word means bread?",
      "q_ar": "أي كلمة تعني «الخبز»؟",
+     "q_tr": "Hangisi ekmek demek?",
      "choices": [
       "حَلِيب",
       "خُبْز",
@@ -158,6 +189,7 @@
     {
      "q": "Which letter is dāl?",
      "q_ar": "أي حرف هو الدال؟",
+     "q_tr": "Hangisi dal harfi?",
      "choices": [
       "ج",
       "خ",
@@ -172,41 +204,50 @@
    "unit": "script",
    "title_en": "Letters 3: dhāl, rā', zāy, sīn",
    "title_ar": "الحروف 3: ذ ر ز س",
+   "title_tr": "Harfler 3: zel, ra, ze, sin",
    "phrases": [
     {
      "ar": "ذَهَب",
      "tr": "dhahab",
-     "en": "gold"
+     "en": "gold",
+     "gloss_tr": "altın"
     },
     {
      "ar": "رَجُل",
      "tr": "rajul",
-     "en": "man"
+     "en": "man",
+     "gloss_tr": "adam"
     },
     {
      "ar": "زَهْرَة",
      "tr": "zahra",
-     "en": "flower"
+     "en": "flower",
+     "gloss_tr": "çiçek"
     },
     {
      "ar": "سَمَك",
      "tr": "samak",
-     "en": "fish"
+     "en": "fish",
+     "gloss_tr": "balık"
     },
     {
      "ar": "زَيْت",
      "tr": "zayt",
-     "en": "oil"
+     "en": "oil",
+     "gloss_tr": "yağ"
     }
    ],
    "grammar": {
     "point": "Letters that do not join",
-    "explain": "Six letters join only to the letter before them, never to the one after: ا د ذ ر ز و. After one of them the next letter starts a new shape, even inside a word."
+    "explain": "Six letters join only to the letter before them, never to the one after: ا د ذ ر ز و. After one of them the next letter starts a new shape, even inside a word.",
+    "point_tr": "Bağlanmayan harfler",
+    "explain_tr": "Altı harf yalnızca kendinden önceki harfe bağlanır, sonrakine asla: ا د ذ ر ز و. Bunlardan biri geldiğinde sonraki harf kelimenin içinde bile yeni bir gövdeyle başlar."
    },
    "quiz": [
     {
      "q": "Which letter does NOT join to the letter after it?",
      "q_ar": "أي حرف لا يتصل بالحرف الذي بعده؟",
+     "q_tr": "Hangi harf kendinden sonraki harfe bağlanmaz?",
      "choices": [
       "ر",
       "ب",
@@ -217,6 +258,7 @@
     {
      "q": "Which word means fish?",
      "q_ar": "أي كلمة تعني «السمك»؟",
+     "q_tr": "Hangisi balık demek?",
      "choices": [
       "ذَهَب",
       "سَمَك",
@@ -227,6 +269,7 @@
     {
      "q": "Which letter is zāy?",
      "q_ar": "أي حرف هو الزاي؟",
+     "q_tr": "Hangisi ze harfi?",
      "choices": [
       "ر",
       "ذ",
@@ -241,41 +284,50 @@
    "unit": "script",
    "title_en": "Letters 4: shīn, ṣād, ḍād, ṭā'",
    "title_ar": "الحروف 4: ش ص ض ط",
+   "title_tr": "Harfler 4: şın, sad, dad, tı",
    "phrases": [
     {
      "ar": "شَمْس",
      "tr": "shams",
-     "en": "sun"
+     "en": "sun",
+     "gloss_tr": "güneş"
     },
     {
      "ar": "صَبَاح",
      "tr": "ṣabāḥ",
-     "en": "morning"
+     "en": "morning",
+     "gloss_tr": "sabah"
     },
     {
      "ar": "ضَيْف",
      "tr": "ḍayf",
-     "en": "guest"
+     "en": "guest",
+     "gloss_tr": "misafir"
     },
     {
      "ar": "طَالِب",
      "tr": "ṭālib",
-     "en": "student"
+     "en": "student",
+     "gloss_tr": "öğrenci"
     },
     {
      "ar": "طَاوِلَة",
      "tr": "ṭāwila",
-     "en": "table"
+     "en": "table",
+     "gloss_tr": "masa"
     }
    ],
    "grammar": {
     "point": "Heavy letters",
-    "explain": "ص ض ط (and ظ) are called emphatic: say them with the back of the tongue raised, so nearby vowels sound deeper. Compare س (sīn) with ص (ṣād). ش has three dots above and sounds like sh."
+    "explain": "ص ض ط (and ظ) are called emphatic: say them with the back of the tongue raised, so nearby vowels sound deeper. Compare س (sīn) with ص (ṣād). ش has three dots above and sounds like sh.",
+    "point_tr": "Kalın harfler",
+    "explain_tr": "ص ض ط (ve ظ) kalın harflerdir: dilin arkası kalkarak söylenir, yanlarındaki sesliler daha kalın duyulur. س (sin) ile ص (sad) karşılaştır. ش'nin üstünde üç nokta vardır ve ş gibi okunur."
    },
    "quiz": [
     {
      "q": "Which letter sounds like English sh?",
      "q_ar": "أي حرف يُنطق مثل «sh» في الإنجليزية؟",
+     "q_tr": "Hangi harf ş gibi okunur?",
      "choices": [
       "ش",
       "س",
@@ -286,6 +338,7 @@
     {
      "q": "Which word means table?",
      "q_ar": "أي كلمة تعني «الطاولة»؟",
+     "q_tr": "Hangisi masa demek?",
      "choices": [
       "شَمْس",
       "طَاوِلَة",
@@ -296,6 +349,7 @@
     {
      "q": "Which letter is ṣād?",
      "q_ar": "أي حرف هو الصاد؟",
+     "q_tr": "Hangisi sad harfi?",
      "choices": [
       "س",
       "ش",
@@ -310,41 +364,50 @@
    "unit": "script",
    "title_en": "Letters 5: ẓā', ʿayn, ghayn, fā'",
    "title_ar": "الحروف 5: ظ ع غ ف",
+   "title_tr": "Harfler 5: zı, ayn, gayn, fe",
    "phrases": [
     {
      "ar": "ظُهْر",
      "tr": "ẓuhr",
-     "en": "noon"
+     "en": "noon",
+     "gloss_tr": "öğle"
     },
     {
      "ar": "عَيْن",
      "tr": "ʿayn",
-     "en": "eye"
+     "en": "eye",
+     "gloss_tr": "göz"
     },
     {
      "ar": "غُرْفَة",
      "tr": "ghurfa",
-     "en": "room"
+     "en": "room",
+     "gloss_tr": "oda"
     },
     {
      "ar": "فِيل",
      "tr": "fīl",
-     "en": "elephant"
+     "en": "elephant",
+     "gloss_tr": "fil"
     },
     {
      "ar": "عَرَبِيّ",
      "tr": "ʿarabī",
-     "en": "Arabic, Arab"
+     "en": "Arabic, Arab",
+     "gloss_tr": "Arap, Arapça"
     }
    ],
    "grammar": {
     "point": "Two sounds with no English match",
-    "explain": "ع (ʿayn) is a tight, voiced sound made deep in the throat. غ (ghayn) is like a soft gargled r, similar to the French r. Listen to native speakers and copy them."
+    "explain": "ع (ʿayn) is a tight, voiced sound made deep in the throat. غ (ghayn) is like a soft gargled r, similar to the French r. Listen to native speakers and copy them.",
+    "point_tr": "Türkçede karşılığı olmayan iki ses",
+    "explain_tr": "ع (ayn) boğazın derininden çıkan, gırtlaktan gelen bir sestir. غ (gayn) yumuşak, gargaraya benzer bir g'dir; Fransızcadaki r'ye benzer. Anadili Arapça olanları dinleyip onları taklit et."
    },
    "quiz": [
     {
      "q": "Which letter is ʿayn?",
      "q_ar": "أي حرف هو العين؟",
+     "q_tr": "Hangisi ayn harfi?",
      "choices": [
       "ع",
       "غ",
@@ -355,6 +418,7 @@
     {
      "q": "Which word means room?",
      "q_ar": "أي كلمة تعني «الغرفة»؟",
+     "q_tr": "Hangisi oda demek?",
      "choices": [
       "عَيْن",
       "غُرْفَة",
@@ -365,6 +429,7 @@
     {
      "q": "Which letter is ghayn?",
      "q_ar": "أي حرف هو الغين؟",
+     "q_tr": "Hangisi gayn harfi?",
      "choices": [
       "ع",
       "ظ",
@@ -379,41 +444,50 @@
    "unit": "script",
    "title_en": "Letters 6: qāf, kāf, lām, mīm",
    "title_ar": "الحروف 6: ق ك ل م",
+   "title_tr": "Harfler 6: kaf, kef, lam, mim",
    "phrases": [
     {
      "ar": "قَلَم",
      "tr": "qalam",
-     "en": "pen"
+     "en": "pen",
+     "gloss_tr": "kalem"
     },
     {
      "ar": "كِتَاب",
      "tr": "kitāb",
-     "en": "book"
+     "en": "book",
+     "gloss_tr": "kitap"
     },
     {
      "ar": "لَيْل",
      "tr": "layl",
-     "en": "night"
+     "en": "night",
+     "gloss_tr": "gece"
     },
     {
      "ar": "مَاء",
      "tr": "mā’",
-     "en": "water"
+     "en": "water",
+     "gloss_tr": "su"
     },
     {
      "ar": "كَلْب",
      "tr": "kalb",
-     "en": "dog"
+     "en": "dog",
+     "gloss_tr": "köpek"
     }
    ],
    "grammar": {
     "point": "Qāf and kāf",
-    "explain": "ق is a deep k made at the back of the throat. ك is the normal k. Dialects pronounce ق differently: a glottal stop in Cairo, a g in the Gulf. In formal Arabic it stays a deep q."
+    "explain": "ق is a deep k made at the back of the throat. ك is the normal k. Dialects pronounce ق differently: a glottal stop in Cairo, a g in the Gulf. In formal Arabic it stays a deep q.",
+    "point_tr": "Kaf ve kef",
+    "explain_tr": "ق boğazın arkasından çıkan kalın bir k'dir. ك normal k'dir. Lehçelerde ق farklı söylenir: Kahire'de gırtlak duraklaması, Körfez'de g. Fusha'da kalın k olarak kalır."
    },
    "quiz": [
     {
      "q": "Which word means book?",
      "q_ar": "أي كلمة تعني «الكتاب»؟",
+     "q_tr": "Hangisi kitap demek?",
      "choices": [
       "كِتَاب",
       "قَلَم",
@@ -424,6 +498,7 @@
     {
      "q": "Which letter is mīm?",
      "q_ar": "أي حرف هو الميم؟",
+     "q_tr": "Hangisi mim harfi?",
      "choices": [
       "ل",
       "م",
@@ -434,6 +509,7 @@
     {
      "q": "Which word means water?",
      "q_ar": "أي كلمة تعني «الماء»؟",
+     "q_tr": "Hangisi su demek?",
      "choices": [
       "لَيْل",
       "قَلَم",
@@ -448,41 +524,50 @@
    "unit": "script",
    "title_en": "Letters 7: nūn, hā', wāw, yā'",
    "title_ar": "الحروف 7: ن ه و ي",
+   "title_tr": "Harfler 7: nun, he, vav, ye",
    "phrases": [
     {
      "ar": "نَهْر",
      "tr": "nahr",
-     "en": "river"
+     "en": "river",
+     "gloss_tr": "nehir"
     },
     {
      "ar": "هَدِيَّة",
      "tr": "hadiyya",
-     "en": "gift"
+     "en": "gift",
+     "gloss_tr": "hediye"
     },
     {
      "ar": "وَلَد",
      "tr": "walad",
-     "en": "boy"
+     "en": "boy",
+     "gloss_tr": "oğlan"
     },
     {
      "ar": "يَد",
      "tr": "yad",
-     "en": "hand"
+     "en": "hand",
+     "gloss_tr": "el"
     },
     {
      "ar": "نُور",
      "tr": "nūr",
-     "en": "light"
+     "en": "light",
+     "gloss_tr": "ışık"
     }
    ],
    "grammar": {
     "point": "Consonants and long vowels",
-    "explain": "و and ي are consonants (w, y) and also long vowels (ū, ī). ا is the long vowel ā. ه is a light h. With these the alphabet is complete."
+    "explain": "و and ي are consonants (w, y) and also long vowels (ū, ī). ا is the long vowel ā. ه is a light h. With these the alphabet is complete.",
+    "point_tr": "Sessizler ve uzun sesliler",
+    "explain_tr": "و ve ي hem sessiz (v, y) hem de uzun sesli (û, î) olur. ا uzun â sesidir. ه yumuşak bir h'dir. Bu harflerle alfabe tamamlanır."
    },
    "quiz": [
     {
      "q": "Which letter is hā'?",
      "q_ar": "أي حرف هو الهاء؟",
+     "q_tr": "Hangisi he harfi?",
      "choices": [
       "ه",
       "و",
@@ -493,6 +578,7 @@
     {
      "q": "Which word means hand?",
      "q_ar": "أي كلمة تعني «اليد»؟",
+     "q_tr": "Hangisi el demek?",
      "choices": [
       "وَلَد",
       "يَد",
@@ -503,6 +589,7 @@
     {
      "q": "Which letter can be both w and ū?",
      "q_ar": "أي حرف يُقرأ w أو ū؟",
+     "q_tr": "Hangi harf hem v hem û olabilir?",
      "choices": [
       "ن",
       "ه",
@@ -517,41 +604,50 @@
    "unit": "script",
    "title_en": "Short vowels and marks",
    "title_ar": "الحركات والعلامات",
+   "title_tr": "Kısa sesliler ve işaretler",
    "phrases": [
     {
      "ar": "كَتَبَ",
      "tr": "kataba",
-     "en": "he wrote"
+     "en": "he wrote",
+     "gloss_tr": "yazdı"
     },
     {
      "ar": "كُتُب",
      "tr": "kutub",
-     "en": "books"
+     "en": "books",
+     "gloss_tr": "kitaplar"
     },
     {
      "ar": "مَدْرَسَة",
      "tr": "madrasa",
-     "en": "school"
+     "en": "school",
+     "gloss_tr": "okul"
     },
     {
      "ar": "مُعَلِّم",
      "tr": "muʿallim",
-     "en": "teacher"
+     "en": "teacher",
+     "gloss_tr": "öğretmen"
     },
     {
      "ar": "بِنْت",
      "tr": "bint",
-     "en": "girl"
+     "en": "girl",
+     "gloss_tr": "kız çocuk"
     }
    ],
    "grammar": {
     "point": "Fatḥa, kasra, ḍamma",
-    "explain": "Short vowels are small marks: َ fatḥa (a) above the letter, ِ kasra (i) below it, ُ ḍamma (u) above it. ْ sukūn means no vowel. ّ shadda doubles a letter: مُعَلِّم has a doubled lām. Most books and websites leave these marks out."
+    "explain": "Short vowels are small marks: َ fatḥa (a) above the letter, ِ kasra (i) below it, ُ ḍamma (u) above it. ْ sukūn means no vowel. ّ shadda doubles a letter: مُعَلِّم has a doubled lām. Most books and websites leave these marks out.",
+    "point_tr": "Fetha, kesra, damme",
+    "explain_tr": "Kısa sesliler küçük işaretlerdir: harfin üstünde َ fetha (a), altında ِ kesra (i), üstünde ُ damme (u). ْ sükûn sesli olmadığını gösterir. ّ şedde harfi ikizler: مُعَلِّم'de lam ikizdir. Çoğu kitap ve internet sitesi bu işaretleri yazmaz."
    },
    "quiz": [
     {
      "q": "Which mark gives the sound 'i'?",
      "q_ar": "أي علامة تُعطي صوت «i»؟",
+     "q_tr": "Hangi işaret i sesini verir?",
      "choices": [
       "بِ",
       "بَ",
@@ -562,6 +658,7 @@
     {
      "q": "Which mark doubles a letter?",
      "q_ar": "أي علامة تُضاعف الحرف؟",
+     "q_tr": "Hangi işaret harfi ikizler?",
      "choices": [
       "ْ",
       "ّ",
@@ -572,6 +669,7 @@
     {
      "q": "How is كَتَبَ read?",
      "q_ar": "كيف تُقرأ كلمة «كَتَبَ»؟",
+     "q_tr": "كَتَبَ nasıl okunur?",
      "choices": [
       "kutiba",
       "katbu",
@@ -586,41 +684,50 @@
    "unit": "basics",
    "title_en": "Greetings",
    "title_ar": "التحيات",
+   "title_tr": "Selamlaşma",
    "phrases": [
     {
      "ar": "السَّلَامُ عَلَيْكُمْ",
      "tr": "as-salāmu ʿalaykum",
-     "en": "peace be upon you"
+     "en": "peace be upon you",
+     "gloss_tr": "esenlik üzerinize olsun"
     },
     {
      "ar": "وَعَلَيْكُمُ السَّلَام",
      "tr": "wa ʿalaykumu s-salām",
-     "en": "and upon you peace (reply)"
+     "en": "and upon you peace (reply)",
+     "gloss_tr": "ve sizin üzerinize de esenlik olsun (cevap)"
     },
     {
      "ar": "صَبَاحُ الخَيْر",
      "tr": "ṣabāḥ al-khayr",
-     "en": "good morning"
+     "en": "good morning",
+     "gloss_tr": "günaydın"
     },
     {
      "ar": "صَبَاحُ النُّور",
      "tr": "ṣabāḥ an-nūr",
-     "en": "good morning (reply)"
+     "en": "good morning (reply)",
+     "gloss_tr": "günaydın (cevap)"
     },
     {
      "ar": "مَسَاءُ الخَيْر",
      "tr": "masā’ al-khayr",
-     "en": "good evening"
+     "en": "good evening",
+     "gloss_tr": "iyi akşamlar"
     }
    ],
    "grammar": {
     "point": "Greeting and reply",
-    "explain": "Arabic greetings come in pairs: you answer a greeting with a slightly richer one. Salām greets at any time of day. Say ṣabāḥ al-khayr in the morning and answer ṣabāḥ an-nūr."
+    "explain": "Arabic greetings come in pairs: you answer a greeting with a slightly richer one. Salām greets at any time of day. Say ṣabāḥ al-khayr in the morning and answer ṣabāḥ an-nūr.",
+    "point_tr": "Selam ve cevabı",
+    "explain_tr": "Arapça selamlar ikili gelir: bir selama biraz daha zengin bir cevap verilir. Selam günün her saatinde kullanılır. Sabahleyin ṣabāḥ al-khayr dersin, cevabı ṣabāḥ an-nūr olur."
    },
    "quiz": [
     {
      "q": "What do you answer to ṣabāḥ al-khayr?",
      "q_ar": "بماذا ترد على «صَبَاح الخَيْر»؟",
+     "q_tr": "ṣabāḥ al-khayr'a ne cevap verilir?",
      "choices": [
       "ṣabāḥ an-nūr",
       "masā’ al-khayr",
@@ -631,20 +738,32 @@
     {
      "q": "What does as-salāmu ʿalaykum mean?",
      "q_ar": "ما معنى «السَّلَامُ عَلَيْكُم»؟",
+     "q_tr": "as-salāmu ʿalaykum ne demek?",
      "choices": [
       "good night",
       "peace be upon you",
       "how much is it"
+     ],
+     "choices_tr": [
+      "iyi geceler",
+      "esenlik üzerinize olsun",
+      "ne kadar"
      ],
      "ans": 1
     },
     {
      "q": "What does masā’ al-khayr mean?",
      "q_ar": "ما معنى «مَسَاء الخَيْر»؟",
+     "q_tr": "masā’ al-khayr ne demek?",
      "choices": [
       "good morning",
       "thank you",
       "good evening"
+     ],
+     "choices_tr": [
+      "günaydın",
+      "teşekkür ederim",
+      "iyi akşamlar"
      ],
      "ans": 2
     }
@@ -655,52 +774,72 @@
    "unit": "basics",
    "title_en": "Polite words",
    "title_ar": "كلمات المجاملة",
+   "title_tr": "Nezaket sözleri",
    "phrases": [
     {
      "ar": "شُكْرًا",
      "tr": "shukran",
-     "en": "thank you"
+     "en": "thank you",
+     "gloss_tr": "teşekkür ederim"
     },
     {
      "ar": "عَفْوًا",
      "tr": "ʿafwan",
-     "en": "you are welcome"
+     "en": "you are welcome",
+     "gloss_tr": "rica ederim"
     },
     {
      "ar": "مِنْ فَضْلِكَ",
      "tr": "min faḍlika",
-     "en": "please (to a man)"
+     "en": "please (to a man)",
+     "gloss_tr": "lütfen (erkeğe)"
     },
     {
      "ar": "نَعَمْ",
      "tr": "naʿam",
-     "en": "yes"
+     "en": "yes",
+     "gloss_tr": "evet"
     },
     {
      "ar": "لَا",
      "tr": "lā",
-     "en": "no"
+     "en": "no",
+     "gloss_tr": "hayır"
     }
    ],
    "grammar": {
     "point": "Speaking to a man or a woman",
-    "explain": "Arabic changes some words for the person you address. To a man, add -ka (min faḍlika). To a woman, add -ki (min faḍliki). The written form is the same except for the final vowel mark."
+    "explain": "Arabic changes some words for the person you address. To a man, add -ka (min faḍlika). To a woman, add -ki (min faḍliki). The written form is the same except for the final vowel mark.",
+    "point_tr": "Erkeğe ve kadına hitap",
+    "explain_tr": "Arapça, hitap ettiğin kişiye göre bazı kelimeleri değiştirir. Erkeğe -ka eki gelir (min faḍlika). Kadına -ki eki gelir (min faḍliki). Yazılış, sondaki sesli işareti dışında aynıdır."
    },
    "quiz": [
     {
      "q": "What does shukran mean?",
      "q_ar": "ما معنى «شُكْرًا»؟",
+     "q_tr": "shukran ne demek?",
      "choices": [
       "thank you",
       "please",
       "yes"
+     ],
+     "choices_tr": [
+      "teşekkür ederim",
+      "lütfen",
+      "evet"
      ],
      "ans": 0
     },
     {
      "q": "How do you say 'please' to a woman?",
      "q_ar": "كيف تقول «من فضلك» لامرأة؟",
+     "q_tr": "Bir kadına 'lütfen' nasıl denir?",
      "choices": [
+      "min faḍlika",
+      "min faḍliki",
+      "min faḍlihi"
+     ],
+     "choices_tr": [
       "min faḍlika",
       "min faḍliki",
       "min faḍlihi"
@@ -710,10 +849,16 @@
     {
      "q": "What does lā mean?",
      "q_ar": "ما معنى «لَا»؟",
+     "q_tr": "lā ne demek?",
      "choices": [
       "yes",
       "please",
       "no"
+     ],
+     "choices_tr": [
+      "evet",
+      "lütfen",
+      "hayır"
      ],
      "ans": 2
     }
@@ -724,42 +869,56 @@
    "unit": "basics",
    "title_en": "Introducing yourself",
    "title_ar": "التعريف بالنفس",
+   "title_tr": "Kendini tanıtma",
    "phrases": [
     {
      "ar": "اِسْمِي سَارَة",
      "tr": "ismī Sāra",
-     "en": "my name is Sara"
+     "en": "my name is Sara",
+     "gloss_tr": "benim adım Sara"
     },
     {
      "ar": "أَنَا مِنْ مِصْر",
      "tr": "ana min Miṣr",
-     "en": "I am from Egypt"
+     "en": "I am from Egypt",
+     "gloss_tr": "ben Mısır'danım"
     },
     {
      "ar": "أَنَا طَالِب",
      "tr": "ana ṭālib",
-     "en": "I am a student (man)"
+     "en": "I am a student (man)",
+     "gloss_tr": "ben öğrenciyim (erkek)"
     },
     {
      "ar": "أَنَا طَالِبَة",
      "tr": "ana ṭāliba",
-     "en": "I am a student (woman)"
+     "en": "I am a student (woman)",
+     "gloss_tr": "ben öğrenciyim (kadın)"
     },
     {
      "ar": "تَشَرَّفْنَا",
      "tr": "tasharrafnā",
-     "en": "pleased to meet you"
+     "en": "pleased to meet you",
+     "gloss_tr": "tanıştığımıza memnun oldum"
     }
    ],
    "grammar": {
     "point": "No 'to be' in the present",
-    "explain": "Arabic has no word for 'am, is, are' in the present. You put two nouns side by side: ana ṭālib, literally 'I student'. The ending -ī means 'my': ism (name), ismī (my name)."
+    "explain": "Arabic has no word for 'am, is, are' in the present. You put two nouns side by side: ana ṭālib, literally 'I student'. The ending -ī means 'my': ism (name), ismī (my name).",
+    "point_tr": "Şimdiki zamanda 'olmak' yok",
+    "explain_tr": "Arapçada şimdiki zamanda 'im, sin, dir' karşılığı bir kelime yoktur. İki ismi yan yana koyarsın: ana ṭālib, harfiyen 'ben öğrenci'. -ī eki 'benim' demektir: ism (ad), ismī (adım)."
    },
    "quiz": [
     {
      "q": "How do you say 'I am from Egypt'?",
      "q_ar": "كيف تقول «أنا من مصر»؟",
+     "q_tr": "'Ben Mısır'danım' nasıl denir?",
      "choices": [
+      "ana min Miṣr",
+      "ismī Miṣr",
+      "ana Miṣr min"
+     ],
+     "choices_tr": [
       "ana min Miṣr",
       "ismī Miṣr",
       "ana Miṣr min"
@@ -769,17 +928,29 @@
     {
      "q": "What does ṭāliba mean?",
      "q_ar": "ما معنى «طَالِبَة»؟",
+     "q_tr": "ṭāliba ne demek?",
      "choices": [
       "a male student",
       "a female student",
       "a school"
+     ],
+     "choices_tr": [
+      "erkek öğrenci",
+      "kadın öğrenci",
+      "bir okul"
      ],
      "ans": 1
     },
     {
      "q": "Which word means 'my name'?",
      "q_ar": "أي كلمة تعني «اسمي»؟",
+     "q_tr": "Hangi kelime 'benim adım' demek?",
      "choices": [
+      "ana",
+      "min",
+      "ismī"
+     ],
+     "choices_tr": [
       "ana",
       "min",
       "ismī"
@@ -793,41 +964,50 @@
    "unit": "basics",
    "title_en": "Pronouns",
    "title_ar": "الضمائر",
+   "title_tr": "Zamirler",
    "phrases": [
     {
      "ar": "أَنَا",
      "tr": "ana",
-     "en": "I"
+     "en": "I",
+     "gloss_tr": "ben"
     },
     {
      "ar": "أَنْتَ",
      "tr": "anta",
-     "en": "you (man)"
+     "en": "you (man)",
+     "gloss_tr": "sen (erkek)"
     },
     {
      "ar": "أَنْتِ",
      "tr": "anti",
-     "en": "you (woman)"
+     "en": "you (woman)",
+     "gloss_tr": "sen (kadın)"
     },
     {
      "ar": "هُوَ",
      "tr": "huwa",
-     "en": "he"
+     "en": "he",
+     "gloss_tr": "o (erkek)"
     },
     {
      "ar": "هِيَ",
      "tr": "hiya",
-     "en": "she"
+     "en": "she",
+     "gloss_tr": "o (kadın)"
     }
    ],
    "grammar": {
     "point": "Singular pronouns",
-    "explain": "Arabic has separate words for 'you' to a man and to a woman. Plural forms also exist: naḥnu (we), antum (you, men), hum (they, men). The anta/anti difference is only a final vowel."
+    "explain": "Arabic has separate words for 'you' to a man and to a woman. Plural forms also exist: naḥnu (we), antum (you, men), hum (they, men). The anta/anti difference is only a final vowel.",
+    "point_tr": "Tekil zamirler",
+    "explain_tr": "Arapçada erkeğe ve kadına 'sen' için ayrı kelimeler vardır. Çoğulları da vardır: naḥnu (biz), antum (siz, erkekler), hum (onlar, erkekler). anta/anti farkı yalnızca sondaki seslidir."
    },
    "quiz": [
     {
      "q": "Which pronoun means 'she'?",
      "q_ar": "أي ضمير يُستخدم للحديث عن امرأة غائبة؟",
+     "q_tr": "Hangi zamir 'o (kadın)' demek?",
      "choices": [
       "هِيَ",
       "هُوَ",
@@ -838,6 +1018,7 @@
     {
      "q": "Which pronoun means 'you' to a woman?",
      "q_ar": "أي ضمير تخاطب به امرأة؟",
+     "q_tr": "Bir kadına 'sen' hangi zamirdir?",
      "choices": [
       "أَنْتَ",
       "أَنْتِ",
@@ -848,10 +1029,16 @@
     {
      "q": "What does ana mean?",
      "q_ar": "ما معنى «أنا»؟",
+     "q_tr": "ana ne demek?",
      "choices": [
       "he",
       "we",
       "I"
+     ],
+     "choices_tr": [
+      "o",
+      "biz",
+      "ben"
      ],
      "ans": 2
     }
@@ -862,42 +1049,56 @@
    "unit": "basics",
    "title_en": "Numbers 1 to 10",
    "title_ar": "الأعداد من 1 إلى 10",
+   "title_tr": "1'den 10'a sayılar",
    "phrases": [
     {
      "ar": "١ وَاحِد ، ٢ اثْنَان",
      "tr": "1 wāḥid, 2 ithnān",
-     "en": "one, two"
+     "en": "one, two",
+     "gloss_tr": "bir, iki"
     },
     {
      "ar": "٣ ثَلَاثَة ، ٤ أَرْبَعَة",
      "tr": "3 thalātha, 4 arbaʿa",
-     "en": "three, four"
+     "en": "three, four",
+     "gloss_tr": "üç, dört"
     },
     {
      "ar": "٥ خَمْسَة ، ٦ سِتَّة",
      "tr": "5 khamsa, 6 sitta",
-     "en": "five, six"
+     "en": "five, six",
+     "gloss_tr": "beş, altı"
     },
     {
      "ar": "٧ سَبْعَة ، ٨ ثَمَانِيَة",
      "tr": "7 sabʿa, 8 thamāniya",
-     "en": "seven, eight"
+     "en": "seven, eight",
+     "gloss_tr": "yedi, sekiz"
     },
     {
      "ar": "٩ تِسْعَة ، ١٠ عَشَرَة",
      "tr": "9 tisʿa, 10 ʿashara",
-     "en": "nine, ten"
+     "en": "nine, ten",
+     "gloss_tr": "dokuz, on"
     }
    ],
    "grammar": {
     "point": "Arabic numerals",
-    "explain": "The digits used across most Arab countries look like ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩. The Western digits 0-9 are also common, especially in North Africa. Digits are written left to right even inside Arabic text."
+    "explain": "The digits used across most Arab countries look like ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩. The Western digits 0-9 are also common, especially in North Africa. Digits are written left to right even inside Arabic text.",
+    "point_tr": "Arap rakamları",
+    "explain_tr": "Arap ülkelerinin çoğunda kullanılan rakamlar ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ gibi görünür. Batı rakamları 0-9 da yaygındır, özellikle Kuzey Afrika'da. Rakamlar Arapça metnin içinde bile soldan sağa yazılır."
    },
    "quiz": [
     {
      "q": "Which digit is ٥?",
      "q_ar": "أي رقم هو ٥؟",
+     "q_tr": "Hangi rakam ٥?",
      "choices": [
+      "5",
+      "6",
+      "4"
+     ],
+     "choices_tr": [
       "5",
       "6",
       "4"
@@ -907,17 +1108,29 @@
     {
      "q": "What does thalātha mean?",
      "q_ar": "ما معنى «ثَلَاثَة»؟",
+     "q_tr": "thalātha ne demek?",
      "choices": [
       "four",
       "three",
       "two"
+     ],
+     "choices_tr": [
+      "dört",
+      "üç",
+      "iki"
      ],
      "ans": 1
     },
     {
      "q": "How do you say 'ten'?",
      "q_ar": "كيف تقول «عشرة»؟",
+     "q_tr": "'On' nasıl denir?",
      "choices": [
+      "tisʿa",
+      "sabʿa",
+      "ʿashara"
+     ],
+     "choices_tr": [
       "tisʿa",
       "sabʿa",
       "ʿashara"
@@ -931,52 +1144,72 @@
    "unit": "basics",
    "title_en": "Family",
    "title_ar": "العائلة",
+   "title_tr": "Aile",
    "phrases": [
     {
      "ar": "أَب",
      "tr": "ab",
-     "en": "father"
+     "en": "father",
+     "gloss_tr": "baba"
     },
     {
      "ar": "أُمّ",
      "tr": "umm",
-     "en": "mother"
+     "en": "mother",
+     "gloss_tr": "anne"
     },
     {
      "ar": "أَخ",
      "tr": "akh",
-     "en": "brother"
+     "en": "brother",
+     "gloss_tr": "erkek kardeş"
     },
     {
      "ar": "أُخْت",
      "tr": "ukht",
-     "en": "sister"
+     "en": "sister",
+     "gloss_tr": "kız kardeş"
     },
     {
      "ar": "هَذِهِ عَائِلَتِي",
      "tr": "hādhihi ʿā’ilatī",
-     "en": "this is my family"
+     "en": "this is my family",
+     "gloss_tr": "bu benim ailem"
     }
    ],
    "grammar": {
     "point": "My family",
-    "explain": "Add -ī to a noun to say 'my': ab (father) becomes abī (my father); umm becomes ummī (my mother); ʿā’ila becomes ʿā’ilatī. Notice the ة of ʿā’ila becomes ت when a suffix follows."
+    "explain": "Add -ī to a noun to say 'my': ab (father) becomes abī (my father); umm becomes ummī (my mother); ʿā’ila becomes ʿā’ilatī. Notice the ة of ʿā’ila becomes ت when a suffix follows.",
+    "point_tr": "Benim ailem",
+    "explain_tr": "Bir isme -ī ekleyerek 'benim' dersin: ab (baba) → abī (babam); umm → ummī (annem); ʿā’ila → ʿā’ilatī. Dikkat: ʿā’ila'nın sonundaki ة, ek geldiğinde ت olur."
    },
    "quiz": [
     {
      "q": "What does umm mean?",
      "q_ar": "ما معنى «أُمّ»؟",
+     "q_tr": "umm ne demek?",
      "choices": [
       "mother",
       "sister",
       "father"
+     ],
+     "choices_tr": [
+      "anne",
+      "kız kardeş",
+      "baba"
      ],
      "ans": 0
     },
     {
      "q": "How do you say 'my brother'?",
      "q_ar": "كيف تقول «أخي»؟",
+     "q_tr": "'Erkek kardeşim' nasıl denir?",
      "choices": [
+      "ukhtī",
+      "akhī",
+      "abī"
+     ],
+     "choices_tr": [
       "ukhtī",
       "akhī",
       "abī"
@@ -986,10 +1219,16 @@
     {
      "q": "What does ʿā’ila mean?",
      "q_ar": "ما معنى «عَائِلَة»؟",
+     "q_tr": "ʿā’ila ne demek?",
      "choices": [
       "house",
       "friend",
       "family"
+     ],
+     "choices_tr": [
+      "ev",
+      "arkadaş",
+      "aile"
      ],
      "ans": 2
     }
@@ -1000,42 +1239,56 @@
    "unit": "grammar",
    "title_en": "The definite article",
    "title_ar": "أداة التعريف ال",
+   "title_tr": "Belirli tanımlık",
    "phrases": [
     {
      "ar": "الكِتَاب",
      "tr": "al-kitāb",
-     "en": "the book"
+     "en": "the book",
+     "gloss_tr": "kitap (belirli)"
     },
     {
      "ar": "البَيْت",
      "tr": "al-bayt",
-     "en": "the house"
+     "en": "the house",
+     "gloss_tr": "ev (belirli)"
     },
     {
      "ar": "القَمَر",
      "tr": "al-qamar",
-     "en": "the moon"
+     "en": "the moon",
+     "gloss_tr": "ay (belirli)"
     },
     {
      "ar": "الشَّمْس",
      "tr": "ash-shams",
-     "en": "the sun"
+     "en": "the sun",
+     "gloss_tr": "güneş (belirli)"
     },
     {
      "ar": "الطَّالِب",
      "tr": "aṭ-ṭālib",
-     "en": "the student"
+     "en": "the student",
+     "gloss_tr": "öğrenci (belirli)"
     }
    ],
    "grammar": {
     "point": "al- and sun letters",
-    "explain": "The article is ال (al-) and is written joined to the noun. Before 14 'sun letters' (such as ش ط ت د ر س ن) the l is not pronounced, and the next letter is doubled: ash-shams, not al-shams. Before the other 'moon letters' (such as ب ق ك م) you say al- as written. There is no word for 'a': an indefinite noun has no article."
+    "explain": "The article is ال (al-) and is written joined to the noun. Before 14 'sun letters' (such as ش ط ت د ر س ن) the l is not pronounced, and the next letter is doubled: ash-shams, not al-shams. Before the other 'moon letters' (such as ب ق ك م) you say al- as written. There is no word for 'a': an indefinite noun has no article.",
+    "point_tr": "el- ve güneş harfleri",
+    "explain_tr": "Tanımlık ال (el-)'dir ve isme bitişik yazılır. 14 'güneş harfinden' (ş ط ت د ر س ن gibi) önce l okunmaz, sonraki harf ikizlenir: ash-shams, al-shams değil. Diğer 'ay harflerinde' (ب ق ك م gibi) el- yazıldığı gibi okunur. 'Bir' için kelime yoktur: belirsiz isim tanımlık almaz."
    },
    "quiz": [
     {
      "q": "How is الشَّمْس pronounced?",
      "q_ar": "كيف تُنطق «الشَّمْس»؟",
+     "q_tr": "الشَّمْس nasıl okunur?",
      "choices": [
+      "ash-shams",
+      "al-shams",
+      "as-shams"
+     ],
+     "choices_tr": [
       "ash-shams",
       "al-shams",
       "as-shams"
@@ -1045,16 +1298,23 @@
     {
      "q": "What does al-bayt mean?",
      "q_ar": "ما معنى «البَيْت»؟",
+     "q_tr": "al-bayt ne demek?",
      "choices": [
       "a house",
       "the house",
       "my house"
+     ],
+     "choices_tr": [
+      "bir ev",
+      "o ev",
+      "benim evim"
      ],
      "ans": 1
     },
     {
      "q": "Which word means 'a book' (no article)?",
      "q_ar": "أي كلمة تعني «كتاب» بدون أداة تعريف؟",
+     "q_tr": "Hangisi 'bir kitap' demek (tanımlıksız)?",
      "choices": [
       "الكِتَاب",
       "كِتَابِي",
@@ -1069,41 +1329,50 @@
    "unit": "grammar",
    "title_en": "Masculine and feminine",
    "title_ar": "المذكر والمؤنث",
+   "title_tr": "Eril ve dişil",
    "phrases": [
     {
      "ar": "مُعَلِّم – مُعَلِّمَة",
      "tr": "muʿallim – muʿallima",
-     "en": "teacher (m) – teacher (f)"
+     "en": "teacher (m) – teacher (f)",
+     "gloss_tr": "öğretmen (erkek) – öğretmen (kadın)"
     },
     {
      "ar": "صَدِيق – صَدِيقَة",
      "tr": "ṣadīq – ṣadīqa",
-     "en": "friend (m) – friend (f)"
+     "en": "friend (m) – friend (f)",
+     "gloss_tr": "arkadaş (erkek) – arkadaş (kadın)"
     },
     {
      "ar": "طَالِب – طَالِبَة",
      "tr": "ṭālib – ṭāliba",
-     "en": "student (m) – student (f)"
+     "en": "student (m) – student (f)",
+     "gloss_tr": "öğrenci (erkek) – öğrenci (kadın)"
     },
     {
      "ar": "مَدِينَة",
      "tr": "madīna",
-     "en": "city"
+     "en": "city",
+     "gloss_tr": "şehir"
     },
     {
      "ar": "سَيَّارَة",
      "tr": "sayyāra",
-     "en": "car"
+     "en": "car",
+     "gloss_tr": "araba"
     }
    ],
    "grammar": {
     "point": "Ta marbūṭa",
-    "explain": "Most feminine nouns end in ة (ta marbūṭa), pronounced -a: madīna, sayyāra. Many masculine nouns become feminine by adding it: muʿallim, muʿallima. A few feminine words have no ة, such as umm (mother)."
+    "explain": "Most feminine nouns end in ة (ta marbūṭa), pronounced -a: madīna, sayyāra. Many masculine nouns become feminine by adding it: muʿallim, muʿallima. A few feminine words have no ة, such as umm (mother).",
+    "point_tr": "Ta marbûta",
+    "explain_tr": "Dişil isimlerin çoğu ة (ta marbûta) ile biter ve -a diye okunur: madīna, sayyāra. Birçok eril isim bu harfi alarak dişil olur: muʿallim, muʿallima. Bazı dişil kelimelerde ة yoktur, örneğin umm (anne)."
    },
    "quiz": [
     {
      "q": "Which ending usually marks feminine?",
      "q_ar": "أي نهاية تدل عادةً على المؤنث؟",
+     "q_tr": "Hangi ek genelde dişiliği gösterir?",
      "choices": [
       "ة",
       "ب",
@@ -1114,7 +1383,13 @@
     {
      "q": "What is the feminine of ṣadīq (friend)?",
      "q_ar": "ما مؤنث «صَدِيق»؟",
+     "q_tr": "ṣadīq (arkadaş) kelimesinin dişili nedir?",
      "choices": [
+      "ṣadīqī",
+      "ṣadīqa",
+      "ṣadīqūn"
+     ],
+     "choices_tr": [
       "ṣadīqī",
       "ṣadīqa",
       "ṣadīqūn"
@@ -1124,10 +1399,16 @@
     {
      "q": "What does sayyāra mean?",
      "q_ar": "ما معنى «سَيَّارَة»؟",
+     "q_tr": "sayyāra ne demek?",
      "choices": [
       "city",
       "school",
       "car"
+     ],
+     "choices_tr": [
+      "şehir",
+      "okul",
+      "araba"
      ],
      "ans": 2
     }
@@ -1138,42 +1419,56 @@
    "unit": "grammar",
    "title_en": "Plurals",
    "title_ar": "الجمع",
+   "title_tr": "Çoğullar",
    "phrases": [
     {
      "ar": "كِتَاب – كُتُب",
      "tr": "kitāb – kutub",
-     "en": "book – books"
+     "en": "book – books",
+     "gloss_tr": "kitap – kitaplar"
     },
     {
      "ar": "مُعَلِّم – مُعَلِّمُونَ",
      "tr": "muʿallim – muʿallimūn",
-     "en": "teacher – teachers (men)"
+     "en": "teacher – teachers (men)",
+     "gloss_tr": "öğretmen – öğretmenler (erkekler)"
     },
     {
      "ar": "طَالِبَة – طَالِبَات",
      "tr": "ṭāliba – ṭālibāt",
-     "en": "student – students (women)"
+     "en": "student – students (women)",
+     "gloss_tr": "öğrenci – öğrenciler (kadınlar)"
     },
     {
      "ar": "وَلَد – أَوْلَاد",
      "tr": "walad – awlād",
-     "en": "boy – boys"
+     "en": "boy – boys",
+     "gloss_tr": "oğlan – oğlanlar"
     },
     {
      "ar": "بَيْت – بُيُوت",
      "tr": "bayt – buyūt",
-     "en": "house – houses"
+     "en": "house – houses",
+     "gloss_tr": "ev – evler"
     }
    ],
    "grammar": {
     "point": "Three kinds of plural",
-    "explain": "Sound masculine plural: add -ūn (or -īn). Sound feminine plural: drop ة and add -āt. Broken plural: the word's inside changes (kitāb, kutub) and must be learned word by word. Most non-human plurals are treated as feminine singular."
+    "explain": "Sound masculine plural: add -ūn (or -īn). Sound feminine plural: drop ة and add -āt. Broken plural: the word's inside changes (kitāb, kutub) and must be learned word by word. Most non-human plurals are treated as feminine singular.",
+    "point_tr": "Üç çeşit çoğul",
+    "explain_tr": "Kurallı eril çoğul: -ūn (veya -īn) eklenir. Kurallı dişil çoğul: ة düşer, -āt eklenir. Kırık çoğul: kelimenin içi değişir (kitāb, kutub) ve kelime kelime öğrenilir. İnsan dışı çoğullar çoğunlukla dişil tekil gibi işlem görür."
    },
    "quiz": [
     {
      "q": "What is the plural of ṭāliba?",
      "q_ar": "ما جمع «طَالِبَة»؟",
+     "q_tr": "ṭāliba'nın çoğulu nedir?",
      "choices": [
+      "ṭālibāt",
+      "ṭālibūn",
+      "ṭālibāt-ūn"
+     ],
+     "choices_tr": [
       "ṭālibāt",
       "ṭālibūn",
       "ṭālibāt-ūn"
@@ -1183,7 +1478,13 @@
     {
      "q": "What is the plural of kitāb?",
      "q_ar": "ما جمع «كِتَاب»؟",
+     "q_tr": "kitāb'ın çoğulu nedir?",
      "choices": [
+      "kitābāt",
+      "kutub",
+      "kitābūn"
+     ],
+     "choices_tr": [
       "kitābāt",
       "kutub",
       "kitābūn"
@@ -1193,7 +1494,13 @@
     {
      "q": "Which plural is 'broken'?",
      "q_ar": "أي جمع هو جمع تكسير؟",
+     "q_tr": "Hangisi 'kırık' çoğuldur?",
      "choices": [
+      "muʿallimūn",
+      "ṭālibāt",
+      "buyūt"
+     ],
+     "choices_tr": [
       "muʿallimūn",
       "ṭālibāt",
       "buyūt"
@@ -1207,42 +1514,56 @@
    "unit": "grammar",
    "title_en": "Adjectives",
    "title_ar": "الصفات",
+   "title_tr": "Sıfatlar",
    "phrases": [
     {
      "ar": "بَيْت كَبِير",
      "tr": "bayt kabīr",
-     "en": "a big house"
+     "en": "a big house",
+     "gloss_tr": "büyük bir ev"
     },
     {
      "ar": "سَيَّارَة كَبِيرَة",
      "tr": "sayyāra kabīra",
-     "en": "a big car"
+     "en": "a big car",
+     "gloss_tr": "büyük bir araba"
     },
     {
      "ar": "طَالِب جَدِيد",
      "tr": "ṭālib jadīd",
-     "en": "a new student"
+     "en": "a new student",
+     "gloss_tr": "yeni bir öğrenci"
     },
     {
      "ar": "مَدِينَة جَمِيلَة",
      "tr": "madīna jamīla",
-     "en": "a beautiful city"
+     "en": "a beautiful city",
+     "gloss_tr": "güzel bir şehir"
     },
     {
      "ar": "الكِتَاب الصَّغِير",
      "tr": "al-kitāb aṣ-ṣaghīr",
-     "en": "the small book"
+     "en": "the small book",
+     "gloss_tr": "küçük kitap"
     }
    ],
    "grammar": {
     "point": "Adjective after the noun",
-    "explain": "The adjective follows the noun and agrees with it in gender and definiteness: bayt kabīr (indefinite), al-bayt al-kabīr (definite, both get al-). A feminine noun takes a feminine adjective: madīna jamīla."
+    "explain": "The adjective follows the noun and agrees with it in gender and definiteness: bayt kabīr (indefinite), al-bayt al-kabīr (definite, both get al-). A feminine noun takes a feminine adjective: madīna jamīla.",
+    "point_tr": "Sıfat isimden sonra gelir",
+    "explain_tr": "Sıfat isimden sonra gelir ve cinsiyet ile belirlilikte ona uyar: bayt kabīr (belirsiz), al-bayt al-kabīr (belirli, ikisi de el- alır). Dişil isim dişil sıfat alır: madīna jamīla."
    },
    "quiz": [
     {
      "q": "How do you say 'a beautiful city'?",
      "q_ar": "كيف تقول «مدينة جميلة»؟",
+     "q_tr": "'Güzel bir şehir' nasıl denir?",
      "choices": [
+      "madīna jamīla",
+      "jamīl madīna",
+      "al-madīna jamīl"
+     ],
+     "choices_tr": [
       "madīna jamīla",
       "jamīl madīna",
       "al-madīna jamīl"
@@ -1252,20 +1573,32 @@
     {
      "q": "Where does the adjective go?",
      "q_ar": "أين تأتي الصفة بالنسبة إلى الاسم؟",
+     "q_tr": "Sıfat nereye gelir?",
      "choices": [
       "before the noun",
       "after the noun",
       "at the end of the sentence"
+     ],
+     "choices_tr": [
+      "isimden önce",
+      "isimden sonra",
+      "cümlenin sonunda"
      ],
      "ans": 1
     },
     {
      "q": "What does ṣaghīr mean?",
      "q_ar": "ما معنى «صَغِير»؟",
+     "q_tr": "ṣaghīr ne demek?",
      "choices": [
       "big",
       "new",
       "small"
+     ],
+     "choices_tr": [
+      "büyük",
+      "yeni",
+      "küçük"
      ],
      "ans": 2
     }
@@ -1276,42 +1609,56 @@
    "unit": "grammar",
    "title_en": "Possession: iḍāfa",
    "title_ar": "الإضافة",
+   "title_tr": "İyelik: izafe",
    "phrases": [
     {
      "ar": "كِتَابُ الطَّالِب",
      "tr": "kitābu ṭ-ṭālib",
-     "en": "the student's book"
+     "en": "the student's book",
+     "gloss_tr": "öğrencinin kitabı"
     },
     {
      "ar": "بَيْتُ المُعَلِّم",
      "tr": "baytu l-muʿallim",
-     "en": "the teacher's house"
+     "en": "the teacher's house",
+     "gloss_tr": "öğretmenin evi"
     },
     {
      "ar": "بَابُ البَيْت",
      "tr": "bābu l-bayt",
-     "en": "the door of the house"
+     "en": "the door of the house",
+     "gloss_tr": "evin kapısı"
     },
     {
      "ar": "مِفْتَاحُ السَّيَّارَة",
      "tr": "miftāḥu s-sayyāra",
-     "en": "the car key"
+     "en": "the car key",
+     "gloss_tr": "arabanın anahtarı"
     },
     {
      "ar": "اِسْمُ المَدِينَة",
      "tr": "ismu l-madīna",
-     "en": "the name of the city"
+     "en": "the name of the city",
+     "gloss_tr": "şehrin adı"
     }
    ],
    "grammar": {
     "point": "Noun + noun",
-    "explain": "To say 'X of Y', put two nouns together: the first has no ال, the second is definite. kitāb + aṭ-ṭālib gives kitābu ṭ-ṭālib, 'the student's book'. The first noun is never given al-."
+    "explain": "To say 'X of Y', put two nouns together: the first has no ال, the second is definite. kitāb + aṭ-ṭālib gives kitābu ṭ-ṭālib, 'the student's book'. The first noun is never given al-.",
+    "point_tr": "İsim + isim",
+    "explain_tr": "'Y'nin X'i' demek için iki ismi yan yana koyarsın: birincisi el- almaz, ikincisi belirli olur. kitāb + aṭ-ṭālib → kitābu ṭ-ṭālib, 'öğrencinin kitabı'. İlk isme asla el- getirilmez."
    },
    "quiz": [
     {
      "q": "Which is correct for 'the door of the house'?",
      "q_ar": "أي صيغة صحيحة لعبارة «باب البيت»؟",
+     "q_tr": "'Evin kapısı' için hangisi doğru?",
      "choices": [
+      "bābu l-bayt",
+      "al-bābu l-bayt",
+      "bāb bayt al"
+     ],
+     "choices_tr": [
       "bābu l-bayt",
       "al-bābu l-bayt",
       "bāb bayt al"
@@ -1321,20 +1668,32 @@
     {
      "q": "What does miftāḥ mean?",
      "q_ar": "ما معنى «مِفْتَاح»؟",
+     "q_tr": "miftāḥ ne demek?",
      "choices": [
       "door",
       "key",
       "car"
+     ],
+     "choices_tr": [
+      "kapı",
+      "anahtar",
+      "araba"
      ],
      "ans": 1
     },
     {
      "q": "What does kitābu ṭ-ṭālib mean?",
      "q_ar": "ما معنى «كِتَابُ الطَّالِب»؟",
+     "q_tr": "kitābu ṭ-ṭālib ne demek?",
      "choices": [
       "the book student",
       "a student book",
       "the student's book"
+     ],
+     "choices_tr": [
+      "kitap öğrenci",
+      "bir öğrenci kitabı",
+      "öğrencinin kitabı"
      ],
      "ans": 2
     }
@@ -1345,42 +1704,56 @@
    "unit": "grammar",
    "title_en": "This and that",
    "title_ar": "أسماء الإشارة",
+   "title_tr": "Bu ve şu",
    "phrases": [
     {
      "ar": "هَذَا كِتَاب",
      "tr": "hādhā kitāb",
-     "en": "this is a book"
+     "en": "this is a book",
+     "gloss_tr": "bu bir kitap"
     },
     {
      "ar": "هَذِهِ سَيَّارَة",
      "tr": "hādhihi sayyāra",
-     "en": "this is a car"
+     "en": "this is a car",
+     "gloss_tr": "bu bir araba"
     },
     {
      "ar": "ذَلِكَ بَيْت",
      "tr": "dhālika bayt",
-     "en": "that is a house"
+     "en": "that is a house",
+     "gloss_tr": "şu bir ev"
     },
     {
      "ar": "تِلْكَ مَدِينَة",
      "tr": "tilka madīna",
-     "en": "that is a city"
+     "en": "that is a city",
+     "gloss_tr": "şu bir şehir"
     },
     {
      "ar": "مَا هَذَا؟",
      "tr": "mā hādhā?",
-     "en": "what is this?"
+     "en": "what is this?",
+     "gloss_tr": "bu nedir?"
     }
    ],
    "grammar": {
     "point": "Masculine and feminine",
-    "explain": "Use hādhā for masculine things and hādhihi for feminine ones. For 'that': dhālika (m) and tilka (f). With al- on the noun, the meaning changes from a sentence to a phrase: hādhā al-kitāb means 'this book'."
+    "explain": "Use hādhā for masculine things and hādhihi for feminine ones. For 'that': dhālika (m) and tilka (f). With al- on the noun, the meaning changes from a sentence to a phrase: hādhā al-kitāb means 'this book'.",
+    "point_tr": "Eril ve dişil",
+    "explain_tr": "Eril şeyler için hādhā, dişiller için hādhihi kullanılır. 'Şu' için dhālika (eril) ve tilka (dişil) vardır. İsim el- aldığında anlam cümleden tamlamaya döner: hādhā al-kitāb 'bu kitap' demektir."
    },
    "quiz": [
     {
      "q": "Which word means 'this' for a feminine noun?",
      "q_ar": "أي كلمة تُستخدم للإشارة إلى اسم مؤنث قريب؟",
+     "q_tr": "Dişil bir isim için 'bu' hangi kelimedir?",
      "choices": [
+      "hādhihi",
+      "hādhā",
+      "dhālika"
+     ],
+     "choices_tr": [
       "hādhihi",
       "hādhā",
       "dhālika"
@@ -1390,17 +1763,29 @@
     {
      "q": "What does dhālika mean?",
      "q_ar": "ما معنى «ذَلِكَ»؟",
+     "q_tr": "dhālika ne demek?",
      "choices": [
       "this (f)",
       "that (m)",
       "what"
+     ],
+     "choices_tr": [
+      "bu (dişil)",
+      "şu (eril)",
+      "ne"
      ],
      "ans": 1
     },
     {
      "q": "How do you ask 'What is this?'",
      "q_ar": "كيف تسأل: ما هذا؟",
+     "q_tr": "'Bu nedir?' nasıl sorulur?",
      "choices": [
+      "hādhā mā?",
+      "ayna hādhā?",
+      "mā hādhā?"
+     ],
+     "choices_tr": [
       "hādhā mā?",
       "ayna hādhā?",
       "mā hādhā?"
@@ -1414,52 +1799,72 @@
    "unit": "grammar",
    "title_en": "Prepositions",
    "title_ar": "حروف الجر",
+   "title_tr": "Edatlar",
    "phrases": [
     {
      "ar": "فِي البَيْت",
      "tr": "fī l-bayt",
-     "en": "in the house"
+     "en": "in the house",
+     "gloss_tr": "evde"
     },
     {
      "ar": "مِنْ مِصْر",
      "tr": "min Miṣr",
-     "en": "from Egypt"
+     "en": "from Egypt",
+     "gloss_tr": "Mısır'dan"
     },
     {
      "ar": "إِلَى المَدْرَسَة",
      "tr": "ilā l-madrasa",
-     "en": "to the school"
+     "en": "to the school",
+     "gloss_tr": "okula"
     },
     {
      "ar": "عَلَى الطَّاوِلَة",
      "tr": "ʿalā ṭ-ṭāwila",
-     "en": "on the table"
+     "en": "on the table",
+     "gloss_tr": "masanın üstünde"
     },
     {
      "ar": "مَعَ صَدِيقِي",
      "tr": "maʿa ṣadīqī",
-     "en": "with my friend"
+     "en": "with my friend",
+     "gloss_tr": "arkadaşımla"
     }
    ],
    "grammar": {
     "point": "Short words, big use",
-    "explain": "Common prepositions are fī (in), min (from), ilā (to), ʿalā (on), maʿa (with). A noun after a preposition takes the genitive case, normally shown by a final -i that spoken Arabic often drops."
+    "explain": "Common prepositions are fī (in), min (from), ilā (to), ʿalā (on), maʿa (with). A noun after a preposition takes the genitive case, normally shown by a final -i that spoken Arabic often drops.",
+    "point_tr": "Kısa kelimeler, büyük iş",
+    "explain_tr": "Sık kullanılan edatlar fī (içinde), min (-den), ilā (-e), ʿalā (üstünde), maʿa (ile). Edattan sonra gelen isim genitif hâl alır; bu çoğu zaman sona gelen -i ile gösterilir ve konuşma dilinde sık sık düşer."
    },
    "quiz": [
     {
      "q": "What does ʿalā mean?",
      "q_ar": "ما معنى «عَلَى»؟",
+     "q_tr": "ʿalā ne demek?",
      "choices": [
       "on",
       "in",
       "with"
+     ],
+     "choices_tr": [
+      "üstünde",
+      "içinde",
+      "ile"
      ],
      "ans": 0
     },
     {
      "q": "How do you say 'to the school'?",
      "q_ar": "كيف تقول «إلى المدرسة»؟",
+     "q_tr": "'Okula' nasıl denir?",
      "choices": [
+      "min al-madrasa",
+      "ilā l-madrasa",
+      "fī al-madrasa"
+     ],
+     "choices_tr": [
       "min al-madrasa",
       "ilā l-madrasa",
       "fī al-madrasa"
@@ -1469,10 +1874,16 @@
     {
      "q": "What does maʿa mean?",
      "q_ar": "ما معنى «مَعَ»؟",
+     "q_tr": "maʿa ne demek?",
      "choices": [
       "from",
       "to",
       "with"
+     ],
+     "choices_tr": [
+      "-den",
+      "-e",
+      "ile"
      ],
      "ans": 2
     }
@@ -1483,65 +1894,91 @@
    "unit": "grammar",
    "title_en": "Present tense",
    "title_ar": "المضارع",
+   "title_tr": "Şimdiki zaman",
    "phrases": [
     {
      "ar": "أَكْتُبُ",
      "tr": "aktubu",
-     "en": "I write"
+     "en": "I write",
+     "gloss_tr": "yazıyorum"
     },
     {
      "ar": "تَكْتُبُ",
      "tr": "taktubu",
-     "en": "you write (m)"
+     "en": "you write (m)",
+     "gloss_tr": "yazıyorsun (erkek)"
     },
     {
      "ar": "يَكْتُبُ",
      "tr": "yaktubu",
-     "en": "he writes"
+     "en": "he writes",
+     "gloss_tr": "yazıyor (erkek)"
     },
     {
      "ar": "تَكْتُبُ",
      "tr": "taktubu",
-     "en": "she writes"
+     "en": "she writes",
+     "gloss_tr": "yazıyor (kadın)"
     },
     {
      "ar": "نَكْتُبُ",
      "tr": "naktubu",
-     "en": "we write"
+     "en": "we write",
+     "gloss_tr": "yazıyoruz"
     }
    ],
    "grammar": {
     "point": "Prefixes",
-    "explain": "The present tense adds a prefix to the verb stem: أ (a-) for I, ت (ta-) for you, ي (ya-) for he, ن (na-) for we. Here the stem is -ktub-. Taktubu means both 'you write' and 'she writes'. Context tells you which."
+    "explain": "The present tense adds a prefix to the verb stem: أ (a-) for I, ت (ta-) for you, ي (ya-) for he, ن (na-) for we. Here the stem is -ktub-. Taktubu means both 'you write' and 'she writes'. Context tells you which.",
+    "point_tr": "Önekler",
+    "explain_tr": "Şimdiki zaman fiil köküne önek ekler: ben için أ (e-), sen için ت (te-), o (erkek) için ي (ye-), biz için ن (ne-). Burada kök -ktub-. Taktubu hem 'yazıyorsun' hem 'yazıyor (kadın)' demektir; hangisi olduğunu bağlam söyler."
    },
    "quiz": [
     {
      "q": "Which prefix means 'he'?",
      "q_ar": "أي حرف مضارعة يدل على «هو»؟",
+     "q_tr": "Hangi önek 'o (erkek)' demek?",
      "choices": [
       "ya-",
       "ta-",
       "na-"
+     ],
+     "choices_tr": [
+      "ye-",
+      "te-",
+      "ne-"
      ],
      "ans": 0
     },
     {
      "q": "What does naktubu mean?",
      "q_ar": "ما معنى «نَكْتُبُ»؟",
+     "q_tr": "naktubu ne demek?",
      "choices": [
       "I write",
       "we write",
       "he writes"
+     ],
+     "choices_tr": [
+      "yazıyorum",
+      "yazıyoruz",
+      "yazıyor (o)"
      ],
      "ans": 1
     },
     {
      "q": "What does aktubu mean?",
      "q_ar": "ما معنى «أَكْتُبُ»؟",
+     "q_tr": "aktubu ne demek?",
      "choices": [
       "you write",
       "she writes",
       "I write"
+     ],
+     "choices_tr": [
+      "yazıyorsun",
+      "yazıyor (kadın)",
+      "yazıyorum"
      ],
      "ans": 2
     }
@@ -1552,42 +1989,56 @@
    "unit": "grammar",
    "title_en": "Past tense",
    "title_ar": "الماضي",
+   "title_tr": "Geçmiş zaman",
    "phrases": [
     {
      "ar": "كَتَبْتُ",
      "tr": "katabtu",
-     "en": "I wrote"
+     "en": "I wrote",
+     "gloss_tr": "yazdım"
     },
     {
      "ar": "كَتَبْتَ",
      "tr": "katabta",
-     "en": "you wrote (m)"
+     "en": "you wrote (m)",
+     "gloss_tr": "yazdın (erkek)"
     },
     {
      "ar": "كَتَبَ",
      "tr": "kataba",
-     "en": "he wrote"
+     "en": "he wrote",
+     "gloss_tr": "yazdı (erkek)"
     },
     {
      "ar": "كَتَبَتْ",
      "tr": "katabat",
-     "en": "she wrote"
+     "en": "she wrote",
+     "gloss_tr": "yazdı (kadın)"
     },
     {
      "ar": "كَتَبْنَا",
      "tr": "katabnā",
-     "en": "we wrote"
+     "en": "we wrote",
+     "gloss_tr": "yazdık"
     }
    ],
    "grammar": {
     "point": "Suffixes",
-    "explain": "The past tense adds suffixes to the stem katab-: -tu (I), -ta (you, m), none (he), -at (she), -nā (we). The 'he' form, kataba, is the dictionary form of the verb."
+    "explain": "The past tense adds suffixes to the stem katab-: -tu (I), -ta (you, m), none (he), -at (she), -nā (we). The 'he' form, kataba, is the dictionary form of the verb.",
+    "point_tr": "Sonekler",
+    "explain_tr": "Geçmiş zaman katab- köküne sonek ekler: -tu (ben), -ta (sen, erkek), ek yok (o, erkek), -at (o, kadın), -nā (biz). 'O (erkek)' biçimi kataba, fiilin sözlük biçimidir."
    },
    "quiz": [
     {
      "q": "Which ending means 'I'?",
      "q_ar": "أي لاحقة تدل على «أنا»؟",
+     "q_tr": "Hangi ek 'ben' demek?",
      "choices": [
+      "-tu",
+      "-ta",
+      "-nā"
+     ],
+     "choices_tr": [
       "-tu",
       "-ta",
       "-nā"
@@ -1597,20 +2048,32 @@
     {
      "q": "What does katabnā mean?",
      "q_ar": "ما معنى «كَتَبْنَا»؟",
+     "q_tr": "katabnā ne demek?",
      "choices": [
       "I wrote",
       "we wrote",
       "she wrote"
+     ],
+     "choices_tr": [
+      "yazdım",
+      "yazdık",
+      "yazdı (kadın)"
      ],
      "ans": 1
     },
     {
      "q": "What does kataba mean?",
      "q_ar": "ما معنى «كَتَبَ»؟",
+     "q_tr": "kataba ne demek?",
      "choices": [
       "he writes",
       "I wrote",
       "he wrote"
+     ],
+     "choices_tr": [
+      "yazıyor",
+      "yazdım",
+      "yazdı (o, erkek)"
      ],
      "ans": 2
     }
@@ -1621,52 +2084,72 @@
    "unit": "grammar",
    "title_en": "Questions and 'not'",
    "title_ar": "الأسئلة والنفي",
+   "title_tr": "Soru ve 'değil'",
    "phrases": [
     {
      "ar": "مَا اسْمُكَ؟",
      "tr": "mā ismuka?",
-     "en": "what is your name?"
+     "en": "what is your name?",
+     "gloss_tr": "adın ne?"
     },
     {
      "ar": "أَيْنَ البَيْت؟",
      "tr": "ayna l-bayt?",
-     "en": "where is the house?"
+     "en": "where is the house?",
+     "gloss_tr": "ev nerede?"
     },
     {
      "ar": "مَتَى؟",
      "tr": "matā?",
-     "en": "when?"
+     "en": "when?",
+     "gloss_tr": "ne zaman?"
     },
     {
      "ar": "لَا أَعْرِف",
      "tr": "lā aʿrif",
-     "en": "I do not know"
+     "en": "I do not know",
+     "gloss_tr": "bilmiyorum"
     },
     {
      "ar": "لَسْتُ طَالِبًا",
      "tr": "lastu ṭāliban",
-     "en": "I am not a student"
+     "en": "I am not a student",
+     "gloss_tr": "ben öğrenci değilim"
     }
    ],
    "grammar": {
     "point": "Question words and negation",
-    "explain": "Question words: mā (what), ayna (where), matā (when), kayfa (how), limādhā (why), kam (how many). Put lā before a present-tense verb to negate it: lā aʿrif. Use laysa (lastu, laysa...) to negate 'is/am/are' sentences."
+    "explain": "Question words: mā (what), ayna (where), matā (when), kayfa (how), limādhā (why), kam (how many). Put lā before a present-tense verb to negate it: lā aʿrif. Use laysa (lastu, laysa...) to negate 'is/am/are' sentences.",
+    "point_tr": "Soru kelimeleri ve olumsuzluk",
+    "explain_tr": "Soru kelimeleri: mā (ne), ayna (nerede), matā (ne zaman), kayfa (nasıl), limādhā (neden), kam (kaç). Şimdiki zaman fiilini olumsuz yapmak için başına lā getirilir: lā aʿrif. 'dir, im, sin' cümlelerini olumsuzlamak için laysa (lastu, laysa...) kullanılır."
    },
    "quiz": [
     {
      "q": "What does ayna mean?",
      "q_ar": "ما معنى «أَيْنَ»؟",
+     "q_tr": "ayna ne demek?",
      "choices": [
       "where",
       "when",
       "what"
+     ],
+     "choices_tr": [
+      "nerede",
+      "ne zaman",
+      "ne"
      ],
      "ans": 0
     },
     {
      "q": "How do you say 'I do not know'?",
      "q_ar": "كيف تقول «لا أعرف»؟",
+     "q_tr": "'Bilmiyorum' nasıl denir?",
      "choices": [
+      "aʿrif lā",
+      "lā aʿrif",
+      "laysa aʿrif"
+     ],
+     "choices_tr": [
       "aʿrif lā",
       "lā aʿrif",
       "laysa aʿrif"
@@ -1676,10 +2159,16 @@
     {
      "q": "What does matā mean?",
      "q_ar": "ما معنى «مَتَى»؟",
+     "q_tr": "matā ne demek?",
      "choices": [
       "why",
       "how",
       "when"
+     ],
+     "choices_tr": [
+      "neden",
+      "nasıl",
+      "ne zaman"
      ],
      "ans": 2
     }
@@ -1690,65 +2179,91 @@
    "unit": "daily",
    "title_en": "Food and drink",
    "title_ar": "الطعام والشراب",
+   "title_tr": "Yemek ve içmek",
    "phrases": [
     {
      "ar": "أُرِيدُ مَاء",
      "tr": "urīdu mā’",
-     "en": "I want water"
+     "en": "I want water",
+     "gloss_tr": "su istiyorum"
     },
     {
      "ar": "أُرِيدُ قَهْوَة",
      "tr": "urīdu qahwa",
-     "en": "I want coffee"
+     "en": "I want coffee",
+     "gloss_tr": "kahve istiyorum"
     },
     {
      "ar": "الخُبْز وَالجُبْن",
      "tr": "al-khubz wa-l-jubn",
-     "en": "bread and cheese"
+     "en": "bread and cheese",
+     "gloss_tr": "ekmek ve peynir"
     },
     {
      "ar": "هَذَا لَذِيذ",
      "tr": "hādhā ladhīdh",
-     "en": "this is delicious"
+     "en": "this is delicious",
+     "gloss_tr": "bu çok lezzetli"
     },
     {
      "ar": "الحِسَاب مِنْ فَضْلِك",
      "tr": "al-ḥisāb min faḍlik",
-     "en": "the bill, please"
+     "en": "the bill, please",
+     "gloss_tr": "hesap, lütfen"
     }
    ],
    "grammar": {
     "point": "Wanting things",
-    "explain": "Say urīdu + noun for 'I want': urīdu qahwa. The word wa- means 'and' and is written joined to the next word: wa-l-jubn, 'and the cheese'."
+    "explain": "Say urīdu + noun for 'I want': urīdu qahwa. The word wa- means 'and' and is written joined to the next word: wa-l-jubn, 'and the cheese'.",
+    "point_tr": "Bir şey istemek",
+    "explain_tr": "'İstiyorum' için urīdu + isim dersin: urīdu qahwa. wa- 've' demektir ve sonraki kelimeye bitişik yazılır: wa-l-jubn, 've peynir'."
    },
    "quiz": [
     {
      "q": "What does urīdu mean?",
      "q_ar": "ما معنى «أُرِيدُ»؟",
+     "q_tr": "urīdu ne demek?",
      "choices": [
       "I want",
       "I drink",
       "I like"
+     ],
+     "choices_tr": [
+      "istiyorum",
+      "içiyorum",
+      "seviyorum"
      ],
      "ans": 0
     },
     {
      "q": "What does wa- mean?",
      "q_ar": "ماذا تعني «واو» العطف؟",
+     "q_tr": "wa- ne demek?",
      "choices": [
       "with",
       "and",
       "from"
+     ],
+     "choices_tr": [
+      "ile",
+      "ve",
+      "-den"
      ],
      "ans": 1
     },
     {
      "q": "What does ladhīdh mean?",
      "q_ar": "ما معنى «لَذِيذ»؟",
+     "q_tr": "ladhīdh ne demek?",
      "choices": [
       "expensive",
       "hot",
       "delicious"
+     ],
+     "choices_tr": [
+      "pahalı",
+      "sıcak",
+      "lezzetli"
      ],
      "ans": 2
     }
@@ -1759,65 +2274,91 @@
    "unit": "daily",
    "title_en": "Shopping",
    "title_ar": "التسوق",
+   "title_tr": "Alışveriş",
    "phrases": [
     {
      "ar": "بِكَم هَذَا؟",
      "tr": "bikam hādhā?",
-     "en": "how much is this?"
+     "en": "how much is this?",
+     "gloss_tr": "bu ne kadar?"
     },
     {
      "ar": "هَذَا غَالٍ",
      "tr": "hādhā ghālin",
-     "en": "this is expensive"
+     "en": "this is expensive",
+     "gloss_tr": "bu pahalı"
     },
     {
      "ar": "هَلْ عِنْدَكَ أَرْخَص؟",
      "tr": "hal ʿindaka arkhaṣ?",
-     "en": "do you have a cheaper one?"
+     "en": "do you have a cheaper one?",
+     "gloss_tr": "daha ucuzu var mı?"
     },
     {
      "ar": "أُرِيدُ هَذَا",
      "tr": "urīdu hādhā",
-     "en": "I want this"
+     "en": "I want this",
+     "gloss_tr": "bunu istiyorum"
     },
     {
      "ar": "هَلْ تَقْبَلُونَ بِطَاقَة؟",
      "tr": "hal taqbalūna biṭāqa?",
-     "en": "do you accept cards?"
+     "en": "do you accept cards?",
+     "gloss_tr": "kart kabul ediyor musunuz?"
     }
    ],
    "grammar": {
     "point": "Yes-no questions with hal",
-    "explain": "Put hal at the start of a sentence to turn it into a yes-no question: hal ʿindaka...? 'do you have...?'. The word ʿinda + pronoun is how Arabic says 'have': ʿindī (I have), ʿindaka (you have, m)."
+    "explain": "Put hal at the start of a sentence to turn it into a yes-no question: hal ʿindaka...? 'do you have...?'. The word ʿinda + pronoun is how Arabic says 'have': ʿindī (I have), ʿindaka (you have, m).",
+    "point_tr": "hal ile evet-hayır soruları",
+    "explain_tr": "Cümlenin başına hal getirince evet-hayır sorusu olur: hal ʿindaka...? 'var mı...?'. ʿinda + zamir, Arapçada 'sahip olmak' demenin yoludur: ʿindī (bende var), ʿindaka (sende var, erkek)."
    },
    "quiz": [
     {
      "q": "What does bikam mean?",
      "q_ar": "ما معنى «بِكَم»؟",
+     "q_tr": "bikam ne demek?",
      "choices": [
       "how much",
       "how many",
       "where"
+     ],
+     "choices_tr": [
+      "ne kadar",
+      "kaç tane",
+      "nerede"
      ],
      "ans": 0
     },
     {
      "q": "What does hal do?",
      "q_ar": "ما وظيفة «هل» في الجملة؟",
+     "q_tr": "hal ne yapar?",
      "choices": [
       "means 'and'",
       "starts a yes-no question",
       "means 'not'"
+     ],
+     "choices_tr": [
+      "'ve' demek",
+      "evet-hayır sorusu başlatır",
+      "'değil' demek"
      ],
      "ans": 1
     },
     {
      "q": "What does ghālin mean?",
      "q_ar": "ما معنى «غَالٍ»؟",
+     "q_tr": "ghālin ne demek?",
      "choices": [
       "cheap",
       "small",
       "expensive"
+     ],
+     "choices_tr": [
+      "ucuz",
+      "küçük",
+      "pahalı"
      ],
      "ans": 2
     }
@@ -1828,62 +2369,88 @@
    "unit": "daily",
    "title_en": "Days and time",
    "title_ar": "الأيام والوقت",
+   "title_tr": "Günler ve saat",
    "phrases": [
     {
      "ar": "اليَوْم الِاثْنَيْن",
      "tr": "al-yawm al-ithnayn",
-     "en": "today is Monday"
+     "en": "today is Monday",
+     "gloss_tr": "bugün pazartesi"
     },
     {
      "ar": "غَدًا الثُّلَاثَاء",
      "tr": "ghadan ath-thulāthā’",
-     "en": "tomorrow is Tuesday"
+     "en": "tomorrow is Tuesday",
+     "gloss_tr": "yarın salı"
     },
     {
      "ar": "الجُمُعَة",
      "tr": "al-jumuʿa",
-     "en": "Friday"
+     "en": "Friday",
+     "gloss_tr": "cuma"
     },
     {
      "ar": "كَمِ السَّاعَة؟",
      "tr": "kami s-sāʿa?",
-     "en": "what time is it?"
+     "en": "what time is it?",
+     "gloss_tr": "saat kaç?"
     },
     {
      "ar": "السَّاعَة الوَاحِدَة",
      "tr": "as-sāʿa al-wāḥida",
-     "en": "it is one o'clock"
+     "en": "it is one o'clock",
+     "gloss_tr": "saat bir"
     }
    ],
    "grammar": {
     "point": "Names of days",
-    "explain": "The week: al-aḥad (Sunday), al-ithnayn (Monday), ath-thulāthā’ (Tuesday), al-arbiʿā’ (Wednesday), al-khamīs (Thursday), al-jumuʿa (Friday), as-sabt (Saturday). Friday is the main prayer day, and many Arab countries have a weekend around it."
+    "explain": "The week: al-aḥad (Sunday), al-ithnayn (Monday), ath-thulāthā’ (Tuesday), al-arbiʿā’ (Wednesday), al-khamīs (Thursday), al-jumuʿa (Friday), as-sabt (Saturday). Friday is the main prayer day, and many Arab countries have a weekend around it.",
+    "point_tr": "Gün adları",
+    "explain_tr": "Hafta: al-aḥad (pazar), al-ithnayn (pazartesi), ath-thulāthā’ (salı), al-arbiʿā’ (çarşamba), al-khamīs (perşembe), al-jumuʿa (cuma), as-sabt (cumartesi). Cuma ana namaz günüdür ve birçok Arap ülkesinde hafta sonu buna göre kurulur."
    },
    "quiz": [
     {
      "q": "Which day is al-jumuʿa?",
      "q_ar": "أي يوم هو «الجُمُعَة»؟",
+     "q_tr": "al-jumuʿa hangi gün?",
      "choices": [
       "Friday",
       "Monday",
       "Sunday"
+     ],
+     "choices_tr": [
+      "cuma",
+      "pazartesi",
+      "pazar"
      ],
      "ans": 0
     },
     {
      "q": "What does ghadan mean?",
      "q_ar": "ما معنى «غَدًا»؟",
+     "q_tr": "ghadan ne demek?",
      "choices": [
       "today",
       "tomorrow",
       "yesterday"
+     ],
+     "choices_tr": [
+      "bugün",
+      "yarın",
+      "dün"
      ],
      "ans": 1
     },
     {
      "q": "How do you ask the time?",
      "q_ar": "كيف تسأل عن الوقت؟",
+     "q_tr": "Saat nasıl sorulur?",
      "choices": [
+      "matā s-sāʿa?",
+      "ayna s-sāʿa?",
+      "kami s-sāʿa?"
+     ],
+     "choices_tr": [
       "matā s-sāʿa?",
       "ayna s-sāʿa?",
       "kami s-sāʿa?"
@@ -1897,62 +2464,88 @@
    "unit": "daily",
    "title_en": "Directions",
    "title_ar": "الاتجاهات",
+   "title_tr": "Yönler",
    "phrases": [
     {
      "ar": "أَيْنَ المَحَطَّة؟",
      "tr": "ayna l-maḥaṭṭa?",
-     "en": "where is the station?"
+     "en": "where is the station?",
+     "gloss_tr": "istasyon nerede?"
     },
     {
      "ar": "يَمِين",
      "tr": "yamīn",
-     "en": "right"
+     "en": "right",
+     "gloss_tr": "sağ"
     },
     {
      "ar": "يَسَار",
      "tr": "yasār",
-     "en": "left"
+     "en": "left",
+     "gloss_tr": "sol"
     },
     {
      "ar": "إِلَى الأَمَام",
      "tr": "ilā l-amām",
-     "en": "straight ahead"
+     "en": "straight ahead",
+     "gloss_tr": "düz ileri"
     },
     {
      "ar": "قَرِيب مِنْ هُنَا",
      "tr": "qarīb min hunā",
-     "en": "near here"
+     "en": "near here",
+     "gloss_tr": "buraya yakın"
     }
    ],
    "grammar": {
     "point": "Getting around",
-    "explain": "Use ayna + place to ask where something is. Direction words: yamīn (right), yasār (left), ilā l-amām (straight ahead). Add ilā or ʿalā to say 'to the right': ilā l-yamīn."
+    "explain": "Use ayna + place to ask where something is. Direction words: yamīn (right), yasār (left), ilā l-amām (straight ahead). Add ilā or ʿalā to say 'to the right': ilā l-yamīn.",
+    "point_tr": "Yol sormak",
+    "explain_tr": "Bir şeyin nerede olduğunu sormak için ayna + yer kullanılır. Yön kelimeleri: yamīn (sağ), yasār (sol), ilā l-amām (düz ileri). 'Sağa' demek için ilā veya ʿalā eklenir: ilā l-yamīn."
    },
    "quiz": [
     {
      "q": "What does yasār mean?",
      "q_ar": "ما معنى «يَسَار»؟",
+     "q_tr": "yasār ne demek?",
      "choices": [
       "left",
       "right",
       "straight"
+     ],
+     "choices_tr": [
+      "sol",
+      "sağ",
+      "düz"
      ],
      "ans": 0
     },
     {
      "q": "What does qarīb mean?",
      "q_ar": "ما معنى «قَرِيب»؟",
+     "q_tr": "qarīb ne demek?",
      "choices": [
       "far",
       "near",
       "here"
+     ],
+     "choices_tr": [
+      "uzak",
+      "yakın",
+      "burada"
      ],
      "ans": 1
     },
     {
      "q": "How do you ask 'Where is the station?'",
      "q_ar": "كيف تسأل: أين المحطة؟",
+     "q_tr": "'İstasyon nerede?' nasıl sorulur?",
      "choices": [
+      "matā l-maḥaṭṭa?",
+      "mā l-maḥaṭṭa?",
+      "ayna l-maḥaṭṭa?"
+     ],
+     "choices_tr": [
       "matā l-maḥaṭṭa?",
       "mā l-maḥaṭṭa?",
       "ayna l-maḥaṭṭa?"
@@ -1966,65 +2559,91 @@
    "unit": "dialect",
    "title_en": "Egyptian Arabic",
    "title_ar": "العامية المصرية",
+   "title_tr": "Mısır Arapçası",
    "phrases": [
     {
      "ar": "إِزَّيَّك؟",
      "tr": "izzayyak?",
-     "en": "how are you? (to a man)"
+     "en": "how are you? (to a man)",
+     "gloss_tr": "nasılsın? (erkeğe)"
     },
     {
      "ar": "أَنَا كُوَيِّس",
      "tr": "ana kuwayyis",
-     "en": "I am fine"
+     "en": "I am fine",
+     "gloss_tr": "iyiyim"
     },
     {
      "ar": "دِلْوَقْتِي",
      "tr": "dilwa’ti",
-     "en": "now"
+     "en": "now",
+     "gloss_tr": "şimdi"
     },
     {
      "ar": "مَعْلِش",
      "tr": "maʿlesh",
-     "en": "sorry, never mind"
+     "en": "sorry, never mind",
+     "gloss_tr": "önemli değil, kusura bakma"
     },
     {
      "ar": "يَلَّا",
      "tr": "yalla",
-     "en": "let's go"
+     "en": "let's go",
+     "gloss_tr": "hadi gidelim"
     }
    ],
    "grammar": {
     "point": "Dialect, not formal Arabic",
-    "explain": "Everyday speech differs from the formal Arabic (Modern Standard Arabic) you see in books and news. Egyptian Arabic is widely understood because of film and TV. Dialect words are rarely written in formal texts."
+    "explain": "Everyday speech differs from the formal Arabic (Modern Standard Arabic) you see in books and news. Egyptian Arabic is widely understood because of film and TV. Dialect words are rarely written in formal texts.",
+    "point_tr": "Lehçe, fusha değil",
+    "explain_tr": "Günlük konuşma, kitap ve haberlerde gördüğün fusha (Modern Standart Arapça) dilinden farklıdır. Mısır Arapçası film ve diziler sayesinde geniş bir bölgede anlaşılır. Lehçe kelimeler resmi metinlerde pek yazılmaz."
    },
    "quiz": [
     {
      "q": "What does yalla mean?",
      "q_ar": "ما معنى «يَلَّا» في اللهجة المصرية؟",
+     "q_tr": "yalla ne demek?",
      "choices": [
       "let's go",
       "thank you",
       "good night"
+     ],
+     "choices_tr": [
+      "hadi gidelim",
+      "teşekkürler",
+      "iyi geceler"
      ],
      "ans": 0
     },
     {
      "q": "What does dilwa’ti mean?",
      "q_ar": "ما معنى «دِلْوَأْتِي» في اللهجة المصرية؟",
+     "q_tr": "dilwa’ti ne demek?",
      "choices": [
       "later",
       "now",
       "yesterday"
+     ],
+     "choices_tr": [
+      "sonra",
+      "şimdi",
+      "dün"
      ],
      "ans": 1
     },
     {
      "q": "What does ana kuwayyis mean?",
      "q_ar": "ما معنى «أنا كُوَيِّس» في اللهجة المصرية؟",
+     "q_tr": "ana kuwayyis ne demek?",
      "choices": [
       "I am hungry",
       "I am tired",
       "I am fine"
+     ],
+     "choices_tr": [
+      "acıktım",
+      "yorgunum",
+      "iyiyim"
      ],
      "ans": 2
     }
@@ -2035,65 +2654,91 @@
    "unit": "dialect",
    "title_en": "Gulf Arabic",
    "title_ar": "اللهجة الخليجية",
+   "title_tr": "Körfez Arapçası",
    "phrases": [
     {
      "ar": "شْلُونَك؟",
      "tr": "shlōnak?",
-     "en": "how are you? (to a man)"
+     "en": "how are you? (to a man)",
+     "gloss_tr": "nasılsın? (erkeğe)"
     },
     {
      "ar": "هَلَا",
      "tr": "hala",
-     "en": "hello"
+     "en": "hello",
+     "gloss_tr": "merhaba"
     },
     {
      "ar": "زَيْن",
      "tr": "zayn",
-     "en": "good, fine"
+     "en": "good, fine",
+     "gloss_tr": "iyi, güzel"
     },
     {
      "ar": "وَيْن",
      "tr": "wayn",
-     "en": "where"
+     "en": "where",
+     "gloss_tr": "nerede"
     },
     {
      "ar": "إِنْ شَاءَ اللّٰه",
      "tr": "in shā’ Allāh",
-     "en": "God willing"
+     "en": "God willing",
+     "gloss_tr": "inşallah"
     }
    ],
    "grammar": {
     "point": "Gulf phrases",
-    "explain": "Gulf Arabic (Kuwait, Saudi Arabia, Qatar, UAE and others) has its own greetings. In shā’ Allāh is used across the Arabic-speaking world for plans. Dialect spelling varies, so treat these spellings as a guide."
+    "explain": "Gulf Arabic (Kuwait, Saudi Arabia, Qatar, UAE and others) has its own greetings. In shā’ Allāh is used across the Arabic-speaking world for plans. Dialect spelling varies, so treat these spellings as a guide.",
+    "point_tr": "Körfez kalıpları",
+    "explain_tr": "Körfez Arapçası (Kuveyt, Suudi Arabistan, Katar, BAE ve diğerleri) kendi selamlarını kullanır. in shā’ Allāh, planlar için Arapça konuşulan her yerde kullanılır. Lehçe yazımı değişkendir, bu yazımları bir kılavuz olarak gör."
    },
    "quiz": [
     {
      "q": "What does hala mean?",
      "q_ar": "ما معنى «هلا» في اللهجة الخليجية؟",
+     "q_tr": "hala ne demek?",
      "choices": [
       "hello",
       "goodbye",
       "sorry"
+     ],
+     "choices_tr": [
+      "merhaba",
+      "hoşça kal",
+      "kusura bakma"
      ],
      "ans": 0
     },
     {
      "q": "What does zayn mean?",
      "q_ar": "ما معنى «زَيْن» في اللهجة الخليجية؟",
+     "q_tr": "zayn ne demek?",
      "choices": [
       "bad",
       "good, fine",
       "far"
+     ],
+     "choices_tr": [
+      "kötü",
+      "iyi, güzel",
+      "uzak"
      ],
      "ans": 1
     },
     {
      "q": "What does wayn mean?",
      "q_ar": "ما معنى «وين» في اللهجة الخليجية؟",
+     "q_tr": "wayn ne demek?",
      "choices": [
       "when",
       "who",
       "where"
+     ],
+     "choices_tr": [
+      "ne zaman",
+      "kim",
+      "nerede"
      ],
      "ans": 2
     }
@@ -2104,65 +2749,91 @@
    "unit": "dialect",
    "title_en": "Formal Arabic and dialects",
    "title_ar": "الفصحى واللهجات",
+   "title_tr": "Fusha ve lehçeler",
    "phrases": [
     {
      "ar": "كَيْفَ حَالُكَ؟",
      "tr": "kayfa ḥāluka?",
-     "en": "how are you? (formal)"
+     "en": "how are you? (formal)",
+     "gloss_tr": "nasılsın? (resmi)"
     },
     {
      "ar": "مَاذَا تُرِيد؟",
      "tr": "mādhā turīd?",
-     "en": "what do you want? (formal)"
+     "en": "what do you want? (formal)",
+     "gloss_tr": "ne istiyorsun? (resmi)"
     },
     {
      "ar": "مَا فِي مُشْكِلَة",
      "tr": "mā fī mushkila",
-     "en": "no problem (spoken)"
+     "en": "no problem (spoken)",
+     "gloss_tr": "sorun yok (konuşma dilinde)"
     },
     {
      "ar": "لَا بَأْس",
      "tr": "lā ba’s",
-     "en": "never mind, fine"
+     "en": "never mind, fine",
+     "gloss_tr": "önemli değil, iyi"
     },
     {
      "ar": "شُكْرًا جَزِيلًا",
      "tr": "shukran jazīlan",
-     "en": "thank you very much"
+     "en": "thank you very much",
+     "gloss_tr": "çok teşekkürler"
     }
    ],
    "grammar": {
     "point": "Which Arabic should I learn first?",
-    "explain": "Start with the formal Arabic taught in this course: it is understood everywhere and is the language of writing and news. Then add one dialect for speaking, chosen by where you will use it. Spoken dialects can differ a lot between regions."
+    "explain": "Start with the formal Arabic taught in this course: it is understood everywhere and is the language of writing and news. Then add one dialect for speaking, chosen by where you will use it. Spoken dialects can differ a lot between regions.",
+    "point_tr": "Önce hangi Arapçayı öğrenmeliyim?",
+    "explain_tr": "Bu kursta öğretilen fusha ile başla: her yerde anlaşılır, yazının ve haberlerin dilidir. Sonra konuşmak için bir lehçe ekle; hangisini seçeceğin dili kullanacağın yere bağlıdır. Konuşma lehçeleri bölgeden bölgeye çok değişebilir."
    },
    "quiz": [
     {
      "q": "What is formal Arabic good for?",
      "q_ar": "فيمَ تُستخدم العربية الفصحى؟",
+     "q_tr": "Fusha neye yarar?",
      "choices": [
       "reading, writing and news",
       "only talking with friends",
       "only cooking recipes"
+     ],
+     "choices_tr": [
+      "okuma, yazma ve haberlere",
+      "yalnızca arkadaşlarla konuşmaya",
+      "yalnızca yemek tariflerine"
      ],
      "ans": 0
     },
     {
      "q": "What does shukran jazīlan mean?",
      "q_ar": "ما معنى «شُكْرًا جَزِيلًا»؟",
+     "q_tr": "shukran jazīlan ne demek?",
      "choices": [
       "you are welcome",
       "thank you very much",
       "good morning"
+     ],
+     "choices_tr": [
+      "rica ederim",
+      "çok teşekkürler",
+      "günaydın"
      ],
      "ans": 1
     },
     {
      "q": "What does kayfa ḥāluka mean?",
      "q_ar": "ما معنى «كَيْفَ حَالُك»؟",
+     "q_tr": "kayfa ḥāluka ne demek?",
      "choices": [
       "where are you?",
       "who are you?",
       "how are you?"
+     ],
+     "choices_tr": [
+      "neredesin?",
+      "kimsin?",
+      "nasılsın?"
      ],
      "ans": 2
     }
