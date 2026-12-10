@@ -49,11 +49,36 @@ jobs:
               xcrun simctl boot "$UDID" || true
               sleep 40
             fi
-            perl -e 'alarm 2400; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} --dart-define=SHOT_LANG=${LANG_CODE} || {
-              echo "::warning::capture failed for $kind; retrying once"
-              sleep 15
-              perl -e 'alarm 2400; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} --dart-define=SHOT_LANG=${LANG_CODE} || { echo "::error::capture failed for $kind on both attempts"; exit 1; }
+            SHOTS=/tmp/shots/${kind}_${LANG_CODE}
+            # A capture is done when the walker wrote a complete manifest. The
+            # test's own teardown can fail after a full set, because flutter test
+            # terminates the app on the simulator and that exits non-zero when the
+            # app has already gone: retrying that cost fifteen minutes and turned a
+            # good set red. The frames decide, not the exit code. tool/verify_shots.sh
+            # still owns the real floor and checks the set in the next step.
+            captured() {
+              local m="$SHOTS/manifest.txt" f
+              [ -f "$m" ] || return 1
+              [ "$(grep -c '^/' "$m")" -ge 5 ] || return 1
+              while read -r f _; do [ -f "$f" ] || return 1; done < <(grep '^/' "$m")
+              return 0
             }
+            attempt=0
+            while [ "$attempt" -lt 2 ]; do
+              attempt=$((attempt + 1))
+              # 20 minutes covers the first attempt's Swift Package fetch and Xcode
+              # build; two of them still fit inside the job's 45-minute timeout.
+              if perl -e 'alarm 1200; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" --dart-define=SHOT_DIR="$SHOTS" --dart-define=SHOT_LANG=${LANG_CODE}; then
+                break
+              fi
+              if captured; then
+                echo "::warning::flutter test exited non-zero for $kind after a complete capture; keeping the set the walker wrote"
+                break
+              fi
+              echo "::warning::capture attempt $attempt of 2 failed for $kind"
+              sleep 15
+            done
+            if ! captured; then echo "::error::capture produced no complete set for $kind"; exit 1; fi
             xcrun simctl shutdown "$UDID" || true
           done
           find /tmp/shots -name '*.png' | sort

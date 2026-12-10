@@ -209,6 +209,23 @@ Offset? homeTab(WidgetTester t) {
   return null;
 }
 
+// The lessons tab, or a loud stop. Falling back to the leftmost target walked
+// from settings in Arabic: it shot settings as tab1, then dropped the real
+// lessons tab as a duplicate of the home frame, and the guard refused the
+// four-frame set. A walk that cannot find its home tab has to say so in the log
+// with the labels it did see, not carry on from whatever sits on the left.
+Offset requireHomeTab(WidgetTester t, List<Offset> tabs) {
+  final home = homeTab(t);
+  if (home != null) return home;
+  final labels = find
+      .byType(NavigationDestination)
+      .evaluate()
+      .map((e) => (e.widget as NavigationDestination).label)
+      .join(',');
+  throw StateError('could not identify the lessons tab by its icon or its '
+      'label; labels=[$labels] targets=${tabs.map((o) => o.dx.toStringAsFixed(0)).join(",")}');
+}
+
 // The first row of the list itself, by position in the content band rather than
 // by text: a right-to-left locale reverses the tab order, so "the first tab" is
 // not the lessons tab in Arabic and the walk used to end on settings.
@@ -507,7 +524,7 @@ void main() {
     }
     debugPrint('STEP tabs ${tabs.length} lang=$shotLang');
     // The lessons tab, not the leftmost one: in Arabic the bar is mirrored.
-    final home = homeTab(t) ?? tabs.first;
+    final home = requireHomeTab(t, tabs);
     debugPrint('DBG tabs: '
         '${tabs.map((o) => o.dx.toStringAsFixed(0)).join(",")} '
         'home=${home.dx.toStringAsFixed(0)} '

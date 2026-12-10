@@ -38,6 +38,11 @@ dev_dependencies:
       path: tool/qa_guards
   flutter_test:
     sdk: flutter
+  # The capture walker lives in .github/ci and is tested from test/, so the
+  # package it imports has to be a real dependency rather than something CI adds
+  # at run time. Same package, same SDK source.
+  integration_test:
+    sdk: flutter
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
 
