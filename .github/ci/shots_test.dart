@@ -102,6 +102,46 @@ String pageSig(WidgetTester t) {
   return parts.join('|');
 }
 
+// A lesson row: a ListTile whose leading is the round lesson badge. Position and
+// text both lie here - in Arabic the first row in the band is the review card,
+// and the tab order is mirrored - so the walk picks the row by what it is.
+Offset? lessonTile(WidgetTester t) {
+  for (final e in find.byType(ListTile).evaluate()) {
+    final w = e.widget as ListTile;
+    if (w.leading is! CircleAvatar) continue;
+    try {
+      return t.getCenter(find.byElementPredicate((x) => x == e));
+    } catch (_) {}
+  }
+  return null;
+}
+
+// The lessons tab, by its icon: the tab bar is mirrored in Arabic, so the
+// leftmost tab is settings and "the first tab" is not home.
+Offset? homeTab(WidgetTester t) {
+  for (final e in find.byType(NavigationDestination).evaluate()) {
+    final d = e.widget as NavigationDestination;
+    final icon = d.icon;
+    final home = icon is Icon &&
+        (icon.icon == Icons.auto_stories_outlined ||
+            icon.icon == Icons.auto_stories);
+    if (!home) continue;
+    try {
+      return t.getCenter(find.byElementPredicate((x) => x == e));
+    } catch (_) {}
+  }
+  // Fallback: the label, in the three languages the app ships.
+  for (final e in find.byType(NavigationDestination).evaluate()) {
+    final d = e.widget as NavigationDestination;
+    final label = d.label.trim().toLowerCase();
+    if (!(label == 'lessons' || label == '\u0627\u0644\u062f\u0631\u0648\u0633' || label == 'dersler')) continue;
+    try {
+      return t.getCenter(find.byElementPredicate((x) => x == e));
+    } catch (_) {}
+  }
+  return null;
+}
+
 // The first row of the list itself, by position in the content band rather than
 // by text: a right-to-left locale reverses the tab order, so "the first tab" is
 // not the lessons tab in Arabic and the walk used to end on settings.
@@ -333,7 +373,7 @@ void main() {
     // Waiting for the tab walk to reach it failed in Arabic, where the tabs are
     // laid out right to left and the walk ended on settings instead.
     if (n < 9) {
-      final row = firstListRow(t) ?? goButton(t);
+      final row = lessonTile(t) ?? firstListRow(t) ?? goButton(t);
       if (row != null) {
         debugPrint('STEP lesson-row');
         await t.tapAt(row);
@@ -360,7 +400,8 @@ void main() {
       throw StateError('home screen not reached: ${tabs.length} tabs after onboarding');
     }
     debugPrint('STEP tabs ${tabs.length} lang=$shotLang');
-    final home = tabs.first;
+    // The lessons tab, not the leftmost one: in Arabic the bar is mirrored.
+    final home = homeTab(t) ?? tabs.first;
     var tabNo = 0;
     for (final p in tabs) {
       if (n >= 9) break;
