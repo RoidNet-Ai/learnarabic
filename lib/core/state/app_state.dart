@@ -6,6 +6,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 final prefsProvider = Provider<SharedPreferences>(
     (_) => throw UnimplementedError('override in main()'));
 
+/// Values the settings controls can show. A stored value outside these lists
+/// would leave the language dropdown with no selected label.
+const Set<String> kThemeCodes = {'system', 'light', 'dark'};
+const Set<String> kLocaleCodes = {'system', 'en', 'ar'};
+
 class ProgressData {
   const ProgressData({
     this.themeCode = 'system',
@@ -105,6 +110,11 @@ class ProgressData {
         quizBest: (j['quizBest'] as Map? ?? const {}).map((k, v) => MapEntry('$k', v as int)),
         savedIds: (j['savedIds'] as List? ?? const []).cast<String>(),
       );
+  /// Replaces any stored value the controls cannot show with the default.
+  ProgressData sanitized() => copyWith(
+        themeCode: kThemeCodes.contains(themeCode) ? themeCode : 'system',
+        localeCode: kLocaleCodes.contains(localeCode) ? localeCode : 'system',
+      );
 }
 
 class ProgressNotifier extends Notifier<ProgressData> {
@@ -116,7 +126,14 @@ class ProgressNotifier extends Notifier<ProgressData> {
     final raw = prefs.getString(_key);
     if (raw == null) return const ProgressData();
     try {
-      return ProgressData.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      final data =
+          ProgressData.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      final clean = data.sanitized();
+      if (clean.themeCode != data.themeCode ||
+          clean.localeCode != data.localeCode) {
+        Future.microtask(_save);
+      }
+      return clean;
     } catch (_) {
       return const ProgressData();
     }
