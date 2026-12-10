@@ -78,6 +78,24 @@ Offset? goButton(WidgetTester t) {
   return best;
 }
 
+/// A tap target for a button carrying [labels], matched on text the user can
+/// actually touch: a label sitting in an offstage tab, or on a screen behind the
+/// one on top, must never be answered instead of the visible button.
+Offset? labelTap(WidgetTester t, List<String> labels) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  for (final e in find.byType(Text).hitTestable().evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim().toLowerCase();
+    if (s.isEmpty || !labels.any((k) => s.contains(k))) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.08 || c.dy > size.height * 0.94) continue;
+      return c;
+    } catch (_) {}
+  }
+  return null;
+}
+
 Offset? closeIcon(WidgetTester t) {
   final size = t.view.physicalSize / t.view.devicePixelRatio;
   Offset? best;
@@ -389,6 +407,22 @@ void main() {
             await shotScreen('detail');
           }
         }
+        // The lesson page's own quiz button opens a screen the tab walk cannot
+        // reach, and the store set needs the variety. Shot here, while the
+        // lesson is open, before backing out.
+        final qz = labelTap(t, const [
+          'lesson quiz',
+          'ders testi',
+          '\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u062f\u0631\u0633',
+        ]);
+        if (qz != null) {
+          debugPrint('STEP quiz');
+          await t.tapAt(qz);
+          await pumpFor(t, 2500);
+          await shotScreen('quiz');
+        } else {
+          debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen');
+        }
         await t.binding.handlePopRoute();
         await pumpFor(t, 1500);
       }
@@ -405,6 +439,14 @@ void main() {
     var tabNo = 0;
     for (final p in tabs) {
       if (n >= 9) break;
+      // The bar's own home target is the screen already shot as `main`; tapping
+      // it again can only produce a duplicate, and in Arabic it was the third
+      // tab that came back identical and then failed verification for a
+      // `tab3-deep` frame the walk never had.
+      if ((p - home).distance < 12) {
+        debugPrint('SKIP tab: that target is the home tab, already shot as main');
+        continue;
+      }
       // Back to the home tab before every tab shot: a tap that lands in a nested
       // flow would otherwise leave the next tab shot photographing that flow.
       await t.tapAt(home);
