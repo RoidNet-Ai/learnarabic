@@ -125,17 +125,21 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                       child: Text(context.tr('viewPro')),
                     ),
                     const SizedBox(height: 8),
-                    if (_adUnlocked.length < _adUnlocksPerDay)
-                      OutlinedButton(
-                        onPressed: _watchAdToUnlock,
-                        child: Text(context.tr('watchAdUnlock')),
-                      )
-                    else
-                      Text(
-                        context.tr('adBonusUsed'),
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
+                    // The last lesson of the course is never opened by an ad,
+                    // so it gets no entry at all. Once the day's three are
+                    // used, the entry becomes a plain line saying so.
+                    if (lesson.index < all.length - 1)
+                      if (_adUnlocked.length < _adUnlocksPerDay)
+                        OutlinedButton(
+                          onPressed: _watchAdToUnlock,
+                          child: Text(context.tr('watchAdUnlock')),
+                        )
+                      else
+                        Text(
+                          context.tr('adBonusUsed'),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                   ],
                 ),
               ),
