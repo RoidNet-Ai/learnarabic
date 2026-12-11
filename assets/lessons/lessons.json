@@ -74,6 +74,7 @@
    ],
    "grammar": {
     "point": "Writing direction",
+    "point_ar": "اتجاه الكتابة",
     "explain": "Arabic is written and read from right to left. The alphabet has 28 letters, and most of them join to the next letter. The letters ب ت ث share one shape and differ only by their dots: one dot below, two dots above, three dots above.",
     "point_tr": "Yazı yönü",
     "explain_tr": "Arapça sağdan sola yazılır ve okunur. Alfabede 28 harf vardır ve çoğu kendinden sonraki harfe bağlanır. ب ت ث aynı gövdeyi paylaşır, yalnızca noktaları farklıdır: biri altta, ikisi üstte, üçü üstte."
@@ -159,6 +160,7 @@
    ],
    "grammar": {
     "point": "Three look-alike letters",
+    "point_ar": "ثلاثة حروف متشابهة",
     "explain": "ج ح خ share one shape. ج has a dot inside (j), ح has no dot (a breathy, throaty h), خ has a dot above (like ch in Scottish loch). The letter د does not join to the letter after it.",
     "point_tr": "Üç benzer harf",
     "explain_tr": "ج ح خ aynı gövdeyi paylaşır. ج'nin gövdesinin içinde nokta vardır (c), ح noktasızdır (boğazdan gelen yumuşak bir h), خ'nin üstünde nokta vardır (Türkçedeki hırıltılı h gibi). د harfi kendinden sonraki harfe bağlanmaz."
@@ -239,6 +241,7 @@
    ],
    "grammar": {
     "point": "Letters that do not join",
+    "point_ar": "حروف لا تتصل بما بعدها",
     "explain": "Six letters join only to the letter before them, never to the one after: ا د ذ ر ز و. After one of them the next letter starts a new shape, even inside a word.",
     "point_tr": "Bağlanmayan harfler",
     "explain_tr": "Altı harf yalnızca kendinden önceki harfe bağlanır, sonrakine asla: ا د ذ ر ز و. Bunlardan biri geldiğinde sonraki harf kelimenin içinde bile yeni bir gövdeyle başlar."
@@ -319,6 +322,7 @@
    ],
    "grammar": {
     "point": "Heavy letters",
+    "point_ar": "الحروف المفخّمة",
     "explain": "ص ض ط (and ظ) are called emphatic: say them with the back of the tongue raised, so nearby vowels sound deeper. Compare س (sīn) with ص (ṣād). ش has three dots above and sounds like sh.",
     "point_tr": "Kalın harfler",
     "explain_tr": "ص ض ط (ve ظ) kalın harflerdir: dilin arkası kalkarak söylenir, yanlarındaki sesliler daha kalın duyulur. س (sin) ile ص (sad) karşılaştır. ش'nin üstünde üç nokta vardır ve ş gibi okunur."
@@ -399,6 +403,7 @@
    ],
    "grammar": {
     "point": "Two sounds with no English match",
+    "point_ar": "صوتان لا نظير لهما في الإنجليزية",
     "explain": "ع (ʿayn) is a tight, voiced sound made deep in the throat. غ (ghayn) is like a soft gargled r, similar to the French r. Listen to native speakers and copy them.",
     "point_tr": "Türkçede karşılığı olmayan iki ses",
     "explain_tr": "ع (ayn) boğazın derininden çıkan, gırtlaktan gelen bir sestir. غ (gayn) yumuşak, gargaraya benzer bir g'dir; Fransızcadaki r'ye benzer. Anadili Arapça olanları dinleyip onları taklit et."
@@ -479,6 +484,7 @@
    ],
    "grammar": {
     "point": "Qāf and kāf",
+    "point_ar": "القاف والكاف",
     "explain": "ق is a deep k made at the back of the throat. ك is the normal k. Dialects pronounce ق differently: a glottal stop in Cairo, a g in the Gulf. In formal Arabic it stays a deep q.",
     "point_tr": "Kaf ve kef",
     "explain_tr": "ق boğazın arkasından çıkan kalın bir k'dir. ك normal k'dir. Lehçelerde ق farklı söylenir: Kahire'de gırtlak duraklaması, Körfez'de g. Fusha'da kalın k olarak kalır."
@@ -559,6 +565,7 @@
    ],
    "grammar": {
     "point": "Consonants and long vowels",
+    "point_ar": "الحروف الساكنة والحركات الطويلة",
     "explain": "و and ي are consonants (w, y) and also long vowels (ū, ī). ا is the long vowel ā. ه is a light h. With these the alphabet is complete.",
     "point_tr": "Sessizler ve uzun sesliler",
     "explain_tr": "و ve ي hem sessiz (v, y) hem de uzun sesli (û, î) olur. ا uzun â sesidir. ه yumuşak bir h'dir. Bu harflerle alfabe tamamlanır."
@@ -639,6 +646,7 @@
    ],
    "grammar": {
     "point": "Fatḥa, kasra, ḍamma",
+    "point_ar": "الفتحة والكسرة والضمة",
     "explain": "Short vowels are small marks: َ fatḥa (a) above the letter, ِ kasra (i) below it, ُ ḍamma (u) above it. ْ sukūn means no vowel. ّ shadda doubles a letter: مُعَلِّم has a doubled lām. Most books and websites leave these marks out.",
     "point_tr": "Fetha, kesra, damme",
     "explain_tr": "Kısa sesliler küçük işaretlerdir: harfin üstünde َ fetha (a), altında ِ kesra (i), üstünde ُ damme (u). ْ sükûn sesli olmadığını gösterir. ّ şedde harfi ikizler: مُعَلِّم'de lam ikizdir. Çoğu kitap ve internet sitesi bu işaretleri yazmaz."
@@ -719,6 +727,7 @@
    ],
    "grammar": {
     "point": "Greeting and reply",
+    "point_ar": "التحية والرد",
     "explain": "Arabic greetings come in pairs: you answer a greeting with a slightly richer one. Salām greets at any time of day. Say ṣabāḥ al-khayr in the morning and answer ṣabāḥ an-nūr.",
     "point_tr": "Selam ve cevabı",
     "explain_tr": "Arapça selamlar ikili gelir: bir selama biraz daha zengin bir cevap verilir. Selam günün her saatinde kullanılır. Sabahleyin ṣabāḥ al-khayr dersin, cevabı ṣabāḥ an-nūr olur."
@@ -809,6 +818,7 @@
    ],
    "grammar": {
     "point": "Speaking to a man or a woman",
+    "point_ar": "مخاطبة المذكر والمؤنث",
     "explain": "Arabic changes some words for the person you address. To a man, add -ka (min faḍlika). To a woman, add -ki (min faḍliki). The written form is the same except for the final vowel mark.",
     "point_tr": "Erkeğe ve kadına hitap",
     "explain_tr": "Arapça, hitap ettiğin kişiye göre bazı kelimeleri değiştirir. Erkeğe -ka eki gelir (min faḍlika). Kadına -ki eki gelir (min faḍliki). Yazılış, sondaki sesli işareti dışında aynıdır."
@@ -904,6 +914,7 @@
    ],
    "grammar": {
     "point": "No 'to be' in the present",
+    "point_ar": "لا فعل «يكون» في المضارع",
     "explain": "Arabic has no word for 'am, is, are' in the present. You put two nouns side by side: ana ṭālib, literally 'I student'. The ending -ī means 'my': ism (name), ismī (my name).",
     "point_tr": "Şimdiki zamanda 'olmak' yok",
     "explain_tr": "Arapçada şimdiki zamanda 'im, sin, dir' karşılığı bir kelime yoktur. İki ismi yan yana koyarsın: ana ṭālib, harfiyen 'ben öğrenci'. -ī eki 'benim' demektir: ism (ad), ismī (adım)."
@@ -999,6 +1010,7 @@
    ],
    "grammar": {
     "point": "Singular pronouns",
+    "point_ar": "ضمائر المفرد",
     "explain": "Arabic has separate words for 'you' to a man and to a woman. Plural forms also exist: naḥnu (we), antum (you, men), hum (they, men). The anta/anti difference is only a final vowel.",
     "point_tr": "Tekil zamirler",
     "explain_tr": "Arapçada erkeğe ve kadına 'sen' için ayrı kelimeler vardır. Çoğulları da vardır: naḥnu (biz), antum (siz, erkekler), hum (onlar, erkekler). anta/anti farkı yalnızca sondaki seslidir."
@@ -1084,6 +1096,7 @@
    ],
    "grammar": {
     "point": "Arabic numerals",
+    "point_ar": "الأرقام العربية",
     "explain": "The digits used across most Arab countries look like ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩. The Western digits 0-9 are also common, especially in North Africa. Digits are written left to right even inside Arabic text.",
     "point_tr": "Arap rakamları",
     "explain_tr": "Arap ülkelerinin çoğunda kullanılan rakamlar ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ gibi görünür. Batı rakamları 0-9 da yaygındır, özellikle Kuzey Afrika'da. Rakamlar Arapça metnin içinde bile soldan sağa yazılır."
@@ -1179,6 +1192,7 @@
    ],
    "grammar": {
     "point": "My family",
+    "point_ar": "عائلتي",
     "explain": "Add -ī to a noun to say 'my': ab (father) becomes abī (my father); umm becomes ummī (my mother); ʿā’ila becomes ʿā’ilatī. Notice the ة of ʿā’ila becomes ت when a suffix follows.",
     "point_tr": "Benim ailem",
     "explain_tr": "Bir isme -ī ekleyerek 'benim' dersin: ab (baba) → abī (babam); umm → ummī (annem); ʿā’ila → ʿā’ilatī. Dikkat: ʿā’ila'nın sonundaki ة, ek geldiğinde ت olur."
@@ -1274,6 +1288,7 @@
    ],
    "grammar": {
     "point": "al- and sun letters",
+    "point_ar": "أداة التعريف والحروف الشمسية",
     "explain": "The article is ال (al-) and is written joined to the noun. Before 14 'sun letters' (such as ش ط ت د ر س ن) the l is not pronounced, and the next letter is doubled: ash-shams, not al-shams. Before the other 'moon letters' (such as ب ق ك م) you say al- as written. There is no word for 'a': an indefinite noun has no article.",
     "point_tr": "el- ve güneş harfleri",
     "explain_tr": "Tanımlık ال (el-)'dir ve isme bitişik yazılır. 14 'güneş harfinden' (ş ط ت د ر س ن gibi) önce l okunmaz, sonraki harf ikizlenir: ash-shams, al-shams değil. Diğer 'ay harflerinde' (ب ق ك م gibi) el- yazıldığı gibi okunur. 'Bir' için kelime yoktur: belirsiz isim tanımlık almaz."
@@ -1364,6 +1379,7 @@
    ],
    "grammar": {
     "point": "Ta marbūṭa",
+    "point_ar": "التاء المربوطة",
     "explain": "Most feminine nouns end in ة (ta marbūṭa), pronounced -a: madīna, sayyāra. Many masculine nouns become feminine by adding it: muʿallim, muʿallima. A few feminine words have no ة, such as umm (mother).",
     "point_tr": "Ta marbûta",
     "explain_tr": "Dişil isimlerin çoğu ة (ta marbûta) ile biter ve -a diye okunur: madīna, sayyāra. Birçok eril isim bu harfi alarak dişil olur: muʿallim, muʿallima. Bazı dişil kelimelerde ة yoktur, örneğin umm (anne)."
@@ -1454,6 +1470,7 @@
    ],
    "grammar": {
     "point": "Three kinds of plural",
+    "point_ar": "أنواع الجمع الثلاثة",
     "explain": "Sound masculine plural: add -ūn (or -īn). Sound feminine plural: drop ة and add -āt. Broken plural: the word's inside changes (kitāb, kutub) and must be learned word by word. Most non-human plurals are treated as feminine singular.",
     "point_tr": "Üç çeşit çoğul",
     "explain_tr": "Kurallı eril çoğul: -ūn (veya -īn) eklenir. Kurallı dişil çoğul: ة düşer, -āt eklenir. Kırık çoğul: kelimenin içi değişir (kitāb, kutub) ve kelime kelime öğrenilir. İnsan dışı çoğullar çoğunlukla dişil tekil gibi işlem görür."
@@ -1549,6 +1566,7 @@
    ],
    "grammar": {
     "point": "Adjective after the noun",
+    "point_ar": "الصفة بعد الموصوف",
     "explain": "The adjective follows the noun and agrees with it in gender and definiteness: bayt kabīr (indefinite), al-bayt al-kabīr (definite, both get al-). A feminine noun takes a feminine adjective: madīna jamīla.",
     "point_tr": "Sıfat isimden sonra gelir",
     "explain_tr": "Sıfat isimden sonra gelir ve cinsiyet ile belirlilikte ona uyar: bayt kabīr (belirsiz), al-bayt al-kabīr (belirli, ikisi de el- alır). Dişil isim dişil sıfat alır: madīna jamīla."
@@ -1644,6 +1662,7 @@
    ],
    "grammar": {
     "point": "Noun + noun",
+    "point_ar": "الإضافة",
     "explain": "To say 'X of Y', put two nouns together: the first has no ال, the second is definite. kitāb + aṭ-ṭālib gives kitābu ṭ-ṭālib, 'the student's book'. The first noun is never given al-.",
     "point_tr": "İsim + isim",
     "explain_tr": "'Y'nin X'i' demek için iki ismi yan yana koyarsın: birincisi el- almaz, ikincisi belirli olur. kitāb + aṭ-ṭālib → kitābu ṭ-ṭālib, 'öğrencinin kitabı'. İlk isme asla el- getirilmez."
@@ -1739,6 +1758,7 @@
    ],
    "grammar": {
     "point": "Masculine and feminine",
+    "point_ar": "المذكر والمؤنث",
     "explain": "Use hādhā for masculine things and hādhihi for feminine ones. For 'that': dhālika (m) and tilka (f). With al- on the noun, the meaning changes from a sentence to a phrase: hādhā al-kitāb means 'this book'.",
     "point_tr": "Eril ve dişil",
     "explain_tr": "Eril şeyler için hādhā, dişiller için hādhihi kullanılır. 'Şu' için dhālika (eril) ve tilka (dişil) vardır. İsim el- aldığında anlam cümleden tamlamaya döner: hādhā al-kitāb 'bu kitap' demektir."
@@ -1834,6 +1854,7 @@
    ],
    "grammar": {
     "point": "Short words, big use",
+    "point_ar": "حروف قصيرة كثيرة الاستعمال",
     "explain": "Common prepositions are fī (in), min (from), ilā (to), ʿalā (on), maʿa (with). A noun after a preposition takes the genitive case, normally shown by a final -i that spoken Arabic often drops.",
     "point_tr": "Kısa kelimeler, büyük iş",
     "explain_tr": "Sık kullanılan edatlar fī (içinde), min (-den), ilā (-e), ʿalā (üstünde), maʿa (ile). Edattan sonra gelen isim genitif hâl alır; bu çoğu zaman sona gelen -i ile gösterilir ve konuşma dilinde sık sık düşer."
@@ -1929,6 +1950,7 @@
    ],
    "grammar": {
     "point": "Prefixes",
+    "point_ar": "السوابق",
     "explain": "The present tense adds a prefix to the verb stem: أ (a-) for I, ت (ta-) for you, ي (ya-) for he, ن (na-) for we. Here the stem is -ktub-. Taktubu means both 'you write' and 'she writes'. Context tells you which.",
     "point_tr": "Önekler",
     "explain_tr": "Şimdiki zaman fiil köküne önek ekler: ben için أ (e-), sen için ت (te-), o (erkek) için ي (ye-), biz için ن (ne-). Burada kök -ktub-. Taktubu hem 'yazıyorsun' hem 'yazıyor (kadın)' demektir; hangisi olduğunu bağlam söyler."
@@ -2024,6 +2046,7 @@
    ],
    "grammar": {
     "point": "Suffixes",
+    "point_ar": "اللواحق",
     "explain": "The past tense adds suffixes to the stem katab-: -tu (I), -ta (you, m), none (he), -at (she), -nā (we). The 'he' form, kataba, is the dictionary form of the verb.",
     "point_tr": "Sonekler",
     "explain_tr": "Geçmiş zaman katab- köküne sonek ekler: -tu (ben), -ta (sen, erkek), ek yok (o, erkek), -at (o, kadın), -nā (biz). 'O (erkek)' biçimi kataba, fiilin sözlük biçimidir."
@@ -2119,6 +2142,7 @@
    ],
    "grammar": {
     "point": "Question words and negation",
+    "point_ar": "أدوات الاستفهام والنفي",
     "explain": "Question words: mā (what), ayna (where), matā (when), kayfa (how), limādhā (why), kam (how many). Put lā before a present-tense verb to negate it: lā aʿrif. Use laysa (lastu, laysa...) to negate 'is/am/are' sentences.",
     "point_tr": "Soru kelimeleri ve olumsuzluk",
     "explain_tr": "Soru kelimeleri: mā (ne), ayna (nerede), matā (ne zaman), kayfa (nasıl), limādhā (neden), kam (kaç). Şimdiki zaman fiilini olumsuz yapmak için başına lā getirilir: lā aʿrif. 'dir, im, sin' cümlelerini olumsuzlamak için laysa (lastu, laysa...) kullanılır."
@@ -2214,6 +2238,7 @@
    ],
    "grammar": {
     "point": "Wanting things",
+    "point_ar": "التعبير عن الرغبة",
     "explain": "Say urīdu + noun for 'I want': urīdu qahwa. The word wa- means 'and' and is written joined to the next word: wa-l-jubn, 'and the cheese'.",
     "point_tr": "Bir şey istemek",
     "explain_tr": "'İstiyorum' için urīdu + isim dersin: urīdu qahwa. wa- 've' demektir ve sonraki kelimeye bitişik yazılır: wa-l-jubn, 've peynir'."
@@ -2309,6 +2334,7 @@
    ],
    "grammar": {
     "point": "Yes-no questions with hal",
+    "point_ar": "الاستفهام بـ «هل»",
     "explain": "Put hal at the start of a sentence to turn it into a yes-no question: hal ʿindaka...? 'do you have...?'. The word ʿinda + pronoun is how Arabic says 'have': ʿindī (I have), ʿindaka (you have, m).",
     "point_tr": "hal ile evet-hayır soruları",
     "explain_tr": "Cümlenin başına hal getirince evet-hayır sorusu olur: hal ʿindaka...? 'var mı...?'. ʿinda + zamir, Arapçada 'sahip olmak' demenin yoludur: ʿindī (bende var), ʿindaka (sende var, erkek)."
@@ -2404,6 +2430,7 @@
    ],
    "grammar": {
     "point": "Names of days",
+    "point_ar": "أسماء الأيام",
     "explain": "The week: al-aḥad (Sunday), al-ithnayn (Monday), ath-thulāthā’ (Tuesday), al-arbiʿā’ (Wednesday), al-khamīs (Thursday), al-jumuʿa (Friday), as-sabt (Saturday). Friday is the main prayer day, and many Arab countries have a weekend around it.",
     "point_tr": "Gün adları",
     "explain_tr": "Hafta: al-aḥad (pazar), al-ithnayn (pazartesi), ath-thulāthā’ (salı), al-arbiʿā’ (çarşamba), al-khamīs (perşembe), al-jumuʿa (cuma), as-sabt (cumartesi). Cuma ana namaz günüdür ve birçok Arap ülkesinde hafta sonu buna göre kurulur."
@@ -2499,6 +2526,7 @@
    ],
    "grammar": {
     "point": "Getting around",
+    "point_ar": "السؤال عن الأماكن",
     "explain": "Use ayna + place to ask where something is. Direction words: yamīn (right), yasār (left), ilā l-amām (straight ahead). Add ilā or ʿalā to say 'to the right': ilā l-yamīn.",
     "point_tr": "Yol sormak",
     "explain_tr": "Bir şeyin nerede olduğunu sormak için ayna + yer kullanılır. Yön kelimeleri: yamīn (sağ), yasār (sol), ilā l-amām (düz ileri). 'Sağa' demek için ilā veya ʿalā eklenir: ilā l-yamīn."
@@ -2594,6 +2622,7 @@
    ],
    "grammar": {
     "point": "Dialect, not formal Arabic",
+    "point_ar": "العامية والفصحى",
     "explain": "Everyday speech differs from the formal Arabic (Modern Standard Arabic) you see in books and news. Egyptian Arabic is widely understood because of film and TV. Dialect words are rarely written in formal texts.",
     "point_tr": "Lehçe, fusha değil",
     "explain_tr": "Günlük konuşma, kitap ve haberlerde gördüğün fusha (Modern Standart Arapça) dilinden farklıdır. Mısır Arapçası film ve diziler sayesinde geniş bir bölgede anlaşılır. Lehçe kelimeler resmi metinlerde pek yazılmaz."
@@ -2689,6 +2718,7 @@
    ],
    "grammar": {
     "point": "Gulf phrases",
+    "point_ar": "عبارات خليجية",
     "explain": "Gulf Arabic (Kuwait, Saudi Arabia, Qatar, UAE and others) has its own greetings. In shā’ Allāh is used across the Arabic-speaking world for plans. Dialect spelling varies, so treat these spellings as a guide.",
     "point_tr": "Körfez kalıpları",
     "explain_tr": "Körfez Arapçası (Kuveyt, Suudi Arabistan, Katar, BAE ve diğerleri) kendi selamlarını kullanır. in shā’ Allāh, planlar için Arapça konuşulan her yerde kullanılır. Lehçe yazımı değişkendir, bu yazımları bir kılavuz olarak gör."
@@ -2784,6 +2814,7 @@
    ],
    "grammar": {
     "point": "Which Arabic should I learn first?",
+    "point_ar": "أي عربية أتعلّم أولاً؟",
     "explain": "Start with the formal Arabic taught in this course: it is understood everywhere and is the language of writing and news. Then add one dialect for speaking, chosen by where you will use it. Spoken dialects can differ a lot between regions.",
     "point_tr": "Önce hangi Arapçayı öğrenmeliyim?",
     "explain_tr": "Bu kursta öğretilen fusha ile başla: her yerde anlaşılır, yazının ve haberlerin dilidir. Sonra konuşmak için bir lehçe ekle; hangisini seçeceğin dili kullanacağın yere bağlıdır. Konuşma lehçeleri bölgeden bölgeye çok değişebilir."

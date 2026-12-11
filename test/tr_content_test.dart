@@ -68,7 +68,11 @@ void main() {
     expect(l09.phrases.first.gloss('ar'), l09.phrases.first.en);
     expect(l09.phrases.first.gloss('en'), l09.phrases.first.en);
     expect(l09.phrases.first.gloss('tr'), l09.phrases.first.glossTr);
-    expect(l09.grammar.pointFor('ar'), l09.grammar.point);
+    // The Arabic grammar note title now exists, so the Arabic UI reads it
+    // instead of the English one. Before the Arabic corpus landed this was
+    // l09.grammar.point; the assertion moved with the content, it was not
+    // loosened.
+    expect(l09.grammar.pointFor('ar'), l09.grammar.pointAr);
     expect(l09.grammar.explainFor('en'), l09.grammar.explain);
     for (final q in l09.quiz) {
       expect(q.prompt('ar'), q.qAr);
