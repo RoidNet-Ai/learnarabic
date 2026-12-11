@@ -97,7 +97,7 @@ void main() {
     expect(after, isNotNull, reason: 'a pushed route must be readable too');
     expect(after!.depth, before!.depth + 1, reason: 'a push deepens the stack by one');
     expect(walker.arrivalReason(before, after), isNotNull, reason: 'the push arrived');
-  }, skip: 'parked: the push frame throws a framework assertion in this harness, see the comment above');
+  }, skip: true); // parked: the push frame throws a framework assertion in this harness, see the comment above
 
   test('an unmeasured navigator does not arrive', () {
     check('no before', walker.arrivalReason(null, lesson), null);
