@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -24,16 +25,42 @@ void main() {
     expect(rows, isNotEmpty);
   });
 
-  test('correct answer is the strictly longest choice in at most 45%', () {
-    var longest = 0;
-    for (final q in rows) {
-      final lens = [for (final c in q['choices'] as List) (c as String).length];
-      final max = lens.reduce((a, b) => a > b ? a : b);
-      if (lens.where((l) => l == max).length != 1) continue;
-      if (lens[q['ans'] as int] == max) longest++;
+  // Every option list the bank carries is its own bank: this app ships the same
+  // quiz in choices, choices_tr and choices_ar, and a cue can appear in one
+  // while the others are clean. Each list is judged against its own chance,
+  // which is (rows with a unique longest option / rows) / options, not a fixed
+  // share, and against max(1.5 x chance, chance + 3 standard errors).
+  const optionKeys = ['choices', 'choices_tr', 'choices_ar'];
+
+  test('no option list carries a length cue', () {
+    final reds = <String>[];
+    for (final key in optionKeys) {
+      final sub = [for (final q in rows) if (q[key] is List) q];
+      if (sub.isEmpty) continue;
+      final n = sub.length;
+      final slots = (sub.first[key] as List).length;
+      var uniq = 0, longest = 0;
+      for (final q in sub) {
+        final lens = [for (final c in q[key] as List) (c as String).length];
+        final mx = lens.reduce((a, b) => a > b ? a : b);
+        if (lens.where((l) => l == mx).length != 1) continue;
+        uniq++;
+        if (lens[q['ans'] as int] == mx) longest++;
+      }
+      if (uniq == 0) continue;
+      final chance = (uniq / n) / slots;
+      final sd = math.sqrt(chance * (1 - chance) / n);
+      final ceiling = math.max(1.5 * chance, chance + 3 * sd);
+      final obs = longest / n;
+      final line = '$key n=$n chance=${(chance * 100).toStringAsFixed(1)}% '
+          'ceiling=${(ceiling * 100).toStringAsFixed(1)}% '
+          'observed=${(obs * 100).toStringAsFixed(1)}% = '
+          '${(obs / chance).toStringAsFixed(2)}x chance';
+      // ignore: avoid_print
+      print((uniq < 30 ? 'SMALL ' : '') + line);
+      if (uniq >= 30 && obs > ceiling) reds.add(line);
     }
-    expect(longest / rows.length, lessThanOrEqualTo(0.45),
-        reason: '$longest of ${rows.length} correct answers are the longest option');
+    expect(reds, isEmpty, reason: reds.join('\n'));
   });
 
   test('correct answers are spread across every slot', () {
