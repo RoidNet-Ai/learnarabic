@@ -472,8 +472,10 @@ void main() {
       'doneIds': ['l01', 'l02', 'l03', 'l04', 'l05', 'l06', 'l07', 'l08', 'l09', 'l10',
                   'l11', 'l12', 'l13', 'l14', 'l15', 'l16', 'l17', 'l18', 'l19', 'l20',
                   'l21', 'l22'],
-      'quizBest': {'l01': 10, 'l02': 9, 'l03': 8, 'l04': 10, 'l05': 7, 'l06': 9, 'l07': 10,
-                   'l08': 8, 'l09': 10, 'l10': 9, 'l11': 8, 'l12': 10},
+      // Every lesson quiz has 3 questions, so a stored best is 0..3. These used
+      // to be 7..10, which no install can record: the listing showed "Quiz: 10/3".
+      'quizBest': {'l01': 3, 'l02': 2, 'l03': 3, 'l04': 3, 'l05': 2, 'l06': 3, 'l07': 3,
+                   'l08': 2, 'l09': 3, 'l10': 3, 'l11': 2, 'l12': 3},
       'savedIds': ['l03', 'l07', 'l15', 'l21'],
     }));
     await sp.setInt('answers_total_v1', 486);
@@ -513,7 +515,12 @@ void main() {
     // laid out right to left and the walk ended on settings instead.
     if (n < 9) {
       final row = lessonTile(t) ?? firstListRow(t) ?? goButton(t);
-      if (row != null) {
+      if (row == null) {
+        throw StateError('the shell offered no lesson row, no list row and no go '
+            'button, so this device photographed no detail screen and the set is '
+            'short one surface; texts=${visibleTexts(t).join(" | ")}');
+      }
+      {
         debugPrint('STEP lesson-row');
         await t.tapAt(row);
         await pumpFor(t, 2500);
@@ -521,11 +528,19 @@ void main() {
           // An identical frame means the tap did not open a new screen. Go one
           // level deeper instead of treating that as the end of the pass.
           final g = goButton(t);
-          if (g != null) {
-            debugPrint('STEP lesson-open');
-            await t.tapAt(g);
-            await pumpFor(t, 2500);
-            await shotScreen('detail');
+          if (g == null) {
+            throw StateError('the detail tap produced a frame identical to one '
+                'already taken and the screen offers no further button to open, '
+                'so there is no detail screen on this device; texts='
+                '${visibleTexts(t).join(" | ")}');
+          }
+          debugPrint('STEP lesson-open');
+          await t.tapAt(g);
+          await pumpFor(t, 2500);
+          if (!await shotScreen('detail')) {
+            throw StateError('opening the screen behind the detail tap produced '
+                'another identical frame, so no detail screen was photographed; '
+                'texts=${visibleTexts(t).join(" | ")}');
           }
         }
         // The lesson page's own quiz button opens a screen the tab walk cannot
@@ -559,8 +574,9 @@ void main() {
               await pumpFor(t, 2500);
               await shotScreen('quiz');
             } else {
-              debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen; '
-                  'texts=${visibleTexts(t).join(" | ")}');
+              throw StateError('the lesson screen carries no lesson-quiz button, '
+                  'before or after scrolling, so this device photographed no quiz '
+                  'screen; texts=${visibleTexts(t).join(" | ")}');
             }
           } else {
             debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen; '
@@ -629,7 +645,13 @@ void main() {
         // already have. Go one level deeper through its own call to action
         // rather than accepting a short set.
         final g = goButton(t);
-        if (g != null) {
+        if (g == null) {
+          // tabN-deep is not a contract id: a tab that offers nothing to open is
+          // a complete tab. Recorded rather than silent, so a short set can be
+          // read from the log instead of inferred from a missing frame.
+          debugPrint('NA tab${tabNo + 1}-deep: this tab opens nothing; '
+              'texts=${visibleTexts(t).join(" | ")}');
+        } else {
           debugPrint('STEP tab${tabNo + 1}-deep');
           await t.tapAt(g);
           await pumpFor(t, 2500);
@@ -698,7 +720,10 @@ void main() {
     }
     if (n < 9) {
       final row = midRow(t);
-      if (row != null) {
+      if (row == null) {
+        debugPrint('NA row: the shell shows no mid-list row to open; detail was '
+            'already photographed above');
+      } else {
         debugPrint('STEP row');
         await t.tapAt(row);
         await pumpFor(t, 2500);

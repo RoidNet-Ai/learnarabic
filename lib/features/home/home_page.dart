@@ -168,7 +168,12 @@ class _LessonTileState extends ConsumerState<_LessonTile> {
               ),
             if (best != null)
               Text(
-                context.tr('quizScore', {'n': '$best'}),
+                // A stored best can outlive the quiz it was recorded against: if a
+                // lesson's quiz shrinks, the old score would print as "10/3".
+                // The row describes the quiz the lesson has now, so clamp to it.
+                context.tr('quizScore', {
+                  'n': '${best > lesson.quiz.length ? lesson.quiz.length : best}',
+                }),
                 style: const TextStyle(fontSize: 12),
               ),
           ],
