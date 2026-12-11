@@ -328,21 +328,54 @@ const _cta = [
   'quick', 'flashcards', 'quiz', 'study plan', '\u00e7al\u0131\u015fma plan\u0131',
 ];
 
-Offset? ctaButton(WidgetTester t) {
+/// The app's own label for its primary call to action, copied from
+/// lib/core/l10n/strings.dart (key homeContinue) for each language it ships.
+/// Matched before the keyword list above, because the lesson rows carry a
+/// "Quiz: 10/3" status line and a bare keyword match on "quiz" tapped that
+/// instead: it opened a lesson already photographed as detail, so the set came
+/// out one surface short and the walker said nothing.
+const _ctaPrimary = <String, List<String>>{
+  'en': ['continue learning'],
+  'tr': ['\u00f6\u011frenmeye devam et'],
+  'ar': ['\u062a\u0627\u0628\u0639 \u0627\u0644\u062a\u0639\u0644\u0651\u0645'],
+};
+
+/// The topmost tap target carrying [primary] if there is one, otherwise the
+/// topmost one carrying a keyword from [_cta]. Only text the user can actually
+/// touch is considered: a label sitting behind the screen on top must never be
+/// answered instead of the visible button.
+Offset? ctaButton(WidgetTester t, {List<String> primary = const []}) {
   final size = t.view.physicalSize / t.view.devicePixelRatio;
-  Offset? best;
-  for (final e in find.byType(Text).evaluate()) {
-    final w = e.widget as Text;
-    final s = (w.data ?? '').trim().toLowerCase();
-    if (s.isEmpty) continue;
-    if (!_cta.any((k) => s.contains(k))) continue;
-    try {
-      final c = t.getCenter(find.byElementPredicate((x) => x == e));
-      if (c.dy < size.height * 0.15 || c.dy > size.height * 0.9) continue;
-      if (best == null || c.dy < best.dy) best = c;
-    } catch (_) {}
+  for (final labels in [primary, _cta]) {
+    if (labels.isEmpty) continue;
+    Offset? best;
+    for (final e in find.byType(Text).hitTestable().evaluate()) {
+      final w = e.widget as Text;
+      final s = (w.data ?? '').trim().toLowerCase();
+      if (s.isEmpty) continue;
+      if (!labels.any((k) => s.contains(k))) continue;
+      try {
+        final c = t.getCenter(find.byElementPredicate((x) => x == e));
+        if (c.dy < size.height * 0.15 || c.dy > size.height * 0.9) continue;
+        if (best == null || c.dy < best.dy) best = c;
+      } catch (_) {}
+    }
+    if (best != null) return best;
   }
-  return best;
+  return null;
+}
+
+/// Back to the top of the current screen. The scroll step leaves the walk
+/// part-way down, and the home card's call to action lives above the fold.
+Future<void> scrollToTop(WidgetTester t) async {
+  final sc = find.byType(Scrollable);
+  if (sc.evaluate().isEmpty) return;
+  try {
+    final st = t.state<ScrollableState>(sc.first);
+    if (st.position.pixels == 0) return;
+    st.position.jumpTo(0);
+    await pumpFor(t, 800);
+  } catch (_) {}
 }
 
 void main() {
@@ -650,12 +683,17 @@ void main() {
       }
     }
     if (n < 9) {
-      final cta = ctaButton(t);
+      await scrollToTop(t);
+      final cta = ctaButton(t, primary: _ctaPrimary[shotLang] ?? const []);
       if (cta != null) {
         debugPrint('STEP cta');
         await t.tapAt(cta);
         await pumpFor(t, 3000);
-        await shotScreen('cta');
+        if (!await shotScreen('cta')) {
+          throw StateError('the call-to-action tap produced a frame identical to one '
+              'already taken, so this device photographed no cta screen; the target '
+              'was a status line or a screen that was already open');
+        }
       }
     }
     if (n < 9) {
