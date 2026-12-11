@@ -194,7 +194,13 @@ fi
 # Only reasons this guard knows are accepted, a screen cannot be both
 # photographed and marked not applicable, and a required screen that is missing
 # has to carry one of these lines or the capture is incomplete.
-NA_REASONS="no-scroll-extent no-arrival"
+# The reasons this guard accepts, and only these: the vocabulary is closed so that
+# every gap in a manifest is one somebody chose. no-scroll-extent - the content fits,
+# so there is no second frame; no-arrival - the tap was made and the stack did not
+# change; paywall - the surface is a plans page we deliberately do not ship, which is
+# not the same as a tap that failed and must not be recorded as one;
+# no-unlocked-lesson - the lesson screen needs progress this capture does not have.
+NA_REASONS="no-scroll-extent no-arrival paywall no-unlocked-lesson"
 NA_IDS=$(awk '$1=="-" {print $2}' "$MANIFEST" | cut -d'#' -f1 | grep . | sort -u)
 if awk '$1=="-"' "$MANIFEST" | grep -qv ' not-applicable:'; then
   die "a manifest line marks a screen not applicable without a reason; it must read: - <id>#0 not-applicable:<why>"
@@ -248,7 +254,13 @@ CONTRACT_IDS=$( { echo "$TABLE_IDS"; for r in $REQUIRED_IDS; do echo "$r"; done;
 WALKER_TEST=${WALKER_TEST:-.github/ci/shots_test.dart}
 WALKER_IDS=""
 if [ -f "$WALKER_TEST" ]; then
-  WALKER_IDS=$(grep -oE "shotScreen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/" | norm_id | sort -u)
+  # Two shapes, because a walker can name a screen where it taps it or declare its
+  # screens in a table and tap them by reference: shotScreen('id', ...) and
+  # _Screen('id', ...). Reading only the first made every id of a table-driven
+  # walker invisible, so the guard refused a complete capture as "screens this app
+  # does not capture" - a gate that could not pass. The rig has a case for each.
+  WALKER_IDS=$( { grep -oE "shotScreen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/"
+                  grep -oE "_Screen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/"; } | norm_id | sort -u)
   echo "walker surfaces read from $WALKER_TEST: $(echo "$WALKER_IDS" | grep -c . || true)"
 else
   echo "walker surfaces not read: $WALKER_TEST is not here, so a table entry this walker no longer walks is reported as a missed surface"
