@@ -39,10 +39,15 @@ jobs:
       # length of the step, so nothing else ever sees it.
       - name: Analyze the capture walker
         run: |
-          mkdir -p tool/_walker_analyze
-          cp .github/ci/shots_test.dart tool/_walker_analyze/walker.dart
-          flutter analyze tool/_walker_analyze/walker.dart
-          rm -rf tool/_walker_analyze
+          # The copy goes under test/, not tool/: the walker is test code, and the
+          # analyzer only allows a test to call binding.handlePopRoute(). Analyzing it
+          # from tool/ reports eight warnings about the walker's own pop calls, which
+          # are the documented way to leave a screen in a widget test, so the gate
+          # would be red on a walker that is correct.
+          mkdir -p test/_walker_analyze
+          cp .github/ci/shots_test.dart test/_walker_analyze/walker.dart
+          flutter analyze test/_walker_analyze/walker.dart
+          rm -rf test/_walker_analyze
       # The locale-completeness guard and the rest of the suite run here on
       # every push. Screenshot tests need a simulator, so they are excluded.
       - run: flutter test --exclude-tags screenshots

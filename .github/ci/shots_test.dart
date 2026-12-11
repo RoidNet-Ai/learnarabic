@@ -467,7 +467,7 @@ void main() {
         final p = '$dirPath/${(++n).toString().padLeft(2, '0')}.png';
         File(p).writeAsBytesSync(bytes);
         // The guard reads this: which screen each file is.
-        File('$dirPath/manifest.txt').writeAsStringSync('$p $label#$n' + '\n', mode: FileMode.append);
+        File('$dirPath/manifest.txt').writeAsStringSync('$p $label#$n\n', mode: FileMode.append);
         debugPrint('SHOT $n $label');
         return true;
       }
@@ -516,9 +516,9 @@ void main() {
     }
     final sp = await SharedPreferences.getInstance();
     // Fixture: a plausible used device, for screenshots only. Never runs in a real install.
-    final _now = DateTime.now();
-    final _todayN = DateTime.utc(_now.year, _now.month, _now.day).millisecondsSinceEpoch ~/ 86400000;
-    final _day = '${_now.year}-${_now.month.toString().padLeft(2, '0')}-${_now.day.toString().padLeft(2, '0')}';
+    final now = DateTime.now();
+    final todayN = DateTime.utc(now.year, now.month, now.day).millisecondsSinceEpoch ~/ 86400000;
+    final day = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     await sp.setString('learnarabic_progress_v1', jsonEncode({
       'themeCode': 'system',
       'localeCode': shotLang,
@@ -530,7 +530,7 @@ void main() {
       'testWindow': '',
       'showPron': true,
       'streakDays': 16,
-      'lastActiveDay': _day,
+      'lastActiveDay': day,
       'doneIds': ['l01', 'l02', 'l03', 'l04', 'l05', 'l06', 'l07', 'l08', 'l09', 'l10',
                   'l11', 'l12', 'l13', 'l14', 'l15', 'l16', 'l17', 'l18', 'l19', 'l20',
                   'l21', 'l22'],
@@ -543,13 +543,13 @@ void main() {
     await sp.setInt('answers_total_v1', 486);
     await sp.setInt('answers_correct_v1', 419);
     await sp.setString('leitner_v1', jsonEncode({
-      'l02:3': [1, _todayN - 2],
-      'l05:1': [2, _todayN - 1],
-      'l06:4': [1, _todayN - 2],
-      'l09:2': [3, _todayN - 3],
-      'l11:0': [1, _todayN - 4],
-      'l12:5': [2, _todayN - 5],
-      'l08:1': [1, _todayN - 6],
+      'l02:3': [1, todayN - 2],
+      'l05:1': [2, todayN - 1],
+      'l06:4': [1, todayN - 2],
+      'l09:2': [3, todayN - 3],
+      'l11:0': [1, todayN - 4],
+      'l12:5': [2, todayN - 5],
+      'l08:1': [1, todayN - 6],
     }));
     await Future.any([app.main(), Future<void>.delayed(const Duration(seconds: 45))]);
     await pumpFor(t, 7000);
