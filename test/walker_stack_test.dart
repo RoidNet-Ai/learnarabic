@@ -15,7 +15,8 @@ void main() {
   const replaced = walker.StackTop(2, 'QuizPage');
   const quiz = walker.StackTop(3, 'QuizPage');
 
-  void check(String name, String? actual, String? expected) {
+  // Object?, not String?: the counter cases assert bools beside their verdicts too.
+  void check(String name, Object? actual, Object? expected) {
     // Printed beside the verdict, so a reader sees what was asserted rather than
     // only that it passed.
     // ignore: avoid_print
