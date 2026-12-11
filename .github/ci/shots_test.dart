@@ -397,6 +397,23 @@ void _gap(String dirPath, String id, String why) {
       .writeAsStringSync('- $id#0 not-applicable:no-arrival\n', mode: FileMode.append);
 }
 
+// Whether the set already names this id. A step that lands on a screen the set
+// already has owes no manifest row: the id is covered, and a gap row for it would
+// say a screen is both photographed and absent.
+bool _namedInManifest(String dirPath, String id) {
+  final f = File('$dirPath/manifest.txt');
+  if (!f.existsSync()) return false;
+  for (final line in f.readAsLinesSync()) {
+    final parts = line.split(' ');
+    if (parts.length >= 2 && parts[1].split('#').first == id) return true;
+  }
+  return false;
+}
+
+void _already(String id, String where, String why) {
+  debugPrint('NOTE $id: $where $why, so no new frame is named $id');
+}
+
 void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('store shots', (t) async {
@@ -470,6 +487,32 @@ void main() {
         debugPrint('NOTE $label: same text signature as an earlier screen');
       }
       return shot(label);
+    }
+
+    // Every tap-named step comes through here, because two facts have to hold before
+    // a frame is named: the tap pushed a route, and the frame is new. Either alone
+    // reads a scroll or a duplicate as an arrival. A step that ends without a frame
+    // says which of the two failed, so no step can do nothing quietly.
+    Future<bool> shotArrived(String id,
+        {required bool popBefore, required String where}) async {
+      final pushed = !popBefore && canPopRoute(t);
+      if (pushed && await shotScreen(id)) return true;
+      if (_namedInManifest(dirPath, id)) {
+        _already(
+            id,
+            where,
+            pushed
+                ? 'landed on a screen the set already has'
+                : 'pushed no route, and the set already has this screen');
+        return false;
+      }
+      if (!pushed) {
+        _gap(dirPath, id, '$where pushed no route (canPop before=$popBefore)');
+      } else {
+        _gap(dirPath, id,
+            '$where pushed a route but its frame repeats one already taken');
+      }
+      return false;
     }
     final sp = await SharedPreferences.getInstance();
     // Fixture: a plausible used device, for screenshots only. Never runs in a real install.
@@ -547,9 +590,13 @@ void main() {
         // A pushed route is the only proof the tap opened a screen. An identical
         // frame was the old test here and it only caught a tap that changed nothing
         // at all; a tap that scrolled changes the picture and was named detail.
-        if (!popBefore && canPopRoute(t) && await shotScreen('detail')) {
+        final pushed = !popBefore && canPopRoute(t);
+        if (pushed && await shotScreen('detail')) {
           // landed
         } else {
+          if (pushed) {
+            _already('detail', 'the lesson row', 'landed on a screen the set already has');
+          }
           // One level deeper, in case the row opens a section rather than a lesson.
           final g = goButton(t);
           final popBefore2 = canPopRoute(t);
@@ -557,15 +604,11 @@ void main() {
             debugPrint('STEP lesson-open');
             await t.tapAt(g);
             await pumpFor(t, 2500);
-            if (!popBefore2 && canPopRoute(t)) {
-              await shotScreen('detail');
-            } else {
-              _gap(dirPath, 'detail',
-                  'neither the row nor the button behind it pushed a route');
-            }
+            await shotArrived('detail',
+                popBefore: popBefore2, where: 'the button behind the lesson row');
           } else {
             _gap(dirPath, 'detail',
-                'the row pushed no route (canPop before=\$popBefore) and no button follows');
+                'the row pushed no route (canPop before=$popBefore) and no button follows');
           }
         }
         // The lesson page's own quiz button opens a screen the tab walk cannot
@@ -581,11 +624,8 @@ void main() {
           final popBefore = canPopRoute(t);
           await t.tapAt(qz);
           await pumpFor(t, 2500);
-          if (!popBefore && canPopRoute(t)) {
-            await shotScreen('quiz');
-          } else {
-            _gap(dirPath, 'quiz', 'the lesson-quiz button pushed no route');
-          }
+          await shotArrived('quiz',
+              popBefore: popBefore, where: 'the lesson-quiz button');
         } else {
           // The button can sit below the fold on a phone. Scroll once and look
           // again before recording that this screen has no quiz button.
@@ -603,11 +643,8 @@ void main() {
               final popBefore = canPopRoute(t);
               await t.tapAt(qz2);
               await pumpFor(t, 2500);
-              if (!popBefore && canPopRoute(t)) {
-                await shotScreen('quiz');
-              } else {
-                _gap(dirPath, 'quiz', 'the lesson-quiz button pushed no route');
-              }
+              await shotArrived('quiz',
+                  popBefore: popBefore, where: 'the lesson-quiz button after a scroll');
             } else {
               throw StateError('the lesson screen carries no lesson-quiz button, '
                   'before or after scrolling, so this device photographed no quiz '
@@ -688,9 +725,19 @@ void main() {
               'texts=${visibleTexts(t).join(" | ")}');
         } else {
           debugPrint('STEP tab${tabNo + 1}-deep');
+          final popBeforeDeep = canPopRoute(t);
           await t.tapAt(g);
           await pumpFor(t, 2500);
-          await shotScreen('tab${tabNo + 1}-deep');
+          if (!popBeforeDeep && canPopRoute(t) &&
+              await shotScreen('tab${tabNo + 1}-deep')) {
+            // landed
+          } else {
+            // Not a contract id, so no manifest row: a tab that opens nothing
+            // deeper is a complete tab. Stated anyway, so a short set reads from
+            // the log instead of being inferred from a missing frame.
+            debugPrint('NA tab${tabNo + 1}-deep: its own button pushed no new screen '
+                '(canPop before=$popBeforeDeep); texts=${visibleTexts(t).join(" | ")}');
+          }
           await t.binding.handlePopRoute();
           await pumpFor(t, 1500);
         }
@@ -747,12 +794,8 @@ void main() {
         final popBefore = canPopRoute(t);
         await t.tapAt(cta);
         await pumpFor(t, 3000);
-        if (!popBefore && canPopRoute(t)) {
-          await shotScreen('cta');
-        } else {
-          _gap(dirPath, 'cta',
-              'the call-to-action tap pushed no route (canPop before=\$popBefore)');
-        }
+        await shotArrived('cta',
+            popBefore: popBefore, where: 'the call-to-action tap');
       }
     }
     if (n < 9) {
@@ -765,11 +808,8 @@ void main() {
         final popBefore = canPopRoute(t);
         await t.tapAt(row);
         await pumpFor(t, 2500);
-        if (!popBefore && canPopRoute(t)) {
-          await shotScreen('detail');
-        } else {
-          _gap(dirPath, 'detail', 'the mid-list row pushed no route');
-        }
+        await shotArrived('detail',
+            popBefore: popBefore, where: 'the mid-list row');
       }
     }
     // Leave the app on its shell before the test ends. A walk that finishes on a
