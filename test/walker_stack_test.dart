@@ -44,4 +44,18 @@ void main() {
     check('no before', walker.arrivalReason(null, lesson), null);
     check('no after', walker.arrivalReason(lesson, null), null);
   });
+
+  // Run 48728962156: the quiz is not a route in this app. The lesson page swaps its
+  // own body (lesson_page.dart:26, :140), so the stack stayed at depth two and the
+  // stack predicate said no arrival. The third fact is this app's own counter text,
+  // and it has to be narrow: a marker that matches anything is the canPop mistake
+  // again in a new place.
+  test('the quiz counter is recognised, and nothing else is', () {
+    check('counter as the app builds it', walker.isQuizCounter('\u20661 / 3\u2069'), true);
+    check('counter without the isolates', walker.isQuizCounter('2 / 3'), true);
+    check('the lesson quiz button label', walker.isQuizCounter('Lesson quiz'), false);
+    check('the quiz score line', walker.isQuizCounter('Quiz: 2/3'), false);
+    check('a bare number', walker.isQuizCounter('31'), false);
+    check('empty', walker.isQuizCounter(''), false);
+  });
 }

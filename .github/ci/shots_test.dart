@@ -118,6 +118,50 @@ Offset? labelTap(WidgetTester t, List<String> labels) {
   return null;
 }
 
+/// Every tap target for a button carrying [labels], in tree order. labelTap answers
+/// the first Text that matches, which can be a heading sitting above the button, so
+/// a step that must land on the control tries the candidates in turn instead of
+/// assuming the first one is the control. The lesson quiz is a FilledButton.icon
+/// (lib/features/lesson/lesson_page.dart:231) and its tap changes the page's own
+/// body, so a tap that misses it changes nothing at all.
+List<Offset> labelTaps(WidgetTester t, List<String> labels) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  final out = <Offset>[];
+  for (final e in find.byType(Text).hitTestable().evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim().toLowerCase();
+    if (s.isEmpty || !labels.any((k) => s.contains(k))) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.08 || c.dy > size.height * 0.94) continue;
+      if (!out.any((o) => (o - c).distance < 8)) out.add(c);
+    } catch (_) {}
+  }
+  return out;
+}
+
+/// The quiz counter the lesson page shows once its quiz has started, as
+/// counterText builds it (lib/core/l10n/strings.dart:463): "<n> / <total>" between
+/// two isolate marks. This app does not push a route for the quiz, it swaps the
+/// lesson page's own body (lesson_page.dart:26 `_qi`, :140 `_quiz`), so the stack
+/// stays at depth two with the same page on top. Run 48728962156 read that as no
+/// arrival on both devices and the quiz went unphotographed. The counter is the
+/// app's own text for the screen, and it is narrow on purpose: a marker that
+/// matches anything would be the canPop mistake again in a new place.
+bool isQuizCounter(String s) {
+  final re = RegExp(r'^[\u2066\u2068]?\s*\d+\s*/\s*\d+\s*[\u2069\u2067]?$');
+  return re.hasMatch(s.trim());
+}
+
+String? quizMarker(WidgetTester t) {
+  for (final e in find.byType(Text).hitTestable().evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+    if (isQuizCounter(s)) return s;
+  }
+  return null;
+}
+
 Offset? closeIcon(WidgetTester t) {
   final size = t.view.physicalSize / t.view.devicePixelRatio;
   Offset? best;
@@ -532,6 +576,13 @@ void main() {
           _gap(dirPath, id,
               '$where: this navigator does not use the pages API, so arrival is '
               'unmeasured here and no frame is judged either way');
+        } else if (_namedInManifest(dirPath, id)) {
+          // The tap changed nothing, but the set already has this screen: a step that
+          // lands back on a screen photographed earlier owes no gap row. Run
+          // 48728962156 failed its verify with "detail is both photographed and marked
+          // not applicable", because this branch never asked the manifest and the
+          // mid-list row step wrote a gap for the frame it had already taken.
+          _already(id, where, 'did not change the top of the stack ($after)');
         } else {
           _gap(dirPath, id,
               '$where did not change the top of the stack ($after)');
@@ -650,46 +701,68 @@ void main() {
         // The lesson page's own quiz button opens a screen the tab walk cannot
         // reach, and the store set needs the variety. Shot here, while the
         // lesson is open, before backing out.
-        final qz = labelTap(t, const [
+        //
+        // The quiz is not a route in this app: the button sets _qi and the page
+        // swaps its own body, so nothing about the navigator changes. Arrival is
+        // therefore judged by the quiz's own counter, and the log says so. The
+        // candidates are tried in turn because the first Text carrying the label
+        // can be a heading above the button, and a tap that misses changes nothing.
+        const quizLabels = [
           'lesson quiz',
           'ders testi',
           '\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u062f\u0631\u0633',
-        ]);
-        if (qz != null) {
-          debugPrint('STEP quiz');
-          final before = stackTop(t);
-          await t.tapAt(qz);
-          await pumpFor(t, 2500);
-          await shotArrived('quiz',
-              before: before, where: 'the lesson-quiz button');
-        } else {
+        ];
+        Future<bool> shootQuiz(String where) async {
+          final m = quizMarker(t);
+          if (m == null) return false;
+          if (await shotScreen('quiz')) {
+            debugPrint('ARRIVED quiz: the lesson page swapped its body to the quiz '
+                '($where); the stack top did not change and the counter "$m" is on '
+                'screen');
+            return true;
+          }
+          _gap(dirPath, 'quiz',
+              '$where reached the quiz but its frame repeats one already taken');
+          return true;
+        }
+
+        var quizDone = false;
+        var cands = labelTaps(t, quizLabels);
+        if (cands.isEmpty) {
           // The button can sit below the fold on a phone. Scroll once and look
           // again before recording that this screen has no quiz button.
           final sc = find.byType(Scrollable);
           if (sc.evaluate().isNotEmpty) {
             await t.drag(sc.first, const Offset(0, -420));
             await pumpFor(t, 1200);
-            final qz2 = labelTap(t, const [
-              'lesson quiz',
-              'ders testi',
-              '\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u062f\u0631\u0633',
-            ]);
-            if (qz2 != null) {
-              debugPrint('STEP quiz');
-              final before = stackTop(t);
-              await t.tapAt(qz2);
-              await pumpFor(t, 2500);
-              await shotArrived('quiz',
-                  before: before, where: 'the lesson-quiz button after a scroll');
-            } else {
-              throw StateError('the lesson screen carries no lesson-quiz button, '
-                  'before or after scrolling, so this device photographed no quiz '
-                  'screen; texts=${visibleTexts(t).join(" | ")}');
-            }
-          } else {
-            debugPrint('NOTE quiz: no lesson-quiz button on the lesson screen; '
-                'texts=${visibleTexts(t).join(" | ")}');
+            cands = labelTaps(t, quizLabels);
           }
+        }
+        if (cands.isNotEmpty) {
+          debugPrint('STEP quiz');
+          for (final c in cands) {
+            await t.tapAt(c);
+            await pumpFor(t, 2500);
+            if (await shootQuiz('the lesson-quiz button')) {
+              quizDone = true;
+              break;
+            }
+          }
+          if (!quizDone) {
+            _gap(
+                dirPath,
+                'quiz',
+                'the lesson-quiz button was tapped at ${cands.length} candidate '
+                'position(s) and the quiz counter never appeared; the stack top '
+                'stayed ${stackTop(t)} and the texts on screen were '
+                '${visibleTexts(t).join(" | ")}');
+          }
+        } else {
+          // The lesson page always carries the button (lesson_page.dart:231), so no
+          // label on it at all is a walker or an app regression, not a device fact.
+          throw StateError('the lesson screen carries no lesson-quiz button, before '
+              'or after scrolling, so this device photographed no quiz screen; '
+              'texts=${visibleTexts(t).join(" | ")}');
         }
         await t.binding.handlePopRoute();
         await pumpFor(t, 1500);
