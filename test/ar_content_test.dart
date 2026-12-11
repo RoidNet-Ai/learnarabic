@@ -41,4 +41,20 @@ void main() {
     print('grammar note titles: $withAr/${lessons.length}');
     expect(withAr, lessons.length);
   });
+
+  test('every grammar note explanation is Arabic', () {
+    var withAr = 0;
+    for (final l in lessons) {
+      expect(l.grammar.explainAr, isNotEmpty,
+          reason: '${l.id} has no Arabic grammar note explanation');
+      expect(l.grammar.explainAr, isNot(l.grammar.explain),
+          reason: '${l.id} Arabic explanation is still the English one');
+      expect(l.grammar.explainFor('ar'), l.grammar.explainAr,
+          reason: '${l.id} does not select its Arabic explanation');
+      withAr++;
+    }
+    // ignore: avoid_print
+    print('grammar note explanations: $withAr/${lessons.length}');
+    expect(withAr, lessons.length);
+  });
 }
