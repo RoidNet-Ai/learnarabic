@@ -15,6 +15,7 @@ class Phrase {
     required this.tr,
     required this.en,
     this.glossTr = '',
+    this.glossAr = '',
   });
 
   factory Phrase.fromJson(Map<String, dynamic> j) => Phrase(
@@ -22,6 +23,7 @@ class Phrase {
         tr: j['tr'] as String,
         en: j['en'] as String,
         glossTr: (j['gloss_tr'] as String?) ?? '',
+        glossAr: (j['gloss_ar'] as String?) ?? '',
       );
 
   /// Arabic script, with short vowels.
@@ -34,8 +36,16 @@ class Phrase {
   /// Turkish gloss, shown when the app language is Turkish.
   final String glossTr;
 
-  String gloss(String code) =>
-      code == 'tr' && glossTr.isNotEmpty ? glossTr : en;
+  /// Arabic gloss, shown when the app language is Arabic. Empty until the
+  /// corpus carries gloss_ar, and an empty value falls back to English rather
+  /// than to a blank line.
+  final String glossAr;
+
+  String gloss(String code) {
+    if (code == 'ar' && glossAr.isNotEmpty) return glossAr;
+    if (code == 'tr' && glossTr.isNotEmpty) return glossTr;
+    return en;
+  }
 }
 
 class GrammarNote {
@@ -44,6 +54,8 @@ class GrammarNote {
     required this.explain,
     this.pointTr = '',
     this.explainTr = '',
+    this.pointAr = '',
+    this.explainAr = '',
   });
 
   factory GrammarNote.fromJson(Map<String, dynamic> j) => GrammarNote(
@@ -51,17 +63,28 @@ class GrammarNote {
         explain: j['explain'] as String,
         pointTr: (j['point_tr'] as String?) ?? '',
         explainTr: (j['explain_tr'] as String?) ?? '',
+        pointAr: (j['point_ar'] as String?) ?? '',
+        explainAr: (j['explain_ar'] as String?) ?? '',
       );
 
   final String point;
   final String explain;
   final String pointTr;
   final String explainTr;
+  final String pointAr;
+  final String explainAr;
 
-  String pointFor(String code) =>
-      code == 'tr' && pointTr.isNotEmpty ? pointTr : point;
-  String explainFor(String code) =>
-      code == 'tr' && explainTr.isNotEmpty ? explainTr : explain;
+  String pointFor(String code) {
+    if (code == 'ar' && pointAr.isNotEmpty) return pointAr;
+    if (code == 'tr' && pointTr.isNotEmpty) return pointTr;
+    return point;
+  }
+
+  String explainFor(String code) {
+    if (code == 'ar' && explainAr.isNotEmpty) return explainAr;
+    if (code == 'tr' && explainTr.isNotEmpty) return explainTr;
+    return explain;
+  }
 }
 
 class LessonQuiz {
@@ -72,6 +95,7 @@ class LessonQuiz {
     required this.ans,
     this.qTr = '',
     this.choicesTr = const [],
+    this.choicesAr = const [],
   });
 
   factory LessonQuiz.fromJson(Map<String, dynamic> j) => LessonQuiz(
@@ -80,6 +104,7 @@ class LessonQuiz {
         qTr: (j['q_tr'] as String?) ?? '',
         choices: (j['choices'] as List).cast<String>(),
         choicesTr: (j['choices_tr'] as List?)?.cast<String>() ?? const [],
+        choicesAr: (j['choices_ar'] as List?)?.cast<String>() ?? const [],
         ans: j['ans'] as int,
       );
 
@@ -88,14 +113,18 @@ class LessonQuiz {
   final String qTr;
   final List<String> choices;
   final List<String> choicesTr;
+  final List<String> choicesAr;
   final int ans;
 
   String prompt(String code) => _pick(code, q, qAr, qTr);
 
   /// Answer options in the app language. Falls back to the English options
   /// when a Turkish list is missing or does not line up.
-  List<String> options(String code) =>
-      code == 'tr' && choicesTr.length == choices.length ? choicesTr : choices;
+  List<String> options(String code) {
+    if (code == 'ar' && choicesAr.length == choices.length) return choicesAr;
+    if (code == 'tr' && choicesTr.length == choices.length) return choicesTr;
+    return choices;
+  }
 }
 
 class Lesson {
