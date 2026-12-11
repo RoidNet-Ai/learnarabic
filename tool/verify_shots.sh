@@ -475,6 +475,27 @@ if [ "$LANG_CODE" = "en" ]; then
   { grep '^#' "$VOCAB" || true; grep -v '^#' "$VOCAB" | sort -u; } > "$TMP/v.new" \
     && mv "$TMP/v.new" "$VOCAB"
   echo "wrote $KIND rows to $BASELINE ($(grep -vc '^#' "$BASELINE") hashes) and $VOCAB"
+  # Two assertions on the writer itself, matching the nine repos that carry them: a row
+  # filter that matches nothing wrote an empty table this morning and the job stayed
+  # green, because a write run reports UNMEASURED and UNMEASURED reads like a state
+  # rather than a failure.
+  #
+  # One difference from the nine, and it is deliberate: a manifest line that starts with
+  # '-' is a named gap, not a dropped frame. This walker records gaps on purpose
+  # (not-applicable:no-arrival), so the check skips those lines. Without the skip, the
+  # guard fails a capture that correctly recorded a gap, which is the same defect in the
+  # other direction: a gate that cannot pass.
+  grep -v '^#' "$VOCAB" | awk -v K="$KIND" 'NF>=3 && $3==K' > "$TMP/krows"
+  WROTE=$(grep -c . "$TMP/krows" || true)
+  [ "${WROTE:-0}" -gt 0 ] || die "the writer wrote no $KIND rows to $VOCAB; an empty table is a failed write, not a result"
+  MISSING=""
+  while read -r f id; do
+    [ -n "${id:-}" ] || continue
+    case "$f" in \#*|-) continue ;; esac
+    base=${id%%#*}
+    grep -q "^$base " "$TMP/krows" || MISSING="$MISSING $base"
+  done < "$MANIFEST"
+  [ -z "$MISSING" ] || die "the table writer dropped frame id(s) this capture declared:$MISSING - every declared frame is either a row in the table or a named gap in the manifest"
   fi
   return 0
 fi
