@@ -378,17 +378,47 @@ Future<void> scrollToTop(WidgetTester t) async {
   } catch (_) {}
 }
 
-// Whether a route is stacked on top of the shell. The only arrival signal a scroll
-// cannot fake: a scroll changes the pixels and the texts and can move the tapped row
-// out of view, so a frame check or a text check reads a scroll as a navigation.
-bool canPopRoute(WidgetTester t) {
+// Where the navigation stack stands: how many routes are stacked, and which one is
+// on top. Both, because neither alone is arrival. Depth alone misses a replace, which
+// keeps the depth and swaps the screen. canPop alone is wrong at depth two: standing
+// on the lesson page, every push is canPop-true before and after the tap, so a
+// correct tap read as no navigation and the quiz screen became unphotographable.
+// That is what cost capture run 48723059914.
+class StackTop {
+  const StackTop(this.depth, this.top);
+  final int depth;
+  final String top;
+  @override
+  String toString() => 'depth $depth, top $top';
+}
+
+// The pages-based navigator's stack, or null when this navigator does not use the
+// pages API. Null is not "no navigation": it means this walker cannot judge arrival
+// here, and the caller records a named gap instead of guessing from a boolean that
+// means something else.
+StackTop? stackTop(WidgetTester t) {
   final f = find.byType(Navigator);
-  if (f.evaluate().isEmpty) return false;
+  if (f.evaluate().isEmpty) return null;
   try {
-    return t.state<NavigatorState>(f.first).canPop();
+    final pages = t.state<NavigatorState>(f.first).widget.pages;
+    if (pages.isEmpty) return null;
+    final last = pages.last;
+    final name = last.name == null ? '' : ':${last.name}';
+    final key = last.key == null ? '' : '#${last.key}';
+    return StackTop(pages.length, '${last.runtimeType}$name$key');
   } catch (_) {
-    return false;
+    return null;
   }
+}
+
+// Which arrival fact fired, or null when neither did. Pure, so the test suite can
+// hold the cases: a push at depth one, a push from depth two, a replace that keeps
+// the depth, and a tap that changed nothing.
+String? arrivalReason(StackTop? before, StackTop? after) {
+  if (before == null || after == null) return null;
+  if (after.depth > before.depth) return 'depth ${before.depth} -> ${after.depth}';
+  if (after.top != before.top) return 'the top of the stack changed to ${after.top}';
+  return null;
 }
 
 void _gap(String dirPath, String id, String why) {
@@ -494,24 +524,30 @@ void main() {
     // reads a scroll or a duplicate as an arrival. A step that ends without a frame
     // says which of the two failed, so no step can do nothing quietly.
     Future<bool> shotArrived(String id,
-        {required bool popBefore, required String where}) async {
-      final pushed = !popBefore && canPopRoute(t);
-      if (pushed && await shotScreen(id)) return true;
-      if (_namedInManifest(dirPath, id)) {
-        _already(
-            id,
-            where,
-            pushed
-                ? 'landed on a screen the set already has'
-                : 'pushed no route, and the set already has this screen');
+        {required StackTop? before, required String where}) async {
+      final after = stackTop(t);
+      final why = arrivalReason(before, after);
+      if (why == null) {
+        if (before == null || after == null) {
+          _gap(dirPath, id,
+              '$where: this navigator does not use the pages API, so arrival is '
+              'unmeasured here and no frame is judged either way');
+        } else {
+          _gap(dirPath, id,
+              '$where did not change the top of the stack ($after)');
+        }
         return false;
       }
-      if (!pushed) {
-        _gap(dirPath, id, '$where pushed no route (canPop before=$popBefore)');
-      } else {
-        _gap(dirPath, id,
-            '$where pushed a route but its frame repeats one already taken');
+      if (await shotScreen(id)) {
+        debugPrint('ARRIVED $id: $why');
+        return true;
       }
+      if (_namedInManifest(dirPath, id)) {
+        _already(id, where, 'landed on a screen the set already has');
+        return false;
+      }
+      _gap(dirPath, id,
+          '$where arrived ($why) but its frame repeats one already taken');
       return false;
     }
     final sp = await SharedPreferences.getInstance();
@@ -584,31 +620,31 @@ void main() {
       }
       {
         debugPrint('STEP lesson-row');
-        final popBefore = canPopRoute(t);
+        final before = stackTop(t);
         await t.tapAt(row);
         await pumpFor(t, 2500);
         // A pushed route is the only proof the tap opened a screen. An identical
         // frame was the old test here and it only caught a tap that changed nothing
         // at all; a tap that scrolled changes the picture and was named detail.
-        final pushed = !popBefore && canPopRoute(t);
-        if (pushed && await shotScreen('detail')) {
-          // landed
+        final why = arrivalReason(before, stackTop(t));
+        if (why != null && await shotScreen('detail')) {
+          debugPrint('ARRIVED detail: $why');
         } else {
-          if (pushed) {
+          if (why != null) {
             _already('detail', 'the lesson row', 'landed on a screen the set already has');
           }
           // One level deeper, in case the row opens a section rather than a lesson.
           final g = goButton(t);
-          final popBefore2 = canPopRoute(t);
+          final before2 = stackTop(t);
           if (g != null) {
             debugPrint('STEP lesson-open');
             await t.tapAt(g);
             await pumpFor(t, 2500);
             await shotArrived('detail',
-                popBefore: popBefore2, where: 'the button behind the lesson row');
+                before: before2, where: 'the button behind the lesson row');
           } else {
             _gap(dirPath, 'detail',
-                'the row pushed no route (canPop before=$popBefore) and no button follows');
+                'the row did not change the top of the stack ($before) and no button follows');
           }
         }
         // The lesson page's own quiz button opens a screen the tab walk cannot
@@ -621,11 +657,11 @@ void main() {
         ]);
         if (qz != null) {
           debugPrint('STEP quiz');
-          final popBefore = canPopRoute(t);
+          final before = stackTop(t);
           await t.tapAt(qz);
           await pumpFor(t, 2500);
           await shotArrived('quiz',
-              popBefore: popBefore, where: 'the lesson-quiz button');
+              before: before, where: 'the lesson-quiz button');
         } else {
           // The button can sit below the fold on a phone. Scroll once and look
           // again before recording that this screen has no quiz button.
@@ -640,11 +676,11 @@ void main() {
             ]);
             if (qz2 != null) {
               debugPrint('STEP quiz');
-              final popBefore = canPopRoute(t);
+              final before = stackTop(t);
               await t.tapAt(qz2);
               await pumpFor(t, 2500);
               await shotArrived('quiz',
-                  popBefore: popBefore, where: 'the lesson-quiz button after a scroll');
+                  before: before, where: 'the lesson-quiz button after a scroll');
             } else {
               throw StateError('the lesson screen carries no lesson-quiz button, '
                   'before or after scrolling, so this device photographed no quiz '
@@ -725,18 +761,18 @@ void main() {
               'texts=${visibleTexts(t).join(" | ")}');
         } else {
           debugPrint('STEP tab${tabNo + 1}-deep');
-          final popBeforeDeep = canPopRoute(t);
+          final beforeDeep = stackTop(t);
           await t.tapAt(g);
           await pumpFor(t, 2500);
-          if (!popBeforeDeep && canPopRoute(t) &&
-              await shotScreen('tab${tabNo + 1}-deep')) {
-            // landed
+          final whyDeep = arrivalReason(beforeDeep, stackTop(t));
+          if (whyDeep != null && await shotScreen('tab${tabNo + 1}-deep')) {
+            debugPrint('ARRIVED tab${tabNo + 1}-deep: $whyDeep');
           } else {
             // Not a contract id, so no manifest row: a tab that opens nothing
             // deeper is a complete tab. Stated anyway, so a short set reads from
             // the log instead of being inferred from a missing frame.
             debugPrint('NA tab${tabNo + 1}-deep: its own button pushed no new screen '
-                '(canPop before=$popBeforeDeep); texts=${visibleTexts(t).join(" | ")}');
+                '($beforeDeep); texts=${visibleTexts(t).join(" | ")}');
           }
           await t.binding.handlePopRoute();
           await pumpFor(t, 1500);
@@ -791,11 +827,11 @@ void main() {
       final cta = ctaButton(t, primary: _ctaPrimary[shotLang] ?? const []);
       if (cta != null) {
         debugPrint('STEP cta');
-        final popBefore = canPopRoute(t);
+        final before = stackTop(t);
         await t.tapAt(cta);
         await pumpFor(t, 3000);
         await shotArrived('cta',
-            popBefore: popBefore, where: 'the call-to-action tap');
+            before: before, where: 'the call-to-action tap');
       }
     }
     if (n < 9) {
@@ -805,11 +841,11 @@ void main() {
             'already photographed above');
       } else {
         debugPrint('STEP row');
-        final popBefore = canPopRoute(t);
+        final before = stackTop(t);
         await t.tapAt(row);
         await pumpFor(t, 2500);
         await shotArrived('detail',
-            popBefore: popBefore, where: 'the mid-list row');
+            before: before, where: 'the mid-list row');
       }
     }
     // Leave the app on its shell before the test ends. A walk that finishes on a
