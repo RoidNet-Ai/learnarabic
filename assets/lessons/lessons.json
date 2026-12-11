@@ -45,31 +45,36 @@
      "ar": "بَاب",
      "tr": "bāb",
      "en": "door",
-     "gloss_tr": "kapı"
+     "gloss_tr": "kapı",
+     "gloss_ar": "باب"
     },
     {
      "ar": "تَاج",
      "tr": "tāj",
      "en": "crown",
-     "gloss_tr": "taç"
+     "gloss_tr": "taç",
+     "gloss_ar": "تاج"
     },
     {
      "ar": "ثَوْب",
      "tr": "thawb",
      "en": "robe, garment",
-     "gloss_tr": "cübbe, giysi"
+     "gloss_tr": "cübbe, giysi",
+     "gloss_ar": "ثوب، لباس"
     },
     {
      "ar": "أَب",
      "tr": "ab",
      "en": "father",
-     "gloss_tr": "baba"
+     "gloss_tr": "baba",
+     "gloss_ar": "أب"
     },
     {
      "ar": "بَيْت",
      "tr": "bayt",
      "en": "house",
-     "gloss_tr": "ev"
+     "gloss_tr": "ev",
+     "gloss_ar": "بيت"
     }
    ],
    "grammar": {
@@ -132,31 +137,36 @@
      "ar": "جَمَل",
      "tr": "jamal",
      "en": "camel",
-     "gloss_tr": "deve"
+     "gloss_tr": "deve",
+     "gloss_ar": "جمل"
     },
     {
      "ar": "حَلِيب",
      "tr": "ḥalīb",
      "en": "milk",
-     "gloss_tr": "süt"
+     "gloss_tr": "süt",
+     "gloss_ar": "حليب"
     },
     {
      "ar": "خُبْز",
      "tr": "khubz",
      "en": "bread",
-     "gloss_tr": "ekmek"
+     "gloss_tr": "ekmek",
+     "gloss_ar": "خبز"
     },
     {
      "ar": "دَرْس",
      "tr": "dars",
      "en": "lesson",
-     "gloss_tr": "ders"
+     "gloss_tr": "ders",
+     "gloss_ar": "درس"
     },
     {
      "ar": "جَدّ",
      "tr": "jadd",
      "en": "grandfather",
-     "gloss_tr": "dede"
+     "gloss_tr": "dede",
+     "gloss_ar": "جدّ"
     }
    ],
    "grammar": {
@@ -214,31 +224,36 @@
      "ar": "ذَهَب",
      "tr": "dhahab",
      "en": "gold",
-     "gloss_tr": "altın"
+     "gloss_tr": "altın",
+     "gloss_ar": "ذهب"
     },
     {
      "ar": "رَجُل",
      "tr": "rajul",
      "en": "man",
-     "gloss_tr": "adam"
+     "gloss_tr": "adam",
+     "gloss_ar": "رجل"
     },
     {
      "ar": "زَهْرَة",
      "tr": "zahra",
      "en": "flower",
-     "gloss_tr": "çiçek"
+     "gloss_tr": "çiçek",
+     "gloss_ar": "زهرة"
     },
     {
      "ar": "سَمَك",
      "tr": "samak",
      "en": "fish",
-     "gloss_tr": "balık"
+     "gloss_tr": "balık",
+     "gloss_ar": "سمك"
     },
     {
      "ar": "زَيْت",
      "tr": "zayt",
      "en": "oil",
-     "gloss_tr": "yağ"
+     "gloss_tr": "yağ",
+     "gloss_ar": "زيت"
     }
    ],
    "grammar": {
@@ -296,31 +311,36 @@
      "ar": "شَمْس",
      "tr": "shams",
      "en": "sun",
-     "gloss_tr": "güneş"
+     "gloss_tr": "güneş",
+     "gloss_ar": "شمس"
     },
     {
      "ar": "صَبَاح",
      "tr": "ṣabāḥ",
      "en": "morning",
-     "gloss_tr": "sabah"
+     "gloss_tr": "sabah",
+     "gloss_ar": "صباح"
     },
     {
      "ar": "ضَيْف",
      "tr": "ḍayf",
      "en": "guest",
-     "gloss_tr": "misafir"
+     "gloss_tr": "misafir",
+     "gloss_ar": "ضيف"
     },
     {
      "ar": "طَالِب",
      "tr": "ṭālib",
      "en": "student",
-     "gloss_tr": "öğrenci"
+     "gloss_tr": "öğrenci",
+     "gloss_ar": "طالب"
     },
     {
      "ar": "طَاوِلَة",
      "tr": "ṭāwila",
      "en": "table",
-     "gloss_tr": "masa"
+     "gloss_tr": "masa",
+     "gloss_ar": "طاولة"
     }
    ],
    "grammar": {
@@ -378,31 +398,36 @@
      "ar": "ظُهْر",
      "tr": "ẓuhr",
      "en": "noon",
-     "gloss_tr": "öğle"
+     "gloss_tr": "öğle",
+     "gloss_ar": "ظهر"
     },
     {
      "ar": "عَيْن",
      "tr": "ʿayn",
      "en": "eye",
-     "gloss_tr": "göz"
+     "gloss_tr": "göz",
+     "gloss_ar": "عين"
     },
     {
      "ar": "غُرْفَة",
      "tr": "ghurfa",
      "en": "room",
-     "gloss_tr": "oda"
+     "gloss_tr": "oda",
+     "gloss_ar": "غرفة"
     },
     {
      "ar": "فِيل",
      "tr": "fīl",
      "en": "elephant",
-     "gloss_tr": "fil"
+     "gloss_tr": "fil",
+     "gloss_ar": "فيل"
     },
     {
      "ar": "عَرَبِيّ",
      "tr": "ʿarabī",
      "en": "Arabic, Arab",
-     "gloss_tr": "Arap, Arapça"
+     "gloss_tr": "Arap, Arapça",
+     "gloss_ar": "عربي"
     }
    ],
    "grammar": {
@@ -460,31 +485,36 @@
      "ar": "قَلَم",
      "tr": "qalam",
      "en": "pen",
-     "gloss_tr": "kalem"
+     "gloss_tr": "kalem",
+     "gloss_ar": "قلم"
     },
     {
      "ar": "كِتَاب",
      "tr": "kitāb",
      "en": "book",
-     "gloss_tr": "kitap"
+     "gloss_tr": "kitap",
+     "gloss_ar": "كتاب"
     },
     {
      "ar": "لَيْل",
      "tr": "layl",
      "en": "night",
-     "gloss_tr": "gece"
+     "gloss_tr": "gece",
+     "gloss_ar": "ليل"
     },
     {
      "ar": "مَاء",
      "tr": "mā’",
      "en": "water",
-     "gloss_tr": "su"
+     "gloss_tr": "su",
+     "gloss_ar": "ماء"
     },
     {
      "ar": "كَلْب",
      "tr": "kalb",
      "en": "dog",
-     "gloss_tr": "köpek"
+     "gloss_tr": "köpek",
+     "gloss_ar": "كلب"
     }
    ],
    "grammar": {
@@ -542,31 +572,36 @@
      "ar": "نَهْر",
      "tr": "nahr",
      "en": "river",
-     "gloss_tr": "nehir"
+     "gloss_tr": "nehir",
+     "gloss_ar": "نهر"
     },
     {
      "ar": "هَدِيَّة",
      "tr": "hadiyya",
      "en": "gift",
-     "gloss_tr": "hediye"
+     "gloss_tr": "hediye",
+     "gloss_ar": "هدية"
     },
     {
      "ar": "وَلَد",
      "tr": "walad",
      "en": "boy",
-     "gloss_tr": "oğlan"
+     "gloss_tr": "oğlan",
+     "gloss_ar": "ولد"
     },
     {
      "ar": "يَد",
      "tr": "yad",
      "en": "hand",
-     "gloss_tr": "el"
+     "gloss_tr": "el",
+     "gloss_ar": "يد"
     },
     {
      "ar": "نُور",
      "tr": "nūr",
      "en": "light",
-     "gloss_tr": "ışık"
+     "gloss_tr": "ışık",
+     "gloss_ar": "نور"
     }
    ],
    "grammar": {
@@ -624,31 +659,36 @@
      "ar": "كَتَبَ",
      "tr": "kataba",
      "en": "he wrote",
-     "gloss_tr": "yazdı"
+     "gloss_tr": "yazdı",
+     "gloss_ar": "كتب (فعل ماضٍ)"
     },
     {
      "ar": "كُتُب",
      "tr": "kutub",
      "en": "books",
-     "gloss_tr": "kitaplar"
+     "gloss_tr": "kitaplar",
+     "gloss_ar": "كتب (جمع كتاب)"
     },
     {
      "ar": "مَدْرَسَة",
      "tr": "madrasa",
      "en": "school",
-     "gloss_tr": "okul"
+     "gloss_tr": "okul",
+     "gloss_ar": "مدرسة"
     },
     {
      "ar": "مُعَلِّم",
      "tr": "muʿallim",
      "en": "teacher",
-     "gloss_tr": "öğretmen"
+     "gloss_tr": "öğretmen",
+     "gloss_ar": "معلّم"
     },
     {
      "ar": "بِنْت",
      "tr": "bint",
      "en": "girl",
-     "gloss_tr": "kız çocuk"
+     "gloss_tr": "kız çocuk",
+     "gloss_ar": "بنت"
     }
    ],
    "grammar": {
@@ -706,31 +746,36 @@
      "ar": "السَّلَامُ عَلَيْكُمْ",
      "tr": "as-salāmu ʿalaykum",
      "en": "peace be upon you",
-     "gloss_tr": "esenlik üzerinize olsun"
+     "gloss_tr": "esenlik üzerinize olsun",
+     "gloss_ar": "السلام عليكم (تحية)"
     },
     {
      "ar": "وَعَلَيْكُمُ السَّلَام",
      "tr": "wa ʿalaykumu s-salām",
      "en": "and upon you peace (reply)",
-     "gloss_tr": "ve sizin üzerinize de esenlik olsun (cevap)"
+     "gloss_tr": "ve sizin üzerinize de esenlik olsun (cevap)",
+     "gloss_ar": "وعليكم السلام (رد التحية)"
     },
     {
      "ar": "صَبَاحُ الخَيْر",
      "tr": "ṣabāḥ al-khayr",
      "en": "good morning",
-     "gloss_tr": "günaydın"
+     "gloss_tr": "günaydın",
+     "gloss_ar": "صباح الخير"
     },
     {
      "ar": "صَبَاحُ النُّور",
      "tr": "ṣabāḥ an-nūr",
      "en": "good morning (reply)",
-     "gloss_tr": "günaydın (cevap)"
+     "gloss_tr": "günaydın (cevap)",
+     "gloss_ar": "صباح النور (رد)"
     },
     {
      "ar": "مَسَاءُ الخَيْر",
      "tr": "masā’ al-khayr",
      "en": "good evening",
-     "gloss_tr": "iyi akşamlar"
+     "gloss_tr": "iyi akşamlar",
+     "gloss_ar": "مساء الخير"
     }
    ],
    "grammar": {
@@ -798,31 +843,36 @@
      "ar": "شُكْرًا",
      "tr": "shukran",
      "en": "thank you",
-     "gloss_tr": "teşekkür ederim"
+     "gloss_tr": "teşekkür ederim",
+     "gloss_ar": "شكرًا"
     },
     {
      "ar": "عَفْوًا",
      "tr": "ʿafwan",
      "en": "you are welcome",
-     "gloss_tr": "rica ederim"
+     "gloss_tr": "rica ederim",
+     "gloss_ar": "عفوًا"
     },
     {
      "ar": "مِنْ فَضْلِكَ",
      "tr": "min faḍlika",
      "en": "please (to a man)",
-     "gloss_tr": "lütfen (erkeğe)"
+     "gloss_tr": "lütfen (erkeğe)",
+     "gloss_ar": "من فضلك (للمذكر)"
     },
     {
      "ar": "نَعَمْ",
      "tr": "naʿam",
      "en": "yes",
-     "gloss_tr": "evet"
+     "gloss_tr": "evet",
+     "gloss_ar": "نعم"
     },
     {
      "ar": "لَا",
      "tr": "lā",
      "en": "no",
-     "gloss_tr": "hayır"
+     "gloss_tr": "hayır",
+     "gloss_ar": "لا"
     }
    ],
    "grammar": {
@@ -895,31 +945,36 @@
      "ar": "اِسْمِي سَارَة",
      "tr": "ismī Sāra",
      "en": "my name is Sara",
-     "gloss_tr": "benim adım Sara"
+     "gloss_tr": "benim adım Sara",
+     "gloss_ar": "اسمي سارة"
     },
     {
      "ar": "أَنَا مِنْ مِصْر",
      "tr": "ana min Miṣr",
      "en": "I am from Egypt",
-     "gloss_tr": "ben Mısır'danım"
+     "gloss_tr": "ben Mısır'danım",
+     "gloss_ar": "أنا من مصر"
     },
     {
      "ar": "أَنَا طَالِب",
      "tr": "ana ṭālib",
      "en": "I am a student (man)",
-     "gloss_tr": "ben öğrenciyim (erkek)"
+     "gloss_tr": "ben öğrenciyim (erkek)",
+     "gloss_ar": "أنا طالب (للمذكر)"
     },
     {
      "ar": "أَنَا طَالِبَة",
      "tr": "ana ṭāliba",
      "en": "I am a student (woman)",
-     "gloss_tr": "ben öğrenciyim (kadın)"
+     "gloss_tr": "ben öğrenciyim (kadın)",
+     "gloss_ar": "أنا طالبة (للمؤنث)"
     },
     {
      "ar": "تَشَرَّفْنَا",
      "tr": "tasharrafnā",
      "en": "pleased to meet you",
-     "gloss_tr": "tanıştığımıza memnun oldum"
+     "gloss_tr": "tanıştığımıza memnun oldum",
+     "gloss_ar": "تشرفنا"
     }
    ],
    "grammar": {
@@ -992,31 +1047,36 @@
      "ar": "أَنَا",
      "tr": "ana",
      "en": "I",
-     "gloss_tr": "ben"
+     "gloss_tr": "ben",
+     "gloss_ar": "أنا"
     },
     {
      "ar": "أَنْتَ",
      "tr": "anta",
      "en": "you (man)",
-     "gloss_tr": "sen (erkek)"
+     "gloss_tr": "sen (erkek)",
+     "gloss_ar": "أنت (للمذكر)"
     },
     {
      "ar": "أَنْتِ",
      "tr": "anti",
      "en": "you (woman)",
-     "gloss_tr": "sen (kadın)"
+     "gloss_tr": "sen (kadın)",
+     "gloss_ar": "أنتِ (للمؤنث)"
     },
     {
      "ar": "هُوَ",
      "tr": "huwa",
      "en": "he",
-     "gloss_tr": "o (erkek)"
+     "gloss_tr": "o (erkek)",
+     "gloss_ar": "هو"
     },
     {
      "ar": "هِيَ",
      "tr": "hiya",
      "en": "she",
-     "gloss_tr": "o (kadın)"
+     "gloss_tr": "o (kadın)",
+     "gloss_ar": "هي"
     }
    ],
    "grammar": {
@@ -1079,31 +1139,36 @@
      "ar": "١ وَاحِد ، ٢ اثْنَان",
      "tr": "1 wāḥid, 2 ithnān",
      "en": "one, two",
-     "gloss_tr": "bir, iki"
+     "gloss_tr": "bir, iki",
+     "gloss_ar": "واحد، اثنان"
     },
     {
      "ar": "٣ ثَلَاثَة ، ٤ أَرْبَعَة",
      "tr": "3 thalātha, 4 arbaʿa",
      "en": "three, four",
-     "gloss_tr": "üç, dört"
+     "gloss_tr": "üç, dört",
+     "gloss_ar": "ثلاثة، أربعة"
     },
     {
      "ar": "٥ خَمْسَة ، ٦ سِتَّة",
      "tr": "5 khamsa, 6 sitta",
      "en": "five, six",
-     "gloss_tr": "beş, altı"
+     "gloss_tr": "beş, altı",
+     "gloss_ar": "خمسة، ستة"
     },
     {
      "ar": "٧ سَبْعَة ، ٨ ثَمَانِيَة",
      "tr": "7 sabʿa, 8 thamāniya",
      "en": "seven, eight",
-     "gloss_tr": "yedi, sekiz"
+     "gloss_tr": "yedi, sekiz",
+     "gloss_ar": "سبعة، ثمانية"
     },
     {
      "ar": "٩ تِسْعَة ، ١٠ عَشَرَة",
      "tr": "9 tisʿa, 10 ʿashara",
      "en": "nine, ten",
-     "gloss_tr": "dokuz, on"
+     "gloss_tr": "dokuz, on",
+     "gloss_ar": "تسعة، عشرة"
     }
    ],
    "grammar": {
@@ -1176,31 +1241,36 @@
      "ar": "أَب",
      "tr": "ab",
      "en": "father",
-     "gloss_tr": "baba"
+     "gloss_tr": "baba",
+     "gloss_ar": "أب"
     },
     {
      "ar": "أُمّ",
      "tr": "umm",
      "en": "mother",
-     "gloss_tr": "anne"
+     "gloss_tr": "anne",
+     "gloss_ar": "أم"
     },
     {
      "ar": "أَخ",
      "tr": "akh",
      "en": "brother",
-     "gloss_tr": "erkek kardeş"
+     "gloss_tr": "erkek kardeş",
+     "gloss_ar": "أخ"
     },
     {
      "ar": "أُخْت",
      "tr": "ukht",
      "en": "sister",
-     "gloss_tr": "kız kardeş"
+     "gloss_tr": "kız kardeş",
+     "gloss_ar": "أخت"
     },
     {
      "ar": "هَذِهِ عَائِلَتِي",
      "tr": "hādhihi ʿā’ilatī",
      "en": "this is my family",
-     "gloss_tr": "bu benim ailem"
+     "gloss_tr": "bu benim ailem",
+     "gloss_ar": "هذه عائلتي"
     }
    ],
    "grammar": {
@@ -1273,31 +1343,36 @@
      "ar": "الكِتَاب",
      "tr": "al-kitāb",
      "en": "the book",
-     "gloss_tr": "kitap (belirli)"
+     "gloss_tr": "kitap (belirli)",
+     "gloss_ar": "الكتاب"
     },
     {
      "ar": "البَيْت",
      "tr": "al-bayt",
      "en": "the house",
-     "gloss_tr": "ev (belirli)"
+     "gloss_tr": "ev (belirli)",
+     "gloss_ar": "البيت"
     },
     {
      "ar": "القَمَر",
      "tr": "al-qamar",
      "en": "the moon",
-     "gloss_tr": "ay (belirli)"
+     "gloss_tr": "ay (belirli)",
+     "gloss_ar": "القمر"
     },
     {
      "ar": "الشَّمْس",
      "tr": "ash-shams",
      "en": "the sun",
-     "gloss_tr": "güneş (belirli)"
+     "gloss_tr": "güneş (belirli)",
+     "gloss_ar": "الشمس"
     },
     {
      "ar": "الطَّالِب",
      "tr": "aṭ-ṭālib",
      "en": "the student",
-     "gloss_tr": "öğrenci (belirli)"
+     "gloss_tr": "öğrenci (belirli)",
+     "gloss_ar": "الطالب"
     }
    ],
    "grammar": {
@@ -1365,31 +1440,36 @@
      "ar": "مُعَلِّم – مُعَلِّمَة",
      "tr": "muʿallim – muʿallima",
      "en": "teacher (m) – teacher (f)",
-     "gloss_tr": "öğretmen (erkek) – öğretmen (kadın)"
+     "gloss_tr": "öğretmen (erkek) – öğretmen (kadın)",
+     "gloss_ar": "معلّم – معلّمة"
     },
     {
      "ar": "صَدِيق – صَدِيقَة",
      "tr": "ṣadīq – ṣadīqa",
      "en": "friend (m) – friend (f)",
-     "gloss_tr": "arkadaş (erkek) – arkadaş (kadın)"
+     "gloss_tr": "arkadaş (erkek) – arkadaş (kadın)",
+     "gloss_ar": "صديق – صديقة"
     },
     {
      "ar": "طَالِب – طَالِبَة",
      "tr": "ṭālib – ṭāliba",
      "en": "student (m) – student (f)",
-     "gloss_tr": "öğrenci (erkek) – öğrenci (kadın)"
+     "gloss_tr": "öğrenci (erkek) – öğrenci (kadın)",
+     "gloss_ar": "طالب – طالبة"
     },
     {
      "ar": "مَدِينَة",
      "tr": "madīna",
      "en": "city",
-     "gloss_tr": "şehir"
+     "gloss_tr": "şehir",
+     "gloss_ar": "مدينة"
     },
     {
      "ar": "سَيَّارَة",
      "tr": "sayyāra",
      "en": "car",
-     "gloss_tr": "araba"
+     "gloss_tr": "araba",
+     "gloss_ar": "سيارة"
     }
    ],
    "grammar": {
@@ -1457,31 +1537,36 @@
      "ar": "كِتَاب – كُتُب",
      "tr": "kitāb – kutub",
      "en": "book – books",
-     "gloss_tr": "kitap – kitaplar"
+     "gloss_tr": "kitap – kitaplar",
+     "gloss_ar": "كتاب – كتب"
     },
     {
      "ar": "مُعَلِّم – مُعَلِّمُونَ",
      "tr": "muʿallim – muʿallimūn",
      "en": "teacher – teachers (men)",
-     "gloss_tr": "öğretmen – öğretmenler (erkekler)"
+     "gloss_tr": "öğretmen – öğretmenler (erkekler)",
+     "gloss_ar": "معلّم – معلّمون"
     },
     {
      "ar": "طَالِبَة – طَالِبَات",
      "tr": "ṭāliba – ṭālibāt",
      "en": "student – students (women)",
-     "gloss_tr": "öğrenci – öğrenciler (kadınlar)"
+     "gloss_tr": "öğrenci – öğrenciler (kadınlar)",
+     "gloss_ar": "طالبة – طالبات"
     },
     {
      "ar": "وَلَد – أَوْلَاد",
      "tr": "walad – awlād",
      "en": "boy – boys",
-     "gloss_tr": "oğlan – oğlanlar"
+     "gloss_tr": "oğlan – oğlanlar",
+     "gloss_ar": "ولد – أولاد"
     },
     {
      "ar": "بَيْت – بُيُوت",
      "tr": "bayt – buyūt",
      "en": "house – houses",
-     "gloss_tr": "ev – evler"
+     "gloss_tr": "ev – evler",
+     "gloss_ar": "بيت – بيوت"
     }
    ],
    "grammar": {
@@ -1554,31 +1639,36 @@
      "ar": "بَيْت كَبِير",
      "tr": "bayt kabīr",
      "en": "a big house",
-     "gloss_tr": "büyük bir ev"
+     "gloss_tr": "büyük bir ev",
+     "gloss_ar": "بيت كبير"
     },
     {
      "ar": "سَيَّارَة كَبِيرَة",
      "tr": "sayyāra kabīra",
      "en": "a big car",
-     "gloss_tr": "büyük bir araba"
+     "gloss_tr": "büyük bir araba",
+     "gloss_ar": "سيارة كبيرة"
     },
     {
      "ar": "طَالِب جَدِيد",
      "tr": "ṭālib jadīd",
      "en": "a new student",
-     "gloss_tr": "yeni bir öğrenci"
+     "gloss_tr": "yeni bir öğrenci",
+     "gloss_ar": "طالب جديد"
     },
     {
      "ar": "مَدِينَة جَمِيلَة",
      "tr": "madīna jamīla",
      "en": "a beautiful city",
-     "gloss_tr": "güzel bir şehir"
+     "gloss_tr": "güzel bir şehir",
+     "gloss_ar": "مدينة جميلة"
     },
     {
      "ar": "الكِتَاب الصَّغِير",
      "tr": "al-kitāb aṣ-ṣaghīr",
      "en": "the small book",
-     "gloss_tr": "küçük kitap"
+     "gloss_tr": "küçük kitap",
+     "gloss_ar": "الكتاب الصغير"
     }
    ],
    "grammar": {
@@ -1651,31 +1741,36 @@
      "ar": "كِتَابُ الطَّالِب",
      "tr": "kitābu ṭ-ṭālib",
      "en": "the student's book",
-     "gloss_tr": "öğrencinin kitabı"
+     "gloss_tr": "öğrencinin kitabı",
+     "gloss_ar": "كتاب الطالب"
     },
     {
      "ar": "بَيْتُ المُعَلِّم",
      "tr": "baytu l-muʿallim",
      "en": "the teacher's house",
-     "gloss_tr": "öğretmenin evi"
+     "gloss_tr": "öğretmenin evi",
+     "gloss_ar": "بيت المعلّم"
     },
     {
      "ar": "بَابُ البَيْت",
      "tr": "bābu l-bayt",
      "en": "the door of the house",
-     "gloss_tr": "evin kapısı"
+     "gloss_tr": "evin kapısı",
+     "gloss_ar": "باب البيت"
     },
     {
      "ar": "مِفْتَاحُ السَّيَّارَة",
      "tr": "miftāḥu s-sayyāra",
      "en": "the car key",
-     "gloss_tr": "arabanın anahtarı"
+     "gloss_tr": "arabanın anahtarı",
+     "gloss_ar": "مفتاح السيارة"
     },
     {
      "ar": "اِسْمُ المَدِينَة",
      "tr": "ismu l-madīna",
      "en": "the name of the city",
-     "gloss_tr": "şehrin adı"
+     "gloss_tr": "şehrin adı",
+     "gloss_ar": "اسم المدينة"
     }
    ],
    "grammar": {
@@ -1748,31 +1843,36 @@
      "ar": "هَذَا كِتَاب",
      "tr": "hādhā kitāb",
      "en": "this is a book",
-     "gloss_tr": "bu bir kitap"
+     "gloss_tr": "bu bir kitap",
+     "gloss_ar": "هذا كتاب"
     },
     {
      "ar": "هَذِهِ سَيَّارَة",
      "tr": "hādhihi sayyāra",
      "en": "this is a car",
-     "gloss_tr": "bu bir araba"
+     "gloss_tr": "bu bir araba",
+     "gloss_ar": "هذه سيارة"
     },
     {
      "ar": "ذَلِكَ بَيْت",
      "tr": "dhālika bayt",
      "en": "that is a house",
-     "gloss_tr": "şu bir ev"
+     "gloss_tr": "şu bir ev",
+     "gloss_ar": "ذلك بيت"
     },
     {
      "ar": "تِلْكَ مَدِينَة",
      "tr": "tilka madīna",
      "en": "that is a city",
-     "gloss_tr": "şu bir şehir"
+     "gloss_tr": "şu bir şehir",
+     "gloss_ar": "تلك مدينة"
     },
     {
      "ar": "مَا هَذَا؟",
      "tr": "mā hādhā?",
      "en": "what is this?",
-     "gloss_tr": "bu nedir?"
+     "gloss_tr": "bu nedir?",
+     "gloss_ar": "ما هذا؟"
     }
    ],
    "grammar": {
@@ -1845,31 +1945,36 @@
      "ar": "فِي البَيْت",
      "tr": "fī l-bayt",
      "en": "in the house",
-     "gloss_tr": "evde"
+     "gloss_tr": "evde",
+     "gloss_ar": "في البيت"
     },
     {
      "ar": "مِنْ مِصْر",
      "tr": "min Miṣr",
      "en": "from Egypt",
-     "gloss_tr": "Mısır'dan"
+     "gloss_tr": "Mısır'dan",
+     "gloss_ar": "من مصر"
     },
     {
      "ar": "إِلَى المَدْرَسَة",
      "tr": "ilā l-madrasa",
      "en": "to the school",
-     "gloss_tr": "okula"
+     "gloss_tr": "okula",
+     "gloss_ar": "إلى المدرسة"
     },
     {
      "ar": "عَلَى الطَّاوِلَة",
      "tr": "ʿalā ṭ-ṭāwila",
      "en": "on the table",
-     "gloss_tr": "masanın üstünde"
+     "gloss_tr": "masanın üstünde",
+     "gloss_ar": "على الطاولة"
     },
     {
      "ar": "مَعَ صَدِيقِي",
      "tr": "maʿa ṣadīqī",
      "en": "with my friend",
-     "gloss_tr": "arkadaşımla"
+     "gloss_tr": "arkadaşımla",
+     "gloss_ar": "مع صديقي"
     }
    ],
    "grammar": {
@@ -1942,31 +2047,36 @@
      "ar": "أَكْتُبُ",
      "tr": "aktubu",
      "en": "I write",
-     "gloss_tr": "yazıyorum"
+     "gloss_tr": "yazıyorum",
+     "gloss_ar": "أكتب"
     },
     {
      "ar": "تَكْتُبُ",
      "tr": "taktubu",
      "en": "you write (m)",
-     "gloss_tr": "yazıyorsun (erkek)"
+     "gloss_tr": "yazıyorsun (erkek)",
+     "gloss_ar": "تكتب (للمذكر)"
     },
     {
      "ar": "يَكْتُبُ",
      "tr": "yaktubu",
      "en": "he writes",
-     "gloss_tr": "yazıyor (erkek)"
+     "gloss_tr": "yazıyor (erkek)",
+     "gloss_ar": "يكتب"
     },
     {
      "ar": "تَكْتُبُ",
      "tr": "taktubu",
      "en": "she writes",
-     "gloss_tr": "yazıyor (kadın)"
+     "gloss_tr": "yazıyor (kadın)",
+     "gloss_ar": "تكتب (للمؤنث)"
     },
     {
      "ar": "نَكْتُبُ",
      "tr": "naktubu",
      "en": "we write",
-     "gloss_tr": "yazıyoruz"
+     "gloss_tr": "yazıyoruz",
+     "gloss_ar": "نكتب"
     }
    ],
    "grammar": {
@@ -2039,31 +2149,36 @@
      "ar": "كَتَبْتُ",
      "tr": "katabtu",
      "en": "I wrote",
-     "gloss_tr": "yazdım"
+     "gloss_tr": "yazdım",
+     "gloss_ar": "كتبت"
     },
     {
      "ar": "كَتَبْتَ",
      "tr": "katabta",
      "en": "you wrote (m)",
-     "gloss_tr": "yazdın (erkek)"
+     "gloss_tr": "yazdın (erkek)",
+     "gloss_ar": "كتبتَ (للمذكر)"
     },
     {
      "ar": "كَتَبَ",
      "tr": "kataba",
      "en": "he wrote",
-     "gloss_tr": "yazdı (erkek)"
+     "gloss_tr": "yazdı (erkek)",
+     "gloss_ar": "كتب"
     },
     {
      "ar": "كَتَبَتْ",
      "tr": "katabat",
      "en": "she wrote",
-     "gloss_tr": "yazdı (kadın)"
+     "gloss_tr": "yazdı (kadın)",
+     "gloss_ar": "كتبتْ (للمؤنث)"
     },
     {
      "ar": "كَتَبْنَا",
      "tr": "katabnā",
      "en": "we wrote",
-     "gloss_tr": "yazdık"
+     "gloss_tr": "yazdık",
+     "gloss_ar": "كتبنا"
     }
    ],
    "grammar": {
@@ -2136,31 +2251,36 @@
      "ar": "مَا اسْمُكَ؟",
      "tr": "mā ismuka?",
      "en": "what is your name?",
-     "gloss_tr": "adın ne?"
+     "gloss_tr": "adın ne?",
+     "gloss_ar": "ما اسمك؟"
     },
     {
      "ar": "أَيْنَ البَيْت؟",
      "tr": "ayna l-bayt?",
      "en": "where is the house?",
-     "gloss_tr": "ev nerede?"
+     "gloss_tr": "ev nerede?",
+     "gloss_ar": "أين البيت؟"
     },
     {
      "ar": "مَتَى؟",
      "tr": "matā?",
      "en": "when?",
-     "gloss_tr": "ne zaman?"
+     "gloss_tr": "ne zaman?",
+     "gloss_ar": "متى؟"
     },
     {
      "ar": "لَا أَعْرِف",
      "tr": "lā aʿrif",
      "en": "I do not know",
-     "gloss_tr": "bilmiyorum"
+     "gloss_tr": "bilmiyorum",
+     "gloss_ar": "لا أعرف"
     },
     {
      "ar": "لَسْتُ طَالِبًا",
      "tr": "lastu ṭāliban",
      "en": "I am not a student",
-     "gloss_tr": "ben öğrenci değilim"
+     "gloss_tr": "ben öğrenci değilim",
+     "gloss_ar": "لست طالبًا"
     }
    ],
    "grammar": {
@@ -2233,31 +2353,36 @@
      "ar": "أُرِيدُ مَاء",
      "tr": "urīdu mā’",
      "en": "I want water",
-     "gloss_tr": "su istiyorum"
+     "gloss_tr": "su istiyorum",
+     "gloss_ar": "أريد ماء"
     },
     {
      "ar": "أُرِيدُ قَهْوَة",
      "tr": "urīdu qahwa",
      "en": "I want coffee",
-     "gloss_tr": "kahve istiyorum"
+     "gloss_tr": "kahve istiyorum",
+     "gloss_ar": "أريد قهوة"
     },
     {
      "ar": "الخُبْز وَالجُبْن",
      "tr": "al-khubz wa-l-jubn",
      "en": "bread and cheese",
-     "gloss_tr": "ekmek ve peynir"
+     "gloss_tr": "ekmek ve peynir",
+     "gloss_ar": "الخبز والجبن"
     },
     {
      "ar": "هَذَا لَذِيذ",
      "tr": "hādhā ladhīdh",
      "en": "this is delicious",
-     "gloss_tr": "bu çok lezzetli"
+     "gloss_tr": "bu çok lezzetli",
+     "gloss_ar": "هذا لذيذ"
     },
     {
      "ar": "الحِسَاب مِنْ فَضْلِك",
      "tr": "al-ḥisāb min faḍlik",
      "en": "the bill, please",
-     "gloss_tr": "hesap, lütfen"
+     "gloss_tr": "hesap, lütfen",
+     "gloss_ar": "الحساب من فضلك"
     }
    ],
    "grammar": {
@@ -2330,31 +2455,36 @@
      "ar": "بِكَم هَذَا؟",
      "tr": "bikam hādhā?",
      "en": "how much is this?",
-     "gloss_tr": "bu ne kadar?"
+     "gloss_tr": "bu ne kadar?",
+     "gloss_ar": "بكم هذا؟"
     },
     {
      "ar": "هَذَا غَالٍ",
      "tr": "hādhā ghālin",
      "en": "this is expensive",
-     "gloss_tr": "bu pahalı"
+     "gloss_tr": "bu pahalı",
+     "gloss_ar": "هذا غالٍ"
     },
     {
      "ar": "هَلْ عِنْدَكَ أَرْخَص؟",
      "tr": "hal ʿindaka arkhaṣ?",
      "en": "do you have a cheaper one?",
-     "gloss_tr": "daha ucuzu var mı?"
+     "gloss_tr": "daha ucuzu var mı?",
+     "gloss_ar": "هل عندك أرخص؟"
     },
     {
      "ar": "أُرِيدُ هَذَا",
      "tr": "urīdu hādhā",
      "en": "I want this",
-     "gloss_tr": "bunu istiyorum"
+     "gloss_tr": "bunu istiyorum",
+     "gloss_ar": "أريد هذا"
     },
     {
      "ar": "هَلْ تَقْبَلُونَ بِطَاقَة؟",
      "tr": "hal taqbalūna biṭāqa?",
      "en": "do you accept cards?",
-     "gloss_tr": "kart kabul ediyor musunuz?"
+     "gloss_tr": "kart kabul ediyor musunuz?",
+     "gloss_ar": "هل تقبلون بطاقة؟"
     }
    ],
    "grammar": {
@@ -2427,31 +2557,36 @@
      "ar": "اليَوْم الِاثْنَيْن",
      "tr": "al-yawm al-ithnayn",
      "en": "today is Monday",
-     "gloss_tr": "bugün pazartesi"
+     "gloss_tr": "bugün pazartesi",
+     "gloss_ar": "اليوم الاثنين"
     },
     {
      "ar": "غَدًا الثُّلَاثَاء",
      "tr": "ghadan ath-thulāthā’",
      "en": "tomorrow is Tuesday",
-     "gloss_tr": "yarın salı"
+     "gloss_tr": "yarın salı",
+     "gloss_ar": "غدًا الثلاثاء"
     },
     {
      "ar": "الجُمُعَة",
      "tr": "al-jumuʿa",
      "en": "Friday",
-     "gloss_tr": "cuma"
+     "gloss_tr": "cuma",
+     "gloss_ar": "الجمعة"
     },
     {
      "ar": "كَمِ السَّاعَة؟",
      "tr": "kami s-sāʿa?",
      "en": "what time is it?",
-     "gloss_tr": "saat kaç?"
+     "gloss_tr": "saat kaç?",
+     "gloss_ar": "كم الساعة؟"
     },
     {
      "ar": "السَّاعَة الوَاحِدَة",
      "tr": "as-sāʿa al-wāḥida",
      "en": "it is one o'clock",
-     "gloss_tr": "saat bir"
+     "gloss_tr": "saat bir",
+     "gloss_ar": "الساعة الواحدة"
     }
    ],
    "grammar": {
@@ -2524,31 +2659,36 @@
      "ar": "أَيْنَ المَحَطَّة؟",
      "tr": "ayna l-maḥaṭṭa?",
      "en": "where is the station?",
-     "gloss_tr": "istasyon nerede?"
+     "gloss_tr": "istasyon nerede?",
+     "gloss_ar": "أين المحطة؟"
     },
     {
      "ar": "يَمِين",
      "tr": "yamīn",
      "en": "right",
-     "gloss_tr": "sağ"
+     "gloss_tr": "sağ",
+     "gloss_ar": "يمين"
     },
     {
      "ar": "يَسَار",
      "tr": "yasār",
      "en": "left",
-     "gloss_tr": "sol"
+     "gloss_tr": "sol",
+     "gloss_ar": "يسار"
     },
     {
      "ar": "إِلَى الأَمَام",
      "tr": "ilā l-amām",
      "en": "straight ahead",
-     "gloss_tr": "düz ileri"
+     "gloss_tr": "düz ileri",
+     "gloss_ar": "إلى الأمام"
     },
     {
      "ar": "قَرِيب مِنْ هُنَا",
      "tr": "qarīb min hunā",
      "en": "near here",
-     "gloss_tr": "buraya yakın"
+     "gloss_tr": "buraya yakın",
+     "gloss_ar": "قريب من هنا"
     }
    ],
    "grammar": {
@@ -2621,31 +2761,36 @@
      "ar": "إِزَّيَّك؟",
      "tr": "izzayyak?",
      "en": "how are you? (to a man)",
-     "gloss_tr": "nasılsın? (erkeğe)"
+     "gloss_tr": "nasılsın? (erkeğe)",
+     "gloss_ar": "إزيك؟ (للمذكر)"
     },
     {
      "ar": "أَنَا كُوَيِّس",
      "tr": "ana kuwayyis",
      "en": "I am fine",
-     "gloss_tr": "iyiyim"
+     "gloss_tr": "iyiyim",
+     "gloss_ar": "أنا كويس"
     },
     {
      "ar": "دِلْوَقْتِي",
      "tr": "dilwa’ti",
      "en": "now",
-     "gloss_tr": "şimdi"
+     "gloss_tr": "şimdi",
+     "gloss_ar": "دلوقتي"
     },
     {
      "ar": "مَعْلِش",
      "tr": "maʿlesh",
      "en": "sorry, never mind",
-     "gloss_tr": "önemli değil, kusura bakma"
+     "gloss_tr": "önemli değil, kusura bakma",
+     "gloss_ar": "معلش"
     },
     {
      "ar": "يَلَّا",
      "tr": "yalla",
      "en": "let's go",
-     "gloss_tr": "hadi gidelim"
+     "gloss_tr": "hadi gidelim",
+     "gloss_ar": "يلا"
     }
    ],
    "grammar": {
@@ -2718,31 +2863,36 @@
      "ar": "شْلُونَك؟",
      "tr": "shlōnak?",
      "en": "how are you? (to a man)",
-     "gloss_tr": "nasılsın? (erkeğe)"
+     "gloss_tr": "nasılsın? (erkeğe)",
+     "gloss_ar": "شلونك؟ (للمذكر)"
     },
     {
      "ar": "هَلَا",
      "tr": "hala",
      "en": "hello",
-     "gloss_tr": "merhaba"
+     "gloss_tr": "merhaba",
+     "gloss_ar": "هلا"
     },
     {
      "ar": "زَيْن",
      "tr": "zayn",
      "en": "good, fine",
-     "gloss_tr": "iyi, güzel"
+     "gloss_tr": "iyi, güzel",
+     "gloss_ar": "زين"
     },
     {
      "ar": "وَيْن",
      "tr": "wayn",
      "en": "where",
-     "gloss_tr": "nerede"
+     "gloss_tr": "nerede",
+     "gloss_ar": "وين"
     },
     {
      "ar": "إِنْ شَاءَ اللّٰه",
      "tr": "in shā’ Allāh",
      "en": "God willing",
-     "gloss_tr": "inşallah"
+     "gloss_tr": "inşallah",
+     "gloss_ar": "إن شاء الله"
     }
    ],
    "grammar": {
@@ -2815,31 +2965,36 @@
      "ar": "كَيْفَ حَالُكَ؟",
      "tr": "kayfa ḥāluka?",
      "en": "how are you? (formal)",
-     "gloss_tr": "nasılsın? (resmi)"
+     "gloss_tr": "nasılsın? (resmi)",
+     "gloss_ar": "كيف حالك؟"
     },
     {
      "ar": "مَاذَا تُرِيد؟",
      "tr": "mādhā turīd?",
      "en": "what do you want? (formal)",
-     "gloss_tr": "ne istiyorsun? (resmi)"
+     "gloss_tr": "ne istiyorsun? (resmi)",
+     "gloss_ar": "ماذا تريد؟ (للمذكر)"
     },
     {
      "ar": "مَا فِي مُشْكِلَة",
      "tr": "mā fī mushkila",
      "en": "no problem (spoken)",
-     "gloss_tr": "sorun yok (konuşma dilinde)"
+     "gloss_tr": "sorun yok (konuşma dilinde)",
+     "gloss_ar": "ما في مشكلة"
     },
     {
      "ar": "لَا بَأْس",
      "tr": "lā ba’s",
      "en": "never mind, fine",
-     "gloss_tr": "önemli değil, iyi"
+     "gloss_tr": "önemli değil, iyi",
+     "gloss_ar": "لا بأس"
     },
     {
      "ar": "شُكْرًا جَزِيلًا",
      "tr": "shukran jazīlan",
      "en": "thank you very much",
-     "gloss_tr": "çok teşekkürler"
+     "gloss_tr": "çok teşekkürler",
+     "gloss_ar": "شكرًا جزيلًا"
     }
    ],
    "grammar": {

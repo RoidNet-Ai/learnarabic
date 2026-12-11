@@ -65,7 +65,11 @@ void main() {
     expect(l09.title('ar'), l09.titleAr);
     expect(l09.title('en'), l09.titleEn);
     expect(l09.title('tr'), l09.titleTr);
-    expect(l09.phrases.first.gloss('ar'), l09.phrases.first.en);
+    // The Arabic phrase gloss now exists too, so the Arabic UI reads it
+    // instead of the English gloss. Before the Arabic corpus landed this
+    // was l09.phrases.first.en; the assertion moved with the content, it was
+    // not loosened.
+    expect(l09.phrases.first.gloss('ar'), l09.phrases.first.glossAr);
     expect(l09.phrases.first.gloss('en'), l09.phrases.first.en);
     expect(l09.phrases.first.gloss('tr'), l09.phrases.first.glossTr);
     // The Arabic grammar note title now exists, so the Arabic UI reads it

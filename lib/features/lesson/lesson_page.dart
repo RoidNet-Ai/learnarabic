@@ -184,7 +184,18 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(p.gloss(code), textDirection: TextDirection.ltr, style: theme.textTheme.bodyMedium),
+                  Text(
+                    p.gloss(code),
+                    // The gloss is Arabic whenever the UI is, and an Arabic
+                    // sentence forced left to right puts its question mark and
+                    // its commas at the wrong end. The gate in
+                    // test/ar_content_test.dart keeps the Arabic value present,
+                    // so the direction follows the UI language here.
+                    textDirection: code == 'ar'
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                    style: theme.textTheme.bodyMedium,
+                  ),
                 ],
               ),
             ),
@@ -204,7 +215,9 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                 const SizedBox(height: 6),
                 Text(
                   lesson.grammar.explainFor(code),
-                  textDirection: TextDirection.ltr,
+                  textDirection: code == 'ar'
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
                   style: theme.textTheme.bodyMedium?.copyWith(height: 1.6),
                 ),
               ],

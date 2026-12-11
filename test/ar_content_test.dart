@@ -57,4 +57,23 @@ void main() {
     print('grammar note explanations: $withAr/${lessons.length}');
     expect(withAr, lessons.length);
   });
+  test('every phrase gloss is Arabic', () {
+    var total = 0;
+    var withAr = 0;
+    for (final l in lessons) {
+      for (final p in l.phrases) {
+        total++;
+        expect(p.glossAr, isNotEmpty,
+            reason: '${l.id} phrase "${p.en}" has no Arabic gloss');
+        expect(p.glossAr, isNot(p.en),
+            reason: '${l.id} phrase "${p.en}" Arabic gloss is still the English one');
+        expect(p.gloss('ar'), p.glossAr,
+            reason: '${l.id} phrase "${p.en}" does not select its Arabic gloss');
+        withAr++;
+      }
+    }
+    // ignore: avoid_print
+    print('phrase glosses: $withAr/$total');
+    expect(withAr, total);
+  });
 }
