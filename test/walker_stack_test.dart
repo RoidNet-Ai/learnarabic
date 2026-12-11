@@ -1,4 +1,10 @@
-// The arrival predicate, held to the cases that matter.
+// The observables a step can assert, held to the cases that matter.
+//
+// The rule these cases serve: a step asserts the observable the user would notice, and
+// navigation is one such observable rather than the default. The stack cases below are
+// the route kind; the counter cases are the in-place kind, which is what the quiz
+// actually is (the lesson page swaps its own body). A predicate that only knows about
+// routes is the wrong instrument for a screen that never moves the stack.
 //
 // Capture run 48723059914 lost the quiz screen because the predicate was a canPop
 // boolean: standing on the lesson page, every push is canPop-true before and after

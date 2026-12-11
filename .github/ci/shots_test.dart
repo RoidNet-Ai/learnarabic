@@ -563,10 +563,26 @@ void main() {
       return shot(label);
     }
 
-    // Every tap-named step comes through here, because two facts have to hold before
-    // a frame is named: the tap pushed a route, and the frame is new. Either alone
-    // reads a scroll or a duplicate as an arrival. A step that ends without a frame
-    // says which of the two failed, so no step can do nothing quietly.
+    // WHAT A STEP ASSERTS, and the rule a new step starts from.
+    //
+    // A step asserts the observable the user would notice. Navigation is one such
+    // observable, not the default one: this app changes state without navigating, and
+    // the quiz is the case that cost two captures. Tapping the lesson quiz sets _qi
+    // and the lesson page swaps its own body (lib/features/lesson/lesson_page.dart:26,
+    // :140, :231), so the stack stays at depth two with the same page on top. A step
+    // written as "did a route appear" cannot see that screen, and no amount of work on
+    // the route predicate can make it visible. The right instrument is the thing on
+    // screen: here the counter, counterText (lib/core/l10n/strings.dart:463).
+    //
+    // So a step names its observable before it taps, and the log names the one that
+    // fired. Three kinds are available:
+    //   - the stack top changed          arrivalReason(before, after), the route case
+    //   - a named screen marker appeared quizMarker() and isQuizCounter(), the in-place
+    //                                    case, required to be absent before the tap
+    //   - the frame is new               shotScreen(), always required in addition
+    // A step that can show none of them is a gap or a throw, never a quiet nothing.
+    // When a new step is added, ask first what a user would see change, then whether
+    // this app produces that change through a route or in place.
     Future<bool> shotArrived(String id,
         {required StackTop? before, required String where}) async {
       final after = stackTop(t);
