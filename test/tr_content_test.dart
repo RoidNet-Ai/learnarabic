@@ -81,7 +81,10 @@ void main() {
     for (final q in l09.quiz) {
       expect(q.prompt('ar'), q.qAr);
       expect(q.prompt('en'), q.q);
-      expect(q.options('ar'), q.choices);
+      // The Arabic option list exists now, so the Arabic UI reads it instead
+      // of the English choices. Before the Arabic corpus landed this was
+      // q.choices; the assertion moved with the content, it was not loosened.
+      expect(q.options('ar'), q.choicesAr);
       expect(q.options('en'), q.choices);
     }
     final script = units.firstWhere((u) => u.id == 'script');

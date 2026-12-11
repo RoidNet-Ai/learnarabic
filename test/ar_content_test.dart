@@ -76,4 +76,42 @@ void main() {
     print('phrase glosses: $withAr/$total');
     expect(withAr, total);
   });
+  test('every quiz option set that needs Arabic has it', () {
+    // A choice written in Arabic script needs nothing: it reads the same in
+    // every UI language. A choice written in Latin letters does, and the ar UI
+    // otherwise shows English options under an Arabic prompt.
+    //
+    // One set cannot carry over, and it is listed rather than skipped quietly:
+    // l15:0 asks how ash-shams is pronounced, and its three options differ only
+    // in how the lam is said, which the Arabic script does not write. Rendering
+    // them in Arabic would erase the distinction the question is about, so the
+    // transliterations stay and the gap is named here.
+    const pronunciationOnly = {'l15:0'};
+    final latin = RegExp(r'[A-Za-z]');
+    var needAr = 0;
+    var withAr = 0;
+    final missing = <String>[];
+    for (final l in lessons) {
+      for (var i = 0; i < l.quiz.length; i++) {
+        final q = l.quiz[i];
+        final key = '${l.id}:$i';
+        final needs = q.choices.any(latin.hasMatch);
+        if (!needs || pronunciationOnly.contains(key)) continue;
+        needAr++;
+        if (q.choicesAr.length == q.choices.length &&
+            q.choicesAr.isNotEmpty &&
+            q.choicesAr.every((c) => c.trim().isNotEmpty)) {
+          expect(q.options('ar'), q.choicesAr,
+              reason: '$key does not select its Arabic options');
+          withAr++;
+        } else {
+          missing.add(key);
+        }
+      }
+    }
+    // ignore: avoid_print
+    print('option sets in Arabic: $withAr/$needAr');
+    expect(missing, isEmpty, reason: 'no Arabic options: ${missing.join(", ")}');
+    expect(withAr, needAr);
+  });
 }

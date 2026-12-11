@@ -105,7 +105,10 @@ void main() {
         expectCounterOrder(tester, i + 1, reviewIds.length);
         expect(find.text(q.prompt(lang)), findsOneWidget,
             reason: 'review question $i in $lang');
-        await tester.tap(find.widgetWithText(OutlinedButton, q.choices[q.ans]));
+        // The option text is the one the UI language selects; in ar that is
+        // the Arabic list now, so the tap finder follows it.
+        await tester.tap(
+            find.widgetWithText(OutlinedButton, q.options(lang)[q.ans]));
         await tester.pumpAndSettle();
         await tester.tap(find.byType(FilledButton).first);
         await tester.pumpAndSettle();

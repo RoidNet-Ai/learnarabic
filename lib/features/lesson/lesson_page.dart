@@ -381,7 +381,11 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   q.options(strings.code)[i],
-                  textDirection: TextDirection.ltr,
+                  // Arabic choices lay out right to left, like the prompt above
+                  // them; a forced ltr puts their punctuation at the wrong end.
+                  textDirection: strings.code == 'ar'
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
               ),

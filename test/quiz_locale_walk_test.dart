@@ -118,7 +118,10 @@ void main() {
           expect(find.text(q.q), findsNothing,
               reason: 'English prompt still on screen in ar: ${q.q}');
         }
-        await tester.tap(find.widgetWithText(OutlinedButton, q.choices[q.ans]));
+        // The option text is the one the UI language selects, so the tap
+        // finder has to follow it: in ar that is the Arabic list now.
+        await tester.tap(
+            find.widgetWithText(OutlinedButton, q.options(lang)[q.ans]));
         await tester.pumpAndSettle();
         expect(find.text(shown), findsOneWidget);
         await tester.tap(find.byType(FilledButton).first);

@@ -105,4 +105,34 @@ void main() {
     expect(find.text(lesson.grammar.explain), findsNothing,
         reason: 'the English explanation is still on screen in ar');
   });
+  testWidgets('the ar quiz draws its Arabic options rtl', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'learnarabic_progress_v1': jsonEncode({
+        'themeCode': 'system',
+        'localeCode': 'system',
+        'onboarded': true,
+        'disclaimerAccepted': true,
+        'showPron': true,
+        'streakDays': 1,
+        'lastActiveDay': '2026-01-01',
+        'savedIds': <String>[],
+        'doneIds': <String>[],
+        'quizBest': <String, int>{},
+      }),
+    });
+    final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;
+    final lesson = lessons.firstWhere((l) => l.id == 'l09');
+    await _pump(tester, LessonPage(lesson: lesson), prefs, 'ar');
+    await tester.fling(
+        find.byType(ListView).first, const Offset(0, -6000), 10000);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.quiz_outlined));
+    await tester.pumpAndSettle();
+
+    final q = lesson.quiz.first;
+    expect(q.choicesAr.length, q.choices.length);
+    expectRtl(tester, q.choicesAr.first, 'the first quiz option');
+    expect(find.text(q.choices.first), findsNothing,
+        reason: 'the English option is still on screen in ar: ${q.choices.first}');
+  });
 }

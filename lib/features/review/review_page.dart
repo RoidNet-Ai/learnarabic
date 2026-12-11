@@ -99,7 +99,8 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
               title: Text(l.quiz[qi].prompt(lang)),
               subtitle: Text(
                 '${l.title(lang)}\n${l.quiz[qi].options(lang)[l.quiz[qi].ans]}',
-                textDirection: TextDirection.ltr,
+                textDirection:
+                    lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
               ),
               isThreeLine: true,
             ),
@@ -173,7 +174,8 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(q.options(lang)[i],
-                  textDirection: TextDirection.ltr,
+                  textDirection:
+                      lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
                   style: Theme.of(context).textTheme.bodyLarge),
             ),
           ),
