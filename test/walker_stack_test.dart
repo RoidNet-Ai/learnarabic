@@ -1,16 +1,11 @@
-// The observables a step can assert, held to the cases that matter.
-//
-// The rule these cases serve: a step asserts the observable the user would notice, and
-// navigation is one such observable rather than the default. The stack cases below are
-// the route kind; the counter cases are the in-place kind, which is what the quiz
-// actually is (the lesson page swaps its own body). A predicate that only knows about
-// routes is the wrong instrument for a screen that never moves the stack.
+// The arrival predicate, held to the cases that matter.
 //
 // Capture run 48723059914 lost the quiz screen because the predicate was a canPop
 // boolean: standing on the lesson page, every push is canPop-true before and after
 // the tap, so a correct tap read as no navigation. The case below at depth two is
 // that run; the depth-one case is the one that always worked, and the replace case
 // is why depth alone is not enough either.
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../.github/ci/shots_test.dart' as walker;
@@ -21,8 +16,7 @@ void main() {
   const replaced = walker.StackTop(2, 'QuizPage');
   const quiz = walker.StackTop(3, 'QuizPage');
 
-  // Object?, not String?: the counter cases assert bools beside their verdicts too.
-  void check(String name, Object? actual, Object? expected) {
+  void check(String name, String? actual, String? expected) {
     // Printed beside the verdict, so a reader sees what was asserted rather than
     // only that it passed.
     // ignore: avoid_print
@@ -47,22 +41,51 @@ void main() {
     check('no change', walker.arrivalReason(lesson, lesson), null);
   });
 
+  test('a navigator with no pages is unmeasured, not a failed tap', () {
+    // stackTop returns null when the navigator has no pages at all, which is the
+    // shape a walker meets before its first push. It has to read as unmeasured -
+    // the walker records a named gap - and never as arrival, or a tap that never
+    // moved would pass its own check and the missing frame would go unreported.
+    check('no pages', walker.arrivalReason(null, null), null);
+  });
+
+  testWidgets('a Navigator 1.0 push arrives, where the pages API is empty', (t) async {
+    // The shape the predicate could not see: a plain Navigator, so widget.pages stays
+    // empty however deep the stack goes. stackTop returned null, null reads as
+    // unmeasured, and a tap that had worked was recorded as a gap - which is how a
+    // capture lost two screens and blamed the app for them.
+    //
+    // Built from widgets.dart rather than MaterialApp on purpose: this file is
+    // analyzed by every app's own `flutter analyze`, where a material import is a
+    // deprecation and a red build.
+    final nav = GlobalKey<NavigatorState>();
+    Widget page(String label) => Directionality(
+          textDirection: TextDirection.ltr,
+          child: Text(label),
+        );
+    await t.pumpWidget(Navigator(
+      key: nav,
+      onGenerateRoute: (settings) => PageRouteBuilder<void>(
+        settings: settings,
+        pageBuilder: (context, a1, a2) => page('home'),
+      ),
+    ));
+    final before = walker.stackTop(t);
+    nav.currentState!.push(PageRouteBuilder<void>(
+      pageBuilder: (context, a1, a2) => page('detail'),
+    ));
+    await t.pumpAndSettle();
+    final after = walker.stackTop(t);
+    // ignore: avoid_print
+    print('navigator 1.0 push: before=$before after=$after '
+        'reason=${walker.arrivalReason(before, after)}');
+    expect(before, isNotNull, reason: 'the stack must be readable on a Navigator 1.0 app');
+    expect(after, isNotNull, reason: 'a pushed route must be readable too');
+    expect(walker.arrivalReason(before, after), isNotNull, reason: 'the push arrived');
+  });
+
   test('an unmeasured navigator does not arrive', () {
     check('no before', walker.arrivalReason(null, lesson), null);
     check('no after', walker.arrivalReason(lesson, null), null);
-  });
-
-  // Run 48728962156: the quiz is not a route in this app. The lesson page swaps its
-  // own body (lesson_page.dart:26, :140), so the stack stayed at depth two and the
-  // stack predicate said no arrival. The third fact is this app's own counter text,
-  // and it has to be narrow: a marker that matches anything is the canPop mistake
-  // again in a new place.
-  test('the quiz counter is recognised, and nothing else is', () {
-    check('counter as the app builds it', walker.isQuizCounter('\u20661 / 3\u2069'), true);
-    check('counter without the isolates', walker.isQuizCounter('2 / 3'), true);
-    check('the lesson quiz button label', walker.isQuizCounter('Lesson quiz'), false);
-    check('the quiz score line', walker.isQuizCounter('Quiz: 2/3'), false);
-    check('a bare number', walker.isQuizCounter('31'), false);
-    check('empty', walker.isQuizCounter(''), false);
   });
 }
