@@ -436,6 +436,34 @@ class StackTop {
   String toString() => 'depth $depth, top $top';
 }
 
+// The route an element sits in, read without asking for it.
+//
+// ModalRoute.of(context) registers an inherited-widget dependency from the element it is
+// called on, and this walker used to call it on every element in the tree - so it left a
+// dependency behind from elements it only meant to read. That is not free: a route pushed
+// in a widget test then trips the framework's own invariant (InheritedElement.notifyClients,
+// framework.dart:6441, "check that it really is our descendant"). It is how this was found:
+// the arrival test could not push a route at all, and the assertion named inherited widgets
+// in MaterialApp rather than anything to do with arrival.
+//
+// So the route is taken off the _ModalScopeStatus ancestor's own widget field by walking
+// the parent chain, which reads the tree without depending on it. _ModalScopeStatus is
+// private to the framework, hence the runtimeType test and the dynamic read; both are
+// inside the walker, which only ever runs under the test binding.
+Route<dynamic>? _routeOf(Element e) {
+  Route<dynamic>? route;
+  e.visitAncestorElements((ancestor) {
+    if (ancestor.widget.runtimeType.toString() != '_ModalScopeStatus') return true;
+    try {
+      route = (ancestor.widget as dynamic).route as Route<dynamic>;
+    } catch (_) {
+      route = null;
+    }
+    return false;
+  });
+  return route;
+}
+
 // The navigator's stack, or null when it cannot be read at all. The pages API comes
 // first, because where a navigator has pages they are the stack and nothing else needs
 // asking. When pages is empty the stack is read from the routes themselves. A route is
@@ -464,12 +492,7 @@ StackTop? stackTop(WidgetTester t) {
     final active = <Route<dynamic>>{};
     Route<dynamic>? current;
     for (final e in t.allElements) {
-      Route<dynamic>? r;
-      try {
-        r = ModalRoute.of(e);
-      } catch (_) {
-        r = null;
-      }
+      final r = _routeOf(e);
       if (r == null || !r.isActive) continue;
       active.add(r);
       if (r.isCurrent) current = r;

@@ -49,23 +49,14 @@ void main() {
     check('no pages', walker.arrivalReason(null, null), null);
   });
 
-  // PARKED, with its reason, rather than deleted or left red: main was red on this
-  // case and another agent was holding a workflow pause on the repo for it.
-  //
-  // What the case asserts is real and is unchanged below. What it cannot do yet is run:
-  // pushing a route in this test harness throws a framework assertion on the push frame,
-  // InheritedElement.notifyClients (framework.dart:6441, "check that it really is our
-  // descendant"), raised while building the inherited widgets above the Navigator -
-  // MaterialApp's DefaultSelectionStyle (material_ui-1.11.1/src/app.dart:992) in one
-  // harness, UnmanagedRestorationScope in the other. Two harnesses, same assertion, so
-  // it is not the hand-built tree. The predicate itself reads correctly: the failing run
-  // logged "before=depth 1, top MaterialPageRoute<dynamic>:/ after=depth 1, top
-  // PageRouteBuilder<void>:/detail", so stackTop sees the Navigator 1.0 stack and the
-  // top changed - the depth read is what the assertion interrupted.
-  //
-  // The next experiment, when this is picked up: pump one frame and then a timed frame
-  // instead of pumpAndSettle, to see whether the re-parenting frame is what trips it.
-  // Un-park this case only when it passes, not when it is quiet.
+  // This case was parked for a while, and the reason it could not run turned out to be
+  // in the walker rather than in the test: stackTop asked each element for its route with
+  // ModalRoute.of, which registers an inherited-widget dependency from the element it is
+  // called on. Sweeping the whole tree therefore left dependencies behind, and the next
+  // push tripped the framework's own invariant - InheritedElement.notifyClients,
+  // framework.dart:6441, "check that it really is our descendant" - while building the
+  // inherited widgets above the Navigator. stackTop now reads the route off the
+  // _ModalScopeStatus ancestor without depending on it, and the case runs again.
   testWidgets('a Navigator 1.0 push arrives, where the pages API is empty', (t) async {
     // The shape the predicate could not see: a plain Navigator, so widget.pages stays
     // empty however deep the stack goes. stackTop returned null, null reads as
@@ -97,7 +88,7 @@ void main() {
     expect(after, isNotNull, reason: 'a pushed route must be readable too');
     expect(after!.depth, before!.depth + 1, reason: 'a push deepens the stack by one');
     expect(walker.arrivalReason(before, after), isNotNull, reason: 'the push arrived');
-  }, skip: true); // parked: the push frame throws a framework assertion in this harness, see the comment above
+  });
 
   test('an unmeasured navigator does not arrive', () {
     check('no before', walker.arrivalReason(null, lesson), null);
