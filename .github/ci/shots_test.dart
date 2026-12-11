@@ -707,10 +707,11 @@ void main() {
           'name ${missing.length} missing or empty files: ${missing.join(", ")}');
     }
     debugPrint('FLUSH ok frames=$n');
-    // End the process, but only after the test framework has reported this test as
-    // passed: exiting inside the body makes the runner count "0 tests passed" and
-    // fail the capture. On this app the process never ends on its own after the
-    // last frame, so a short timer is what ends it.
-    Future<void>.delayed(const Duration(seconds: 5), () => exit(0));
+    // No exit here. `exit(0)` inside the body ends the process before the test
+    // reporter sees the test finish, and the runner then prints "No tests were
+    // found. 0 tests passed" and fails the job even though every frame is on
+    // disk. Run 48537418126 finished its body and reported one passing test six
+    // seconds later, so the body is allowed to end on its own; the job's alarm
+    // still bounds a walk that never returns.
   });
 }
