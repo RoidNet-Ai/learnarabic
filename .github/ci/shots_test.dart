@@ -141,7 +141,7 @@ List<Offset> labelTaps(WidgetTester t, List<String> labels) {
 }
 
 /// The quiz counter the lesson page shows once its quiz has started, as
-/// counterText builds it (lib/core/l10n/strings.dart:463): "<n> / <total>" between
+/// counterText builds it (lib/core/l10n/strings.dart:463): `<n> / <total>` between
 /// two isolate marks. This app does not push a route for the quiz, it swaps the
 /// lesson page's own body (lesson_page.dart:26 `_qi`, :140 `_quiz`), so the stack
 /// stays at depth two with the same page on top. Run 48728962156 read that as no
