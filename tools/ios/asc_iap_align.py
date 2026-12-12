@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Inspect or align ASC IAP/subscription metadata with Play/RevenueCat.
 
+Products (identical ids on Play, Apple and RevenueCat):
+  subscriptions  pro_weekly, pro_monthly, pro_yearly, pro_yrdisc (discount)
+  non-consumable pro_lifetime, pro_lifetime_discount (discount)
 Modes: inspect (read-only) | apply (idempotent writes). Never submits for review.
 Auth from env only: ASC_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID, BUNDLE_ID.
-Products (must match Play, RevenueCat and the app code exactly):
-  pro_monthly (ONE_MONTH), pro_yearly (ONE_YEAR), pro_yrdisc (ONE_YEAR,
-  welcome), pro_lifetime (non-consumable), pro_lifetime_discount (welcome).
 """
 import json, os, sys, time
 import jwt, requests
@@ -13,42 +13,41 @@ import jwt, requests
 API = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'inspect'
 BUNDLE = os.environ['BUNDLE_ID']
+WEEKLY_ID = BUNDLE + '.pro_weekly'
 MONTHLY_ID = BUNDLE + '.pro_monthly'
 YEARLY_ID = BUNDLE + '.pro_yearly'
 YRDISC_ID = BUNDLE + '.pro_yrdisc'
 LIFETIME_ID = BUNDLE + '.pro_lifetime'
 LIFEDISC_ID = BUNDLE + '.pro_lifetime_discount'
-SUB_IDS = (MONTHLY_ID, YEARLY_ID, YRDISC_ID)
-# US prices actually charged on Play (docs/price-table.md US rows); Apple
-# price point nearest to these, only where a price is missing (no repricing).
-TARGET_USD = {MONTHLY_ID: 6.99, YEARLY_ID: 39.99, YRDISC_ID: 26.99,
-              LIFETIME_ID: 79.99, LIFEDISC_ID: 52.99}
+SUB_PERIOD = {WEEKLY_ID: 'ONE_WEEK', MONTHLY_ID: 'ONE_MONTH',
+              YEARLY_ID: 'ONE_YEAR', YRDISC_ID: 'ONE_YEAR'}
+# Play US prices actually charged (docs/price-table.md US rows); Apple price
+# point nearest to these, equalized to all territories.
+TARGET_USD = {WEEKLY_ID: 1.99, MONTHLY_ID: 4.99, YEARLY_ID: 34.99,
+              YRDISC_ID: 23.33, LIFETIME_ID: 69.99, LIFEDISC_ID: 46.66}
 NAMES = {
-    MONTHLY_ID: 'Pro Monthly', YEARLY_ID: 'Pro Yearly',
-    YRDISC_ID: 'Pro Yearly Discount', LIFETIME_ID: 'Pro Lifetime',
-    LIFEDISC_ID: 'Pro Lifetime Discount',
+    WEEKLY_ID: 'Pro Weekly', MONTHLY_ID: 'Pro Monthly',
+    YEARLY_ID: 'Pro Yearly', YRDISC_ID: 'Pro Yearly Discount',
+    LIFETIME_ID: 'Pro Lifetime', LIFEDISC_ID: 'Pro Lifetime Discount',
 }
-PERIODS = {MONTHLY_ID: 'ONE_MONTH', YEARLY_ID: 'ONE_YEAR', YRDISC_ID: 'ONE_YEAR'}
 # Display name (<=30) + description (<=45 subs, <=55 IAP) per locale, in
-# ORDER: monthly, yearly, yearly-discount, lifetime, lifetime-discount.
+# ORDER: weekly, monthly, yearly, yearly-discount, lifetime, lifetime-discount.
 LOC = {
-    'en-US': ('Pro Monthly', 'Unlock all 31 Arabic lessons for a month',
-              'Pro Yearly', 'Unlock all 31 Arabic lessons for a year',
-              'Pro Yearly (Welcome)', 'Welcome price: all lessons for a year',
-              'Pro Lifetime', 'Unlock all 31 Arabic lessons forever',
-              'Pro Lifetime (Welcome)', 'Welcome price: all lessons forever'),
-    'ar-SA': ('Pro شهري', 'افتح كل دروس العربية الـ31 لشهر',
-              'Pro سنوي', 'افتح كل دروس العربية الـ31 لسنة',
-              'Pro سنوي (ترحيبي)', 'سعر ترحيبي: كل الدروس لسنة',
-              'Pro مدى الحياة', 'افتح كل دروس العربية الـ31 للأبد',
-              'Pro مدى الحياة (ترحيبي)', 'سعر ترحيبي: كل الدروس للأبد'),
-    'tr': ('Pro Aylık', '31 Arapça dersin tümünü bir ay açın',
-           'Pro Yıllık', '31 Arapça dersin tümünü bir yıl açın',
-           'Pro Yıllık (Hoş Geldin)', 'Hoş geldin fiyatı: tüm dersler 1 yıl',
-           'Pro Ömür Boyu', '31 Arapça dersin tümünü sonsuza dek açın',
-           'Pro Ömür Boyu (Hoş Geldin)', 'Hoş geldin fiyatı: tüm dersler sonsuza dek'),
+    'en-US': ('Pro Weekly', 'Unlock all exam questions for a week',
+              'Pro Monthly', 'Unlock all exam questions for a month',
+              'Pro Yearly', 'Unlock all exam questions for a year',
+              'Pro Yearly (Welcome)', 'Welcome price: all questions, a year',
+              'Pro Lifetime', 'Unlock all exam questions forever',
+              'Pro Lifetime (Welcome)', 'Welcome price: all questions forever'),
+    'ar-SA': ('Pro أسبوعي', 'افتح كل أسئلة الاختبار لأسبوع',
+              'Pro شهري', 'افتح كل أسئلة الاختبار لشهر',
+              'Pro سنوي', 'افتح كل أسئلة الاختبار لسنة',
+              'Pro سنوي (ترحيبي)', 'سعر ترحيبي: كل الأسئلة لسنة',
+              'Pro مدى الحياة', 'افتح كل أسئلة الاختبار للأبد',
+              'Pro مدى الحياة (ترحيبي)', 'سعر ترحيبي: كل الأسئلة للأبد'),
 }
-ORDER = [MONTHLY_ID, YEARLY_ID, YRDISC_ID, LIFETIME_ID, LIFEDISC_ID]
+ORDER = [WEEKLY_ID, MONTHLY_ID, YEARLY_ID, YRDISC_ID, LIFETIME_ID, LIFEDISC_ID]
+SUB_IDS = (WEEKLY_ID, MONTHLY_ID, YEARLY_ID, YRDISC_ID)
 
 def token():
     now = int(time.time())
@@ -230,13 +229,14 @@ def main():
     if group is None:
         print('BLOCKER no subscription group'); return 1
 
-    # Create any missing subscription / IAP (idempotent).
+    # Create any missing subscription / IAP so Apple matches Play/RevenueCat.
     for pid in SUB_IDS:
         if pid not in subs:
             s, d = call('POST', '/v1/subscriptions', {'data': {
                 'type': 'subscriptions',
                 'attributes': {'name': NAMES[pid], 'productId': pid,
-                               'subscriptionPeriod': PERIODS[pid], 'familySharable': False},
+                               'subscriptionPeriod': SUB_PERIOD[pid],
+                               'familySharable': False},
                 'relationships': {'group': {'data': {'type': 'subscriptionGroups', 'id': group['id']}}}}})
             if s < 300:
                 subs[pid] = (group, d['data']); print('created sub', pid, d['data']['id'])
@@ -290,6 +290,18 @@ def main():
                     include='subscriptionPricePoint,territory', limit=200)
         have_ter = {p.get('relationships', {}).get('territory', {}).get('data', {}).get('id')
                     for p in d.get('data', [])}
+        inc = {i['id']: i for i in d.get('included', [])}
+        usa_now = None
+        for pr in d.get('data', []):
+            rel = pr.get('relationships', {})
+            if rel.get('territory', {}).get('data', {}).get('id') == 'USA':
+                usa_now = inc.get(rel.get('subscriptionPricePoint', {})
+                                  .get('data', {}).get('id'), {}) \
+                    .get('attributes', {}).get('customerPrice')
+        reprice = usa_now is not None and abs(float(usa_now) - TARGET_USD[pid]) > 0.6
+        if reprice:
+            print(' ', pid, 'REPRICE USA', usa_now, '->', TARGET_USD[pid])
+            have_ter = set()
         if len(have_ter) < len(territories):
             pts = getall(f"/v1/subscriptions/{sub['id']}/pricePoints", **{'filter[territory]': 'USA'})
             best = nearest_price_point(pts, TARGET_USD[pid])
@@ -318,20 +330,16 @@ def main():
                         continue
                     s2, _ = call('POST', '/v1/subscriptionPrices', {'data': {
                         'type': 'subscriptionPrices',
-                        'attributes': {'preserveCurrentPrice': False},
+                        'attributes': {'preserveCurrentPrice': False,
+                                       **({'startDate': __import__('datetime').date.today()
+                                           .__add__(__import__('datetime').timedelta(days=1))
+                                           .isoformat()} if reprice else {})},
                         'relationships': {
                             'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
                             'subscriptionPricePoint': {'data': {'type': 'subscriptionPricePoints', 'id': epp['id']}},
                             'territory': {'data': {'type': 'territories', 'id': ter}}}}})
                     ok += 1 if s2 < 300 else 0
                 print(' ', pid, 'prices created', ok, '/', len(targets))
-        # Review note (required to leave MISSING_METADATA).
-        s, d = call('GET', f"/v1/subscriptions/{sub['id']}")
-        if s < 300 and not d['data']['attributes'].get('reviewNote'):
-            s2, _ = call('PATCH', f"/v1/subscriptions/{sub['id']}", {'data': {
-                'type': 'subscriptions', 'id': sub['id'],
-                'attributes': {'reviewNote': 'Pro subscription. Open the paywall or Settings.'}}})
-            print(' ', pid, 'set reviewNote ->', s2)
         # App Review screenshot (required to leave MISSING_METADATA).
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot")
         if s >= 300 or not d.get('data'):
@@ -352,7 +360,7 @@ def main():
                 'relationships': {'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': iap['id']}}}}})
             print(' ', pid, 'addloc', locale, s)
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule")
-        if s >= 300 or not d.get('data'):
+        if True:  # apply mode: (re)set schedule at TARGET_USD (pricing study)
             pts = getall(f"/v2/inAppPurchases/{iap['id']}/pricePoints", **{'filter[territory]': 'USA'})
             best = nearest_price_point(pts, TARGET_USD[pid])
             if best:
@@ -393,11 +401,10 @@ def main():
             'attributes': {'name': 'Pro', 'locale': locale},
             'relationships': {'subscriptionGroup': {'data': {'type': 'subscriptionGroups', 'id': group['id']}}}}})
         print(' grouploc', locale, s)
-    ensure_sub(MONTHLY_ID, 0)
-    ensure_sub(YEARLY_ID, 2)
-    ensure_sub(YRDISC_ID, 4)
-    ensure_iap(LIFETIME_ID, 6)
-    ensure_iap(LIFEDISC_ID, 8)
+    for i, pid in enumerate(SUB_IDS):
+        ensure_sub(pid, i * 2)
+    ensure_iap(LIFETIME_ID, 8)
+    ensure_iap(LIFEDISC_ID, 10)
 
     print('--- AFTER ---')
     subs.clear(); iaps.clear()
