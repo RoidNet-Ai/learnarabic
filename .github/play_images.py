@@ -12,7 +12,8 @@ for d in sorted(os.listdir(M)):
     code='ar' if d=='ar-SA' else d
     jobs=[('icon',[f'{M}/{d}/images/icon.png']),('featureGraphic',[f'{M}/{d}/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob(f'{M}/{d}/images/phoneScreenshots/*.png'))),('sevenInchScreenshots',sorted(glob.glob(f'{M}/{d}/images/sevenInchScreenshots/*.png'))),('tenInchScreenshots',sorted(glob.glob(f'{M}/{d}/images/tenInchScreenshots/*.png')))]
     for t,files in jobs:
-        files=[f for f in files if os.path.exists(f)]
+        # Google Play caps screenshots at 8 per language/type (commit 403 above that).
+        files=[f for f in files if os.path.exists(f)][:8]
         if not files: print(f'IMAGES {code} {t}: none in repo'); continue
         r=s.delete(f'{B}/edits/{eid}/listings/{code}/{t}')
         if not r.ok: print(f'IMAGES {code} {t}: DELETE FAIL {r.status_code} {r.text[:200]!r}'); continue
