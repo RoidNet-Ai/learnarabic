@@ -95,7 +95,7 @@ void main() {
 
     // Settings: theme/language pickers are wrap chips, no segmented
     // control anywhere, labels never break mid-word.
-    await tester.pageBack();
+    await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.pageBack();
     await tester.pumpAndSettle(const Duration(seconds: 1));
