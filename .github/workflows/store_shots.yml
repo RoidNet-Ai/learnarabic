@@ -1,0 +1,25 @@
+name: Store screenshots (10 per locale)
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: flutter pub get
+      - name: Generate real app goldens
+        env: {STORE_SHOTS: '1'}
+        run: flutter test test/screenshot_test.dart --update-goldens
+      - run: pip install --quiet pillow arabic-reshaper python-bidi
+      - run: python3 tools/store/make_frames.py
+      - name: Push framed screenshots to branch
+        run: |
+          git config user.name "RoidNet CI"
+          git config user.email "ci@roidnet.com"
+          git checkout -B store-shots-10
+          git add test/screenshots store/frames fastlane/metadata/android
+          git commit -m "Store screenshots: 10 framed per locale from expanded app" || echo "nothing to commit"
+          git push -f origin store-shots-10
