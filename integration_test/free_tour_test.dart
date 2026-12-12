@@ -25,7 +25,7 @@ void main() {
         'themeCode': 'light',
         'localeCode': 'en',
         'onboarded': false,
-        'disclaimerAccepted': true,
+        'disclaimerAccepted': false,
         'firstPaywallShown': true,
         'welcomeShown': true,
       }),
@@ -47,6 +47,10 @@ void main() {
 
     // Finish onboarding -> home with locked lessons visible.
     await tester.tap(find.byType(FilledButton).last);
+    await tester.pumpAndSettle(const Duration(seconds: 2));
+    await tester.scrollUntilVisible(find.text('I understand'), 200,
+        scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('I understand'));
     await tester.pumpAndSettle(const Duration(seconds: 2));
 
     // First (free) lesson opens with phrases and a quiz entry.
