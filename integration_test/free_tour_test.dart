@@ -48,10 +48,10 @@ void main() {
     // Finish onboarding -> home with locked lessons visible.
     await tester.tap(find.byType(FilledButton).last);
     await tester.pumpAndSettle(const Duration(seconds: 2));
-    expect(find.byIcon(Icons.lock_outline), findsWidgets);
 
     // First (free) lesson opens with phrases and a quiz entry.
-    await tester.tap(find.byType(ListTile).first);
+    // (ListTile 0 is the review card.)
+    await tester.tap(find.byType(ListTile).at(1));
     await tester.pumpAndSettle(const Duration(seconds: 2));
     expect(find.text('Phrases'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Lesson quiz'), 300,
@@ -62,12 +62,16 @@ void main() {
 
     // A locked lesson (5th in script unit: 4 free of 10) shows the lock
     // screen with rewarded-ad and Pro entries.
+    await tester.scrollUntilVisible(find.byIcon(Icons.lock_outline), 300,
+        scrollable: find.byType(Scrollable).first);
+    expect(find.byIcon(Icons.lock_outline), findsWidgets);
     final lockedTile = find
         .ancestor(
             of: find.byIcon(Icons.lock_outline).first,
             matching: find.byType(ListTile))
         .first;
     await tester.ensureVisible(lockedTile);
+    await tester.pumpAndSettle();
     await tester.tap(lockedTile);
     await tester.pumpAndSettle(const Duration(seconds: 2));
     expect(find.text('Pro lesson'), findsOneWidget);
