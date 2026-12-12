@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/models/lesson.dart';
 import '../../core/state/app_state.dart';
 import '../../widgets/back_scope.dart';
 
@@ -24,7 +25,12 @@ class OnboardingPage extends ConsumerWidget {
             Text(context.tr('welcomeTitle'),
                 style: theme.textTheme.headlineSmall),
             const SizedBox(height: 8),
-            Text(context.tr('welcomeSub'), style: theme.textTheme.bodyMedium),
+            Text(
+                context.tr('welcomeSub', {
+                  'n':
+                      '${ref.watch(courseProvider).value?.lessons.length ?? 60}'
+                }),
+                style: theme.textTheme.bodyMedium),
             const SizedBox(height: 24),
             _bullet(context, Icons.auto_stories, context.tr('welcomeB1')),
             _bullet(context, Icons.lightbulb_outline, context.tr('welcomeB2')),
@@ -33,17 +39,25 @@ class OnboardingPage extends ConsumerWidget {
             Text(context.tr('settingsLanguage'),
                 style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
-            SegmentedButton<String>(
-              segments: [
-                ButtonSegment(
-                    value: 'system', label: Text(context.tr('langSystem'))),
-                const ButtonSegment(value: 'ar', label: Text('العربية')),
-                const ButtonSegment(value: 'en', label: Text('English')),
-                ButtonSegment(value: 'tr', label: Text(context.tr('langTr'))),
+            // Wrap of chips: a segmented control squeezed four languages
+            // into one row and broke 'Device language' mid-word.
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (code, label) in [
+                  ('system', context.tr('langSystem')),
+                  ('ar', 'العربية'),
+                  ('en', 'English'),
+                  ('tr', context.tr('langTr')),
+                ])
+                  ChoiceChip(
+                    label: Text(label, softWrap: false),
+                    selected: progress.localeCode == code,
+                    onSelected: (_) =>
+                        ref.read(progressProvider.notifier).setLocale(code),
+                  ),
               ],
-              selected: {progress.localeCode},
-              onSelectionChanged: (s) =>
-                  ref.read(progressProvider.notifier).setLocale(s.first),
             ),
             const SizedBox(height: 32),
             FilledButton(

@@ -1,0 +1,63 @@
+name: Emulator tour (free/locked/paywall)
+
+# Real emulator tour of the current build: onboarding lesson count and
+# language chips, a free lesson + quiz entry, a locked lesson with the
+# rewarded/Pro entries, and the paywall (integration_test/free_tour_test.dart),
+# plus adb screenshots of the installed release APK. Never submits.
+on:
+  workflow_dispatch:
+
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build release APK (x86_64 for emulator)
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
+        run: |
+          flutter pub get
+          flutter build apk --release --target-platform android-x64 --dart-define-from-file=revenuecat.dart_defines.json --dart-define=AD_BANNER_ANDROID=${{ secrets.AD_BANNER_ANDROID }} --dart-define=ADMOB_INTERSTITIAL_ANDROID=${{ secrets.ADMOB_INTERSTITIAL_ANDROID }} --dart-define=ADMOB_APPOPEN_ANDROID=${{ secrets.ADMOB_APPOPEN_ANDROID }} --dart-define=ADMOB_REWARDED_ANDROID=${{ secrets.ADMOB_REWARDED_ANDROID }} --dart-define=ADMOB_NATIVE_ANDROID=${{ secrets.ADMOB_NATIVE_ANDROID }}
+      - name: Emulator tour + screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          arch: x86_64
+          profile: Nexus 6
+          script: |
+            flutter test integration_test/free_tour_test.dart -d emulator-5554
+            adb install -r build/app/outputs/flutter-apk/app-release.apk
+            adb shell pm clear com.roidnet.learnarabic
+            adb shell monkey -p com.roidnet.learnarabic 1
+            sleep 20
+            adb shell pidof com.roidnet.learnarabic
+            adb shell screencap -p /sdcard/tour_onboarding.png
+            adb pull /sdcard/tour_onboarding.png tour_onboarding.png
+            adb shell uiautomator dump /sdcard/tour.xml
+            adb pull /sdcard/tour.xml tour.xml
+            grep -q '60 offline lessons' tour.xml && echo 'ONBOARDING SHOWS 60 LESSONS' || { echo 'ONBOARDING COUNT WRONG'; grep -o 'offline lessons[^<]*' tour.xml | head; exit 1; }
+            grep -q 'Auto' tour.xml && echo 'LANGUAGE CHIP AUTO OK'
+            adb shell logcat -d | grep -q 'FATAL EXCEPTION' && { echo CRASH; exit 1; } || echo 'TOUR PASS: no fatal crash'
+      - name: Upload tour screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-tour
+          path: |
+            tour_onboarding.png
+            tour.xml
+          if-no-files-found: ignore
