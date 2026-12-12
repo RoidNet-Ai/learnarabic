@@ -330,10 +330,27 @@ def header_mode(client):
     locs = {loc["attributes"].get("locale"): loc for loc in client.all(
         f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations",
         params={"limit": 50})}
+    existing = {}
+    for im in client.all(f"/v1/appAssetLibraries/{lib_id}/images", params={"limit": 200}):
+        ref = im["attributes"].get("referenceName")
+        if ref:
+            existing[ref] = im["id"]
+    placed = {}
+    for locale in LOCALES:
+        if locale in locs:
+            for p in client.all(
+                    f"/v1/appStoreVersionLocalizations/{locs[locale]['id']}/placements",
+                    params={"limit": 200}):
+                placed.setdefault(locale, set()).add(p["attributes"].get("placementType"))
     for locale in LOCALES:
         path = f"store/ios/header/{locale}.png"
         make_header(locale, path)
-        image_id = upload_image(client, lib_id, path, f"learnarabic header {locale}")
+        if "PRODUCT_PAGE_HEADER_ASSET" in placed.get(locale, set()):
+            print(f"PLACE header {locale} already ACTIVE, skipped")
+            image_id = None
+        else:
+            image_id = existing.get(f"learnarabic header {locale}") or upload_image(
+                client, lib_id, path, f"learnarabic header {locale}")
         if not image_id or locale not in locs:
             continue
         status, body = client.call("POST", "/v1/appAssetLibraryPlacements", {
@@ -349,9 +366,13 @@ def header_mode(client):
         print(json.dumps(body)[:1000])
         spath = f"store/ios/search/{locale}.png"
         make_search(locale, spath)
-        simage = upload_image(client, lib_id, spath, f"learnarabic search {locale}")
+        if "APP_STORE_SEARCH_RESULTS_ASSET" in placed.get(locale, set()):
+            print(f"PLACE search {locale} already ACTIVE, skipped")
+            continue
+        simage = existing.get(f"learnarabic search {locale}") or upload_image(
+            client, lib_id, spath, f"learnarabic search {locale}")
         if simage and locale in locs:
-            for ptype in ("SEARCH_RESULTS_ASSET", "SEARCH_RESULT_ASSET"):
+            for ptype in ("APP_STORE_SEARCH_RESULTS_ASSET",):
                 status, body = client.call("POST", "/v1/appAssetLibraryPlacements", {
                     "data": {"type": "appAssetLibraryPlacements",
                              "attributes": {"placementType": ptype},
