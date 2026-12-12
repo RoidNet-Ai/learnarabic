@@ -19,7 +19,7 @@ class AppConfig {
   static const int freeLessons = 10;
 
   // Numeric App Store id (filled from App Store Connect; empty = unknown).
-  static const String appStoreId = '';
+  static const String appStoreId = '6844227987';
 
   // Links (all external links carry UTM tracking).
   static const String website =
