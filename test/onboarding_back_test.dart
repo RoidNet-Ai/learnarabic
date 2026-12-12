@@ -21,7 +21,7 @@ void main() {
     await t.pumpWidget(
       ProviderScope(
         overrides: [prefsProvider.overrideWithValue(prefs)],
-        child: const SpokenEnglishApp(),
+        child: const LearnArabicApp(),
       ),
     );
     await t.pumpAndSettle();
