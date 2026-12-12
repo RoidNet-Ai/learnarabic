@@ -351,19 +351,20 @@ def header_mode(client):
         else:
             image_id = existing.get(f"learnarabic header {locale}") or upload_image(
                 client, lib_id, path, f"learnarabic header {locale}")
-        if not image_id or locale not in locs:
+        if locale not in locs:
             continue
-        status, body = client.call("POST", "/v1/appAssetLibraryPlacements", {
-            "data": {"type": "appAssetLibraryPlacements",
-                     "attributes": {"placementType": "PRODUCT_PAGE_HEADER_ASSET"},
-                     "relationships": {
-                         "image": {"data": {"type": "appAssetLibraryImages",
-                                            "id": image_id}},
-                         "appStoreVersionLocalization": {
-                             "data": {"type": "appStoreVersionLocalizations",
-                                      "id": locs[locale]["id"]}}}}})
-        print(f"PLACE header {locale} status={status}")
-        print(json.dumps(body)[:1000])
+        if image_id:
+            status, body = client.call("POST", "/v1/appAssetLibraryPlacements", {
+                "data": {"type": "appAssetLibraryPlacements",
+                         "attributes": {"placementType": "PRODUCT_PAGE_HEADER_ASSET"},
+                         "relationships": {
+                             "image": {"data": {"type": "appAssetLibraryImages",
+                                                "id": image_id}},
+                             "appStoreVersionLocalization": {
+                                 "data": {"type": "appStoreVersionLocalizations",
+                                          "id": locs[locale]["id"]}}}}})
+            print(f"PLACE header {locale} status={status}")
+            print(json.dumps(body)[:1000])
         spath = f"store/ios/search/{locale}.png"
         make_search(locale, spath)
         if "APP_STORE_SEARCH_RESULTS_ASSET" in placed.get(locale, set()):
