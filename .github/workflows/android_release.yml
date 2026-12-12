@@ -187,8 +187,9 @@ jobs:
             echo "❌ APK not found: $APK_PATH"
             exit 1
           fi
+          LESSONS=$(python3 -c "import json; print(len(json.load(open('assets/lessons/lessons.json'))['lessons']))")
           python .github/scripts/send_to_telegram.py "$APK_PATH" \
-            "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}"
+            "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }} — 📚 $LESSONS lessons (expanded course)"
 
       # --- Notify on build FAILURE (short message, no logs) ---
       - name: Set up Python (on failure)
