@@ -151,12 +151,22 @@ if not sched.get('id') or not has_price:
             'included': [price]}
         st, d = call('POST', '/v1/appPriceSchedules', body)
         print('APP_PRICE_SCHEDULE_SET', st)
-rs_id = None
+# Free the version from any rejected/unresolved submission first: Apple
+# refuses to add it elsewhere while it sits in that submission.
+for rs in subs:
+    if rs['attributes'].get('state') == 'UNRESOLVED_ISSUES':
+        for it in getall(f"/v1/reviewSubmissions/{rs['id']}/items", **{'limit': 50}):
+            st, _ = call('DELETE', f"/v1/reviewSubmissionItems/{it['id']}")
+            print('DELETE unresolved item', it['id'], st)
+rs_id, best = None, -1
 for rs in subs:
     if rs['attributes'].get('state') == 'READY_FOR_REVIEW':
-        rs_id = rs['id']
-        print('REUSE reviewSubmission', rs_id)
-        break
+        n = len(getall(f"/v1/reviewSubmissions/{rs['id']}/items", **{'limit': 50}))
+        print('DRAFT', rs['id'], 'items', n)
+        if n > best:
+            rs_id, best = rs['id'], n
+if rs_id:
+    print('REUSE reviewSubmission', rs_id, 'items', best)
 if not rs_id:
     st, d = call('POST', '/v1/reviewSubmissions', {'data': {
         'type': 'reviewSubmissions', 'attributes': {'platform': 'IOS'},
