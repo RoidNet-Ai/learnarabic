@@ -3,7 +3,7 @@ key=os.environ['ASC_KEY_P8']; kid=os.environ['ASC_KEY_ID']; iss=os.environ['ASC_
 tok=jwt.encode({'iss':iss,'iat':int(time.time()),'exp':int(time.time())+1200,'aud':'appstoreconnect-v1'},key,algorithm='ES256',headers={'kid':kid,'typ':'JWT'})
 H={'Authorization':f'Bearer {tok}','Content-Type':'application/json'}; B='https://api.appstoreconnect.apple.com'
 def call(m,p,body=None,**kw):
-    r=requests.request(m,B+p,headers=H,json=body,params=kw); print(m,p,r.status_code,r.text[:400] if r.status_code>=300 else ''); return r
+    r=requests.request(m,B+p,headers=H,json=body,params=kw); print(m,p,r.status_code,r.text[:3000] if r.status_code>=300 else ''); return r
 app=call('GET','/v1/apps',**{'filter[bundleId]':'com.roidnet.learnarabic'}).json()['data'][0]
 vers=call('GET',f"/v1/apps/{app['id']}/appStoreVersions",**{'filter[platform]':'IOS','limit':5}).json()['data']
 v=vers[0]; print('version',v['attributes'].get('versionString'),v['attributes'].get('appStoreState'),v['id'])
