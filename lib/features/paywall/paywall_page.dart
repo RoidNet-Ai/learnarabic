@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
+import '../../core/models/lesson.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/l10n/num_format.dart';
 import '../../core/state/app_state.dart';
@@ -331,18 +332,19 @@ class _FrtState extends ConsumerState<FirstResultPaywallTrigger> {
 
 
 /// Free vs Pro, so the user sees exactly what the paid plan changes.
-class _CompareTable extends StatelessWidget {
+class _CompareTable extends ConsumerWidget {
   const _CompareTable();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final freeCount = ref.watch(courseProvider).value?.freeLessonCount ?? 22;
     final rows = <(IconData, String, String, String)>[
       (
         Icons.menu_book_rounded,
         context.tr('pwRowLessons'),
-        context.tr('pwLFree', {'n': '${AppConfig.freeLessons}'}),
+        context.tr('pwLFree', {'n': '$freeCount'}),
         context.tr('pwLPro')
       ),
       (

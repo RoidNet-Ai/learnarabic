@@ -26,7 +26,7 @@ void main() {
         .cast<Map<String, dynamic>>()
         .map(Lesson.fromJson)
         .toList();
-    expect(lessons.length, 31);
+    expect(lessons.length, 60);
 
     var withTr = 0;
     for (final l in lessons) {
@@ -57,7 +57,7 @@ void main() {
     }
     // Most option lists are English words and need a Turkish list; a few are
     // Arabic script or Latin transliteration that read the same in Turkish.
-    expect(withTr, greaterThanOrEqualTo(60));
+    expect(withTr, greaterThanOrEqualTo(400));
 
     // Arabic and English keep exactly the behaviour they had before the
     // Turkish fields existed: Arabic title and prompt, English gloss.

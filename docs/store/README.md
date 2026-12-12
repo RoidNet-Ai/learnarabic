@@ -1,6 +1,6 @@
 # Store readiness — Learn Arabic (com.roidnet.learnarabic)
 
-Version in repo: 1.0.2+15. Locales: en-US, ar (Play) / ar-SA (Apple), tr-TR (Play) / tr (Apple).
+Version in repo: 1.1.0+19. Locales: en-US, ar (Play) / ar-SA (Apple), tr-TR (Play) / tr (Apple).
 Category: Education. Tags: arabic, language learning, alphabet, grammar, phrases, offline, quiz, beginners.
 
 ## Products (must match code, Play, Apple, RevenueCat exactly)
@@ -15,7 +15,7 @@ Entitlement: `pro`. Offerings: `default` (current), `welcome`. US Play prices: 6
 Code: lib/core/billing/billing.dart (BillingConfig), paywall matches by product-id contains.
 
 ## Monetization rule
-Free = 35% capped at 100 questions, whichever first. Here 11 of 31 lessons free (35% rounded) with 33 quiz questions; then paywall, or one rewarded ad opens one lesson for the day. Ads: banner, native, interstitial, app open, rewarded (AdMob, UMP consent first; Pro removes ads).
+Free = 35% of every unit, capped at 100 open questions per unit, whichever first. Here script 4/10, basics 4/10, grammar 5/15, daily 5/15, dialect 4/10 = 22 of 60 lessons free with 176 quiz questions; then paywall, or one rewarded ad opens one lesson for the day (max 3/day, last lesson never). Content: 720 items, 648 unique Arabic items, 480 quiz questions, 240 dialogue lines. Ads: banner, native, interstitial, app open, rewarded (AdMob, UMP consent first; Pro removes ads).
 
 ## Assets
 Play: fastlane/metadata/android/{en-US,ar,tr-TR} title/short/full/changelog, featureGraphic 1024x500, 8 phone screenshots 1080x1920, icon 512x512.

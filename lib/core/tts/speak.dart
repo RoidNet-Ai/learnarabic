@@ -23,9 +23,19 @@ class ArabicTts {
     if (_ready || _isTest) return;
     _ready = true;
     try {
-      await _tts.setLanguage('ar-SA');
-      await _tts.setSpeechRate(0.42);
-      _available = true;
+      // Prefer a Saudi voice, then any installed Arabic voice. setLanguage
+      // alone does not prove a voice exists, so availability is checked
+      // explicitly; without one, speak() returns false and the UI tells the
+      // user instead of staying silent.
+      for (final lang in ['ar-SA', 'ar-EG', 'ar']) {
+        final ok = await _tts.isLanguageAvailable(lang);
+        if (ok == true) {
+          await _tts.setLanguage(lang);
+          _available = true;
+          break;
+        }
+      }
+      if (_available) await _tts.setSpeechRate(0.42);
     } catch (_) {
       _available = false;
     }

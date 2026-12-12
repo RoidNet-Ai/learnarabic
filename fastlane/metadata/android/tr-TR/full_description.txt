@@ -1,16 +1,17 @@
-Arapçayı sıfırdan, ders ders öğrenin. Arapça Öğren: Sıfırdan Başla, yeni başlayanlar için internetsiz bir Arapça kursudur; Arap alfabesinden günlük konuşmaya 31 kısa dersle ilerlersiniz, her derste kalıplar, gramer notları ve bir test bulunur.
+Arapçayı sıfırdan, ders ders öğrenin. Arapça Öğren: Sıfırdan Başla, yeni başlayanlar için internetsiz bir Arapça kursudur; Arap alfabesi ve harf yazımından günlük konuşmaya 60 dersle ilerlersiniz. Her derste 720 kalıp arasından 12 kalıp, kısa bir diyalog, çeşitli alıştırmalar, bir gramer notu ve 8 soruluk bir test bulunur (toplam 480 soru).
 
-Arap harfleriyle başlayın: alfabeyi okuyup yazın, sonra ilk kelimelerinizi ve cümlelerinizi kurun. Selamlaşma, tanışma, sayılar, aile, yemek, seyahat ve günlük hayat kalıplarını, dinleyebileceğiniz telaffuz ve okunuşla öğrenin. Gramer her seferinde tek konu, basit kelimelerle anlatılır; Arapça grameri sonunda kolay gelir.
+Arap harfleriyle başlayın: alfabeyi okuyup yazın, sonra ilk kelime ve cümlelerinizi kurun. Selamlaşma, tanışma, 100'e kadar sayılar, günler ve aylar, renkler, hava durumu, aile, yemek, restoran, otel, ulaşım, pazar, sağlık, giyim, ev, iş ve acil durum ifadelerini açık okunuşlarıyla ve dinleyebileceğiniz telaffuzla öğrenin. Gramer, birçok fiille, her seferinde tek konu olarak basit sözlerle anlatılır; lehçe bölümü Mısır, Körfez ve Şam konuşmasını tanıtır.
 
-Her derste şunlar var:
-- Okunuş ve çevirisiyle Arapça kalıplar
-- Örneklerle kısa gramer anlatımı
-- Öğrendiklerinizi ölçen bir test
-- Telaffuz için dinle ve tekrarla sesi
-- Kaydedilen kelimeler ve aralıklı tekrar
+Her derste:
+- Okunuşu ve çevirisiyle 12 Arapça kalıp
+- Satır satır dinleyebileceğiniz kısa bir diyalog
+- Alıştırmalar: eşleştirme, boşluk doldurma, kelime sıralama, dinleme ve yazma
+- Örneklerle kısa bir gramer açıklaması
+- Öğrendiklerinizi ölçen 8 soruluk test
+- Kaydedilen dersler ve aralıklı tekrar
 
-Arayüz İngilizce, Arapça ve Türkçe kullanılabilir; kursun tamamı internetsiz çalışır, Arapçayı her yerde öğrenebilirsiniz.
+Arayüz ve ders metinleri İngilizce, Arapça ve Türkçedir; kursun tamamı internetsiz çalışır.
 
-11 ders ücretsizdir (her ünitenin ilk bölümü). Pro, 31 dersin tümünü açar ve reklamları kaldırır; aylık, yıllık ve ömür boyu seçenekleri vardır. Abonelikler, Google Play hesap ayarlarından iptal edilmedikçe otomatik yenilenir. Kilitli bir dersi ödüllü reklam izleyerek de açabilirsiniz.
+22 ders ücretsizdir (her ünitenin ilk bölümü, 176 soru). Pro, 60 dersin tümünü açar ve reklamları kaldırır; aylık, yıllık ve ömür boyu seçenekleri vardır. Abonelikler, mağaza hesap ayarlarından iptal edilmedikçe otomatik yenilenir. Kilitli bir dersi ödüllü reklam izleyerek de açabilirsiniz.
 
-Arapçayı seyahat, iş, eğitim veya aile için öğrenmek istiyorsanız bugün harflerle başlayın ve bu hafta ilk Arapça cümlelerinizi konuşun.
+Arapçayı seyahat, iş, eğitim ya da aile için öğrenmek isteyin; bugün alfabeyle başlayın ve bu hafta ilk Arapça cümlelerinizi konuşun.

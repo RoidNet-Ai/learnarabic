@@ -1,7 +1,7 @@
 name: learnarabic
-description: "Arabic course for English speakers: 31 offline lessons from the alphabet to everyday phrases, with grammar and quizzes."
+description: "Arabic course: 60 offline lessons from the alphabet to everyday conversation, with dialogues, practice, grammar and quizzes in English, Arabic and Turkish."
 publish_to: 'none'
-version: 1.0.3+18
+version: 1.1.0+19
 
 environment:
   sdk: ^3.14.0
