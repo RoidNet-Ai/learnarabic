@@ -91,13 +91,13 @@ for iap in getall(f'/v1/apps/{app}/inAppPurchasesV2'):
     print('IAP', pid, iap['attributes'].get('state'))
     for iv in getall(f"/v2/inAppPurchases/{iap['id']}/versions"):
         print(' IAPVERSION', iv['id'], iv['attributes'])
-        if iv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
+        if iv['attributes'].get('state') not in ('APPROVED', 'REJECTED'):
             items.append(('inAppPurchaseVersion', 'inAppPurchaseVersions',
                           iv['id'], pid))
 for g in getall(f'/v1/apps/{app}/subscriptionGroups'):
     for gv in getall(f"/v1/subscriptionGroups/{g['id']}/versions"):
         print('GROUPVERSION', gv['id'], gv['attributes'])
-        if gv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
+        if gv['attributes'].get('state') not in ('APPROVED', 'REJECTED'):
             items.append(('subscriptionGroupVersion',
                           'subscriptionGroupVersions', gv['id'], 'group'))
     for sub in getall(f"/v1/subscriptionGroups/{g['id']}/subscriptions"):
@@ -105,7 +105,7 @@ for g in getall(f'/v1/apps/{app}/subscriptionGroups'):
         print('SUB', pid, sub['attributes'].get('state'))
         for sv in getall(f"/v1/subscriptions/{sub['id']}/versions"):
             print(' SUBVERSION', sv['id'], sv['attributes'])
-            if sv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
+            if sv['attributes'].get('state') not in ('APPROVED', 'REJECTED'):
                 items.append(('subscriptionVersion', 'subscriptionVersions',
                               sv['id'], pid))
 print('ITEMS', [(i[0], i[3]) for i in items])
@@ -151,22 +151,33 @@ if not sched.get('id') or not has_price:
             'included': [price]}
         st, d = call('POST', '/v1/appPriceSchedules', body)
         print('APP_PRICE_SCHEDULE_SET', st)
-# Free the version from any rejected/unresolved submission first: Apple
-# refuses to add it elsewhere while it sits in that submission.
-for rs in subs:
-    if rs['attributes'].get('state') == 'UNRESOLVED_ISSUES':
-        for it in getall(f"/v1/reviewSubmissions/{rs['id']}/items", **{'limit': 50}):
-            st, _ = call('DELETE', f"/v1/reviewSubmissionItems/{it['id']}")
-            print('DELETE unresolved item', it['id'], st)
-rs_id, best = None, -1
-for rs in subs:
-    if rs['attributes'].get('state') == 'READY_FOR_REVIEW':
-        n = len(getall(f"/v1/reviewSubmissions/{rs['id']}/items", **{'limit': 50}))
-        print('DRAFT', rs['id'], 'items', n)
-        if n > best:
-            rs_id, best = rs['id'], n
-if rs_id:
-    print('REUSE reviewSubmission', rs_id, 'items', best)
+# A rejected version stays inside its UNRESOLVED_ISSUES submission and cannot
+# be added elsewhere (409 ITEM_PART_OF_ANOTHER_SUBMISSION, and its item cannot
+# be deleted: "Item was already submitted"). Correct flow: move the product
+# items out of any draft into that same submission and resubmit it.
+unresolved = [rs for rs in subs
+              if rs['attributes'].get('state') == 'UNRESOLVED_ISSUES']
+rs_id = None
+if unresolved:
+    rs_id = unresolved[0]['id']
+    print('RESUBMIT unresolved submission', rs_id)
+    for rs in subs:
+        if rs['attributes'].get('state') == 'READY_FOR_REVIEW':
+            for it in getall(f"/v1/reviewSubmissions/{rs['id']}/items",
+                             **{'limit': 50}):
+                st, _ = call('DELETE', f"/v1/reviewSubmissionItems/{it['id']}")
+                print('DELETE draft item', rs['id'], it['id'], st)
+else:
+    best = -1
+    for rs in subs:
+        if rs['attributes'].get('state') == 'READY_FOR_REVIEW':
+            n = len(getall(f"/v1/reviewSubmissions/{rs['id']}/items",
+                           **{'limit': 50}))
+            print('DRAFT', rs['id'], 'items', n)
+            if n > best:
+                rs_id, best = rs['id'], n
+    if rs_id:
+        print('REUSE reviewSubmission', rs_id, 'items', best)
 if not rs_id:
     st, d = call('POST', '/v1/reviewSubmissions', {'data': {
         'type': 'reviewSubmissions', 'attributes': {'platform': 'IOS'},
