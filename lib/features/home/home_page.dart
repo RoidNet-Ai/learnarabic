@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/ads/banner_ad_bar.dart';
 import '../../core/ads/fullscreen_ads.dart';
 import '../../core/billing/billing.dart';
-import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/lesson_ad_unlock.dart';
 import '../../core/models/lesson.dart';
@@ -125,7 +124,7 @@ class _LessonTileState extends ConsumerState<_LessonTile> {
   Widget build(BuildContext context) {
     final progress = ref.watch(progressProvider);
     final billing = ref.watch(billingProvider);
-    final free = lesson.index < AppConfig.freeLessons;
+    final free = lesson.free;
     final locked = billing.gating && !free && !_adUnlocked.contains(lesson.id);
     final done = progress.doneIds.contains(lesson.id);
     final best = progress.quizBest[lesson.id];

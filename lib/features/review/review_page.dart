@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/lesson_ad_unlock.dart';
 import '../../core/models/lesson.dart';
 import '../../core/review/leitner.dart';
 import '../../core/review/review_store.dart';
@@ -18,6 +20,23 @@ class ReviewPage extends ConsumerStatefulWidget {
 
 class _ReviewPageState extends ConsumerState<ReviewPage> {
   List<String>? _session; // question ids in this session
+  Set<String> _adUnlocked = {};
+
+  @override
+  void initState() {
+    super.initState();
+    LessonAdUnlock.unlocked().then((ids) {
+      if (mounted) setState(() => _adUnlocked = ids);
+    });
+  }
+
+  /// Paid lessons' questions stay out of review while gating applies, so
+  /// review cannot leak content the lesson screen locks. When billing is
+  /// not gating (Pro, or RevenueCat failed to configure) all are open.
+  bool _visible(Lesson lesson) =>
+      !ref.read(billingProvider).gating ||
+      lesson.free ||
+      _adUnlocked.contains(lesson.id);
   int _i = 0;
   int? _picked;
   int _right = 0;
@@ -56,8 +75,8 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
   }
 
   Widget _overview(BuildContext context, List<Lesson> lessons, prefs, String lang) {
-    final due = Leitner.dueIds(prefs).where((i) => _find(lessons, i) != null).toList();
-    final all = Leitner.load(prefs).keys.where((i) => _find(lessons, i) != null).toList();
+    final due = Leitner.dueIds(prefs).where((i) { final f = _find(lessons, i); return f != null && _visible(f.$1); }).toList();
+    final all = Leitner.load(prefs).keys.where((i) { final f = _find(lessons, i); return f != null && _visible(f.$1); }).toList();
     final total = ReviewStore.total(prefs);
     final right = ReviewStore.correct(prefs);
     return ListView(padding: const EdgeInsets.all(16), children: [

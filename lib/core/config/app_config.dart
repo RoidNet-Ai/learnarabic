@@ -11,12 +11,31 @@ class AppConfig {
   static const String developerName = 'RoidNet';
 
   // Monetization: AdMob ads + RevenueCat Pro.
-  // RoidNet free-content rule: 35% free, capped at 100 questions, whichever
-  // limit comes first; then the paywall, or one rewarded ad opens one lesson.
-  // Here: 11 of 31 lessons free (35% rounded: (31*35+50)~/100, the dgsprep
-  // freeCountFor formula) holding 33 quiz questions (within the 100 cap).
+  // RoidNet free-content rule (per section, Muhammad 2026-12-12): in every
+  // unit, 35% of the lessons are free, capped at 100 open questions per
+  // unit, whichever limit comes first; then the paywall, or one rewarded
+  // ad opens one lesson. Units here: script 3/8, basics 2/6, grammar 4/10,
+  // daily 1/4, dialect 1/3 free lessons = 11 of 31 (33 of 93 questions).
   // Pro: all lessons, no ads.
   static const bool adsEnabled = true;
+  static const int freePercent = 35;
+  static const int freeQuestionCapPerUnit = 100;
+
+  /// Free lessons in a unit of [unitLessons] lessons with
+  /// [questionsPerLesson] quiz questions each (dgsprep rounding formula,
+  /// then the per-unit question cap).
+  static int freeCountFor(int unitLessons, int questionsPerLesson) {
+    if (unitLessons <= 0) return 0;
+    var free = (unitLessons * freePercent + 50) ~/ 100;
+    if (free < 1) free = 1;
+    if (questionsPerLesson > 0) {
+      final cap = freeQuestionCapPerUnit ~/ questionsPerLesson;
+      if (free > cap) free = cap;
+    }
+    return free > unitLessons ? unitLessons : free;
+  }
+
+  /// Total free lessons across the current course, for paywall copy.
   static const int freeLessons = 11;
 
   // Numeric App Store id (filled from App Store Connect; empty = unknown).
