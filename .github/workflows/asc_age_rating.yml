@@ -1,0 +1,34 @@
+name: ASC age rating (inspect/apply)
+
+# Reads or sets the App Store age rating declaration through the ASC API
+# (tools/ios/asc_age_rating.py). Never submits for review.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: inspect or apply
+        type: choice
+        options: [inspect, apply]
+        default: inspect
+
+permissions:
+  contents: read
+
+jobs:
+  age-rating:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BUNDLE_ID: com.roidnet.learnarabic
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyjwt cryptography requests
+      - name: Age rating declaration
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 tools/ios/asc_age_rating.py ${{ inputs.mode }}
