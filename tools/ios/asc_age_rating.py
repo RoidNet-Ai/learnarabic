@@ -95,6 +95,12 @@ def main():
     print(json.dumps(decl['attributes'], indent=2, sort_keys=True))
     if mode != 'apply':
         return 0
+    # Lesson content is original; declare no third-party content if unset.
+    if not apps[0]['attributes'].get('contentRightsDeclaration'):
+        client.call('PATCH', '/v1/apps/%s' % app,
+                    {'data': {'type': 'apps', 'id': app, 'attributes': {
+                        'contentRightsDeclaration': 'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}})
+        print('contentRightsDeclaration set to DOES_NOT_USE_THIRD_PARTY_CONTENT')
     attrs = dict(BOOLEANS)
     attrs.update({name: 'NONE' for name in FREQUENCIES})
     body = client.call('PATCH', '/v1/ageRatingDeclarations/%s' % decl['id'],
