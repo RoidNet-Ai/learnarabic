@@ -80,5 +80,18 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 2));
     expect(find.text('Unlock all 60 lessons'), findsOneWidget);
     expect(find.text('22 free lessons'), findsOneWidget);
+
+    // Settings: theme/language pickers are wrap chips, no segmented
+    // control anywhere, labels never break mid-word.
+    await tester.pageBack();
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.pageBack();
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.byIcon(Icons.settings_outlined).last);
+    await tester.pumpAndSettle(const Duration(seconds: 2));
+    expect(find.byType(SegmentedButton<String>), findsNothing);
+    expect(find.text('System'), findsOneWidget);
+    expect(find.text('Light'), findsOneWidget);
+    expect(find.text('Dark'), findsOneWidget);
   });
 }

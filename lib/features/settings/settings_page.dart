@@ -40,22 +40,29 @@ class SettingsPage extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.brightness_6_outlined),
                   title: Text(context.tr('settingsTheme')),
-                  subtitle: SegmentedButton<String>(
-                    segments: [
-                      ButtonSegment(
-                          value: 'system',
-                          label: Text(context.tr('themeSystem'))),
-                      ButtonSegment(
-                          value: 'light',
-                          label: Text(context.tr('themeLight'))),
-                      ButtonSegment(
-                          value: 'dark',
-                          label: Text(context.tr('themeDark'))),
+                  // Wrap of chips: the segmented control broke 'System'
+                  // mid-word (Syste/m) on narrow screens.
+                  subtitle: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final (code, label, icon) in [
+                        ('system', context.tr('themeSystem'),
+                            Icons.brightness_auto_outlined),
+                        ('light', context.tr('themeLight'),
+                            Icons.light_mode_outlined),
+                        ('dark', context.tr('themeDark'),
+                            Icons.dark_mode_outlined),
+                      ])
+                        ChoiceChip(
+                          avatar: Icon(icon, size: 18),
+                          label: Text(label, softWrap: false),
+                          selected: progress.themeCode == code,
+                          onSelected: (_) => ref
+                              .read(progressProvider.notifier)
+                              .setTheme(code),
+                        ),
                     ],
-                    selected: {progress.themeCode},
-                    onSelectionChanged: (s) => ref
-                        .read(progressProvider.notifier)
-                        .setTheme(s.first),
                   ),
                 ),
                 ListTile(
