@@ -17,7 +17,7 @@ void main() {
     addTearDown(t.view.reset);
     await t.pumpWidget(UncontrolledProviderScope(
       container: container,
-      child: const SpokenEnglishApp(),
+      child: const LearnArabicApp(),
     ));
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));

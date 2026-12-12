@@ -1,8 +1,15 @@
 name: Play images (per-locale)
 on:
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type true to write to live Google Play (listings/images/products)'
+        type: boolean
+        required: true
+        default: false
 jobs:
   images:
+    if: ${{ inputs.confirm == true }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

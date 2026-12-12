@@ -46,7 +46,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const SpokenEnglishApp(),
+        child: const LearnArabicApp(),
       ),
     );
     await tester.pump(const Duration(milliseconds: 300));

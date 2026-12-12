@@ -93,8 +93,16 @@ class SettingsPage extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.share_outlined),
                   title: Text(context.tr('settingsShare')),
-                  onTap: () => SharePlus.instance
-                      .share(ShareParams(text: AppConfig.playStoreUrl)),
+                  onTap: () {
+                    // iPad needs an anchor rect or the share sheet crashes.
+                    final box = context.findRenderObject() as RenderBox?;
+                    final origin = box == null
+                        ? null
+                        : box.localToGlobal(Offset.zero) & box.size;
+                    SharePlus.instance.share(ShareParams(
+                        text: AppConfig.playStoreUrl,
+                        sharePositionOrigin: origin));
+                  },
                 ),
                 ListTile(
                   leading: const Icon(Icons.star_outline),
@@ -106,7 +114,7 @@ class SettingsPage extends ConsumerWidget {
                         await r.requestReview();
                       } else {
                         await r.openStoreListing(
-                            appStoreId: '', microsoftStoreId: '');
+                            appStoreId: AppConfig.appStoreId, microsoftStoreId: '');
                       }
                     } catch (_) {
                       // Store not available yet.
