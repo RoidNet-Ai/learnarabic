@@ -151,33 +151,26 @@ if not sched.get('id') or not has_price:
             'included': [price]}
         st, d = call('POST', '/v1/appPriceSchedules', body)
         print('APP_PRICE_SCHEDULE_SET', st)
-# A rejected version stays inside its UNRESOLVED_ISSUES submission and cannot
-# be added elsewhere (409 ITEM_PART_OF_ANOTHER_SUBMISSION, and its item cannot
-# be deleted: "Item was already submitted"). Correct flow: move the product
-# items out of any draft into that same submission and resubmit it.
-unresolved = [rs for rs in subs
-              if rs['attributes'].get('state') == 'UNRESOLVED_ISSUES']
-rs_id = None
-if unresolved:
-    rs_id = unresolved[0]['id']
-    print('RESUBMIT unresolved submission', rs_id)
-    for rs in subs:
-        if rs['attributes'].get('state') == 'READY_FOR_REVIEW':
-            for it in getall(f"/v1/reviewSubmissions/{rs['id']}/items",
-                             **{'limit': 50}):
-                st, _ = call('DELETE', f"/v1/reviewSubmissionItems/{it['id']}")
-                print('DELETE draft item', rs['id'], it['id'], st)
-else:
-    best = -1
-    for rs in subs:
-        if rs['attributes'].get('state') == 'READY_FOR_REVIEW':
-            n = len(getall(f"/v1/reviewSubmissions/{rs['id']}/items",
-                           **{'limit': 50}))
-            print('DRAFT', rs['id'], 'items', n)
-            if n > best:
-                rs_id, best = rs['id'], n
-    if rs_id:
-        print('REUSE reviewSubmission', rs_id, 'items', best)
+# A rejected version stays inside its UNRESOLVED_ISSUES submission: it cannot
+# be added elsewhere, its item cannot be deleted, and that submission accepts
+# no new items. Cancel it to free the version, then submit one combined draft
+# (version + all product versions).
+for rs in subs:
+    if rs['attributes'].get('state') == 'UNRESOLVED_ISSUES':
+        st, _ = call('PATCH', f"/v1/reviewSubmissions/{rs['id']}", {'data': {
+            'type': 'reviewSubmissions', 'id': rs['id'],
+            'attributes': {'canceled': True}}})
+        print('CANCEL unresolved submission', rs['id'], st)
+rs_id, best = None, -1
+for rs in subs:
+    if rs['attributes'].get('state') == 'READY_FOR_REVIEW':
+        n = len(getall(f"/v1/reviewSubmissions/{rs['id']}/items",
+                       **{'limit': 50}))
+        print('DRAFT', rs['id'], 'items', n)
+        if n > best:
+            rs_id, best = rs['id'], n
+if rs_id:
+    print('REUSE reviewSubmission', rs_id, 'items', best)
 if not rs_id:
     st, d = call('POST', '/v1/reviewSubmissions', {'data': {
         'type': 'reviewSubmissions', 'attributes': {'platform': 'IOS'},
