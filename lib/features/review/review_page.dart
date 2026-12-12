@@ -32,7 +32,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
 
   /// Paid lessons' questions stay out of review while gating applies, so
   /// review cannot leak content the lesson screen locks. When billing is
-  /// not gating (Pro, or RevenueCat failed to configure) all are open.
+  /// not gating (Pro) all are open; a failed RevenueCat init still gates.
   bool _visible(Lesson lesson) =>
       !ref.read(billingProvider).gating ||
       lesson.free ||

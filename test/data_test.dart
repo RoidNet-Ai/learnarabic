@@ -14,7 +14,7 @@ void main() {
         .map((u) => u.id)
         .toSet();
     final items = (j['lessons'] as List).cast<Map<String, dynamic>>();
-    expect(items.length, 31);
+    expect(items.length, 60);
     final ids = <String>{};
     final titles = <String>{};
     for (final m in items) {
@@ -22,14 +22,15 @@ void main() {
       expect(ids.add(l.id), isTrue, reason: 'duplicate id ${l.id}');
       expect(titles.add(l.titleEn), isTrue, reason: 'duplicate title ${l.id}');
       expect(unitIds.contains(l.unit), isTrue, reason: l.id);
-      expect(l.phrases.length, 5, reason: l.id);
+      expect(l.phrases.length, 12, reason: l.id);
       for (final p in l.phrases) {
         expect(p.tr, isNotEmpty);
         expect(p.en, isNotEmpty);
         expect(p.ar, isNotEmpty);
       }
       expect(l.grammar.explain.length, greaterThan(30), reason: l.id);
-      expect(l.quiz.length, 3, reason: l.id);
+      expect(l.quiz.length, 8, reason: l.id);
+      expect(l.dialogue.length, 4, reason: l.id);
       for (final q in l.quiz) {
         expect(q.choices.length, 3, reason: '${l.id}/${q.q}');
         expect(q.choices.toSet().length, 3, reason: '${l.id}/${q.q}');

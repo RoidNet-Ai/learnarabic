@@ -9,6 +9,8 @@ import '../state/app_state.dart';
 /// `--dart-define=RC_ANDROID_KEY=goog_xxx --dart-define=RC_IOS_KEY=appl_xxx`.
 /// Without a key for the current platform billing stays off: nothing is
 /// gated and no paywall is shown, so a build without keys never locks users.
+/// With a key, gating applies from the first frame and survives a failed
+/// RevenueCat initialization (see BillingState.gating).
 /// A screenshot capture build opens the whole app, so the store images show the
 /// real lessons, question banks and answered states instead of rows with a lock
 /// on them. Only the capture workflow passes this define; a release build never
@@ -59,8 +61,13 @@ class BillingState {
   final bool loading;
   final String? error;
 
-  /// True when free-tier limits and paywalls apply.
-  bool get gating => !captureUnlocked && configured && !pro;
+  /// True when free-tier limits and paywalls apply. A release build carries
+  /// a RevenueCat key, so gating holds even if RevenueCat initialization
+  /// fails or has not finished: free lessons stay open and paid lessons stay
+  /// locked instead of the whole course unlocking. A build with no key at
+  /// all (local/dev) never gates.
+  bool get gating =>
+      !captureUnlocked && BillingConfig.apiKey.isNotEmpty && !pro;
 
   BillingState copyWith({
     bool? configured,

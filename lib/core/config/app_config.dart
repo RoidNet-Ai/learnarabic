@@ -14,8 +14,8 @@ class AppConfig {
   // RoidNet free-content rule (per section, Muhammad 2026-12-12): in every
   // unit, 35% of the lessons are free, capped at 100 open questions per
   // unit, whichever limit comes first; then the paywall, or one rewarded
-  // ad opens one lesson. Units here: script 3/8, basics 2/6, grammar 4/10,
-  // daily 1/4, dialect 1/3 free lessons = 11 of 31 (33 of 93 questions).
+  // ad opens one lesson. Units here: script 4/10, basics 4/10, grammar 5/15,
+  // daily 5/15, dialect 4/10 free lessons = 22 of 60 (176 of 480 questions).
   // Pro: all lessons, no ads.
   static const bool adsEnabled = true;
   static const int freePercent = 35;
@@ -36,7 +36,7 @@ class AppConfig {
   }
 
   /// Total free lessons across the current course, for paywall copy.
-  static const int freeLessons = 11;
+  static const int freeLessons = 22;
 
   // Numeric App Store id (filled from App Store Connect; empty = unknown).
   static const String appStoreId = '6844227987';

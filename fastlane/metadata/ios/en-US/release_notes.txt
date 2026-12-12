@@ -1,3 +1,3 @@
-Version 1.0.2
-- Store listing and privacy updates
-- Bug fixes and polish
+Version 1.1.0
+- Course doubled to 60 lessons with dialogues and varied practice
+- Content corrections and clearer explanations

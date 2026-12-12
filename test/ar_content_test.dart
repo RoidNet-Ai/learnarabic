@@ -26,7 +26,7 @@ void main() {
   });
 
   test('every grammar note title is Arabic', () {
-    expect(lessons.length, 31);
+    expect(lessons.length, 60);
     var withAr = 0;
     for (final l in lessons) {
       expect(l.grammar.pointAr, isNotEmpty,

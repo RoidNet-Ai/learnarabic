@@ -12,6 +12,7 @@ import '../../core/review/review_store.dart';
 import '../../core/state/app_state.dart';
 import '../../core/ads/fullscreen_ads.dart';
 import '../paywall/paywall_page.dart';
+import 'practice.dart';
 
 class LessonPage extends ConsumerStatefulWidget {
   const LessonPage({super.key, required this.lesson});
@@ -106,7 +107,13 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 8),
-                    Text(context.tr('lockedBody'), textAlign: TextAlign.center),
+                    Text(
+                      context.tr('lockedBody', {
+                        'free': '${all.where((l) => l.free).length}',
+                        'total': '${all.length}',
+                      }),
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: 16),
                     FilledButton(
                       onPressed: () => context.push(
@@ -134,6 +141,11 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                   ],
                 ),
               ),
+            )
+          : _qi == -2
+          ? PracticeView(
+              lesson: lesson,
+              onDone: () => setState(() => _qi = -1),
             )
           : _qi == -1
           ? _lessonBody(context, all)
@@ -200,6 +212,61 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               ),
             ),
           ),
+        if (lesson.dialogue.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(context.tr('dialogueTitle'),
+              style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (final d in lesson.dialogue)
+            Card(
+              margin: const EdgeInsets.symmetric(vertical: 5),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CircleAvatar(
+                          radius: 14,
+                          child: Text(d.speaker,
+                              style: const TextStyle(fontSize: 12)),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            d.ar,
+                            textDirection: TextDirection.rtl,
+                            textAlign: TextAlign.right,
+                            style: theme.textTheme.titleMedium
+                                ?.copyWith(height: 1.8),
+                          ),
+                        ),
+                        SpeakPhraseButton(text: d.ar),
+                      ],
+                    ),
+                    Text(
+                      d.tr,
+                      textDirection: TextDirection.ltr,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.secondary,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      d.gloss(code),
+                      textDirection: code == 'ar'
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
         const SizedBox(height: 8),
         Card(
           color: theme.colorScheme.secondaryContainer,
@@ -228,6 +295,12 @@ class _LessonPageState extends ConsumerState<LessonPage> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            OutlinedButton.icon(
+              icon: const Icon(Icons.fitness_center_outlined),
+              label: Text(context.tr('practiceStart')),
+              onPressed: () => setState(() => _qi = -2),
+            ),
+            const SizedBox(height: 8),
             FilledButton.icon(
               icon: const Icon(Icons.quiz_outlined),
               label: Text(context.tr('quizStart')),

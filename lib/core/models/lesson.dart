@@ -141,6 +141,40 @@ class LessonQuiz {
   }
 }
 
+/// One line of a lesson's short dialogue.
+class DialogueLine {
+  const DialogueLine({
+    required this.speaker,
+    required this.ar,
+    required this.tr,
+    required this.en,
+    this.glossTr = '',
+    this.glossAr = '',
+  });
+
+  factory DialogueLine.fromJson(Map<String, dynamic> j) => DialogueLine(
+        speaker: (j['speaker'] as String?) ?? 'A',
+        ar: j['ar'] as String,
+        tr: j['tr'] as String,
+        en: j['en'] as String,
+        glossTr: (j['gloss_tr'] as String?) ?? '',
+        glossAr: (j['gloss_ar'] as String?) ?? '',
+      );
+
+  final String speaker;
+  final String ar;
+  final String tr;
+  final String en;
+  final String glossTr;
+  final String glossAr;
+
+  String gloss(String code) {
+    if (code == 'ar' && glossAr.isNotEmpty) return glossAr;
+    if (code == 'tr' && glossTr.isNotEmpty) return glossTr;
+    return en;
+  }
+}
+
 class Lesson {
   Lesson({
     required this.id,
@@ -151,6 +185,7 @@ class Lesson {
     required this.phrases,
     required this.grammar,
     required this.quiz,
+    this.dialogue = const [],
   });
 
   factory Lesson.fromJson(Map<String, dynamic> j) => Lesson(
@@ -168,6 +203,10 @@ class Lesson {
             .cast<Map<String, dynamic>>()
             .map(LessonQuiz.fromJson)
             .toList(),
+        dialogue: ((j['dialogue'] as List?) ?? const [])
+            .cast<Map<String, dynamic>>()
+            .map(DialogueLine.fromJson)
+            .toList(),
       );
 
   final String id;
@@ -178,6 +217,7 @@ class Lesson {
   final List<Phrase> phrases;
   final GrammarNote grammar;
   final List<LessonQuiz> quiz;
+  final List<DialogueLine> dialogue;
 
   String title(String code) => _pick(code, titleEn, titleAr, titleTr);
 
@@ -236,6 +276,11 @@ class Course {
 
   List<Lesson> lessonsOf(String unitId) =>
       lessons.where((l) => l.unit == unitId).toList();
+
+  int get freeLessonCount => lessons.where((l) => l.free).length;
+
+  int get freeQuestionCount =>
+      lessons.where((l) => l.free).fold(0, (sum, l) => sum + l.quiz.length);
 }
 
 final courseProvider = FutureProvider<Course>((ref) async {
