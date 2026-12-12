@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/billing/billing.dart';
-import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/lesson.dart';
 import '../../core/review/review_store.dart';
@@ -87,7 +86,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
   @override
   Widget build(BuildContext context) {
     final all = ref.watch(courseProvider).value?.lessons ?? const <Lesson>[];
-    final free = lesson.index < AppConfig.freeLessons;
+    final free = lesson.free;
     final billing = ref.watch(billingProvider);
     final locked = billing.gating && !free && !_adUnlocked.contains(lesson.id);
 

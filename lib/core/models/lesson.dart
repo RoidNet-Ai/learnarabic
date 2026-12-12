@@ -5,6 +5,8 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../config/app_config.dart';
+
 String _pick(String code, String en, String ar, [String? tr]) {
   if (code == 'ar') return ar;
   if (code == 'tr' && tr != null && tr.isNotEmpty) return tr;
@@ -181,6 +183,26 @@ class Lesson {
 
   /// Zero-based position in the course, filled after loading.
   int index = 0;
+
+  /// True when this lesson is in its unit's free 35% (per-unit rule),
+  /// filled after loading by [assignFreeFlags].
+  bool free = false;
+}
+
+/// Marks the first 35% of lessons in every unit as free (capped at 100
+/// open questions per unit), so no unit is fully locked.
+void assignFreeFlags(List<Lesson> lessons) {
+  final byUnit = <String, List<Lesson>>{};
+  for (final lesson in lessons) {
+    byUnit.putIfAbsent(lesson.unit, () => []).add(lesson);
+  }
+  for (final unitLessons in byUnit.values) {
+    final perLesson = unitLessons.first.quiz.length;
+    final free = AppConfig.freeCountFor(unitLessons.length, perLesson);
+    for (var i = 0; i < unitLessons.length; i++) {
+      unitLessons[i].free = i < free;
+    }
+  }
 }
 
 class CourseUnit {
@@ -226,6 +248,7 @@ final courseProvider = FutureProvider<Course>((ref) async {
   for (var i = 0; i < lessons.length; i++) {
     lessons[i].index = i;
   }
+  assignFreeFlags(lessons);
   final units = (j['units'] as List)
       .cast<Map<String, dynamic>>()
       .map(CourseUnit.fromJson)
