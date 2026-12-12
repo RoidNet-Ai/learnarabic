@@ -139,6 +139,12 @@ void main() {
       await tester.tap(find.byIcon(Icons.quiz_outlined));
       await tester.pumpAndSettle();
       await shot('07_quiz');
+      await _pumpScreen(tester, LessonPage(lesson: yusuf), prefs);
+      await scroll(1700);
+      await shot('09_practice');
+      await _pumpScreen(tester, const HomePage(), prefs);
+      await scroll(1300);
+      await shot('10_units');
       await _pumpScreen(tester, const SettingsPage(), prefs);
       await shot('08_settings');
     }

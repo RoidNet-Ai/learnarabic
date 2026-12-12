@@ -10,7 +10,7 @@ e=s.post(B+'/edits',json={}); e.raise_for_status(); eid=e.json()['id']
 M='fastlane/metadata/android'
 for d in sorted(os.listdir(M)):
     code='ar' if d=='ar-SA' else d
-    jobs=[('featureGraphic',[f'{M}/{d}/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob(f'{M}/{d}/images/phoneScreenshots/*.png')))]
+    jobs=[('icon',[f'{M}/{d}/images/icon.png']),('featureGraphic',[f'{M}/{d}/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob(f'{M}/{d}/images/phoneScreenshots/*.png'))),('sevenInchScreenshots',sorted(glob.glob(f'{M}/{d}/images/sevenInchScreenshots/*.png'))),('tenInchScreenshots',sorted(glob.glob(f'{M}/{d}/images/tenInchScreenshots/*.png')))]
     for t,files in jobs:
         files=[f for f in files if os.path.exists(f)]
         if not files: print(f'IMAGES {code} {t}: none in repo'); continue
