@@ -62,8 +62,8 @@ final _router = GoRouter(
   ],
 );
 
-class SpokenEnglishApp extends ConsumerWidget {
-  const SpokenEnglishApp({super.key});
+class LearnArabicApp extends ConsumerWidget {
+  const LearnArabicApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

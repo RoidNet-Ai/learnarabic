@@ -10,10 +10,16 @@ class AppConfig {
   static const String storeTitle = 'Learn Arabic from Zero';
   static const String developerName = 'RoidNet';
 
-  // Monetization: AdMob banner + RevenueCat Pro.
-  // Free: first 10 lessons (unit 1). Pro: all lessons.
+  // Monetization: AdMob ads + RevenueCat Pro.
+  // RoidNet free-content rule: 35% free, capped at 100 questions, whichever
+  // limit comes first; then the paywall, or one rewarded ad opens one lesson.
+  // Here: 10 of 31 lessons free (32%, within 35%) holding 30 quiz questions
+  // (within the 100 cap). Pro: all lessons, no ads.
   static const bool adsEnabled = true;
   static const int freeLessons = 10;
+
+  // Numeric App Store id (filled from App Store Connect; empty = unknown).
+  static const String appStoreId = '';
 
   // Links (all external links carry UTM tracking).
   static const String website =
