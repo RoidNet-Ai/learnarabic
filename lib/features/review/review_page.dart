@@ -21,6 +21,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
   int _i = 0;
   int? _picked;
   int _right = 0;
+  final int _seed = DateTime.now().microsecondsSinceEpoch;
 
   (Lesson, int)? _find(List<Lesson> lessons, String id) {
     final k = id.lastIndexOf(':');
@@ -141,13 +142,14 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
     final (l, qi) = f;
     final q = l.quiz[qi];
     final answered = _picked != null;
+    final order = q.shuffledOrder(Object.hash(_seed, l.id, qi));
     return ListView(padding: const EdgeInsets.all(20), children: [
       Text(counterText(_i + 1, s.length),
           style: Theme.of(context).textTheme.bodySmall),
       const SizedBox(height: 8),
       Text(q.prompt(lang), style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 20),
-      for (var i = 0; i < q.choices.length; i++)
+      for (final i in order)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: OutlinedButton(
