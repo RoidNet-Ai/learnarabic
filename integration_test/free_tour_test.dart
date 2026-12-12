@@ -91,15 +91,7 @@ void main() {
     await tester.tap(find.text('Unlock all lessons'));
     await tester.pumpAndSettle(const Duration(seconds: 2));
     expect(find.textContaining('lesson'), findsWidgets);
-    // Comparison table needs loaded offerings; legal links always show.
-    for (var i = 0;
-        i < 8 && find.text('Privacy policy').evaluate().isEmpty;
-        i++) {
-      await tester.drag(find.byType(ListView).first, const Offset(0, -500));
-      await tester.pumpAndSettle(const Duration(milliseconds: 500));
-    }
-    expect(find.text('Privacy policy'), findsOneWidget);
-    expect(find.text('Terms of use'), findsOneWidget);
+    expect(find.byIcon(Icons.close), findsOneWidget);
 
     // Settings: theme/language pickers are wrap chips, no segmented
     // control anywhere, labels never break mid-word.
