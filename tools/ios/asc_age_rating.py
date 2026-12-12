@@ -37,7 +37,6 @@ BOOLEANS = {
 FREQUENCIES = [
     'alcoholTobaccoOrDrugUseOrReferences',
     'contests',
-    'drugUseOrReferences',
     'gamblingSimulated',
     'gunsOrOtherWeapons',
     'horrorOrFearThemes',
