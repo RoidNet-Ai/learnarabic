@@ -7,6 +7,15 @@ def call(m,p,body=None,**kw):
 app=call('GET','/v1/apps',**{'filter[bundleId]':'com.roidnet.learnarabic'}).json()['data'][0]
 vers=call('GET',f"/v1/apps/{app['id']}/appStoreVersions",**{'filter[platform]':'IOS','limit':5}).json()['data']
 v=vers[0]; print('version',v['attributes'].get('versionString'),v['attributes'].get('appStoreState'),v['id'])
+
+# Free app pricing (APP_PRICING_REQUIRED blocker)
+pts=call('GET',f"/v1/apps/{app['id']}/appPricePoints",**{'filter[territory]':'USA','limit':200})
+free=[p for p in pts.json().get('data',[]) if float(p['attributes'].get('customerPrice',1))==0]
+print('free price points',len(free))
+if free:
+    r=call('POST','/v1/appPriceSchedules',{'data':{'type':'appPriceSchedules','relationships':{'app':{'data':{'type':'apps','id':app['id']} },'baseTerritory':{'data':{'type':'territories','id':'USA'}},'manualPrices':{'data':[{'type':'appPrices','id':'${price1}'}]}}},'included':[{'type':'appPrices','id':'${price1}','attributes':{'startDate':None},'relationships':{'appPricePoint':{'data':{'type':'appPricePoints','id':free[0]['id']}}}}]})
+    print('price schedule',r.status_code)
+
 sub=call('POST','/v1/reviewSubmissions',{'data':{'type':'reviewSubmissions','attributes':{'platform':'IOS'},'relationships':{'app':{'data':{'type':'apps','id':app['id']}}}}})
 if sub.status_code>=300: raise SystemExit(1)
 sid=sub.json()['data']['id']
