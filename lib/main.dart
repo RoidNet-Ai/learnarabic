@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,7 +74,15 @@ Future<void> main() async {
       }
     }
 
-    ConsentInformation.instance.requestConsentInfoUpdate(
+    // ATT first (iOS): ask after the app is active, before the ads SDK.
+    Future<void> requestAttThenConsent() async {
+      try {
+        await Future<void>.delayed(const Duration(milliseconds: 1200));
+        await AppTrackingTransparency.requestTrackingAuthorization();
+      } catch (_) {
+        // ATT unavailable (Android / older iOS): ads proceed untracked.
+      }
+      ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
       () async {
         await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
@@ -84,7 +93,10 @@ Future<void> main() async {
         // published yet) must not silently kill ads: start when allowed.
         startAdsWhenAllowed();
       },
-    );
+      );
+    }
+
+    requestAttThenConsent();
   }
 
   WidgetsBinding.instance.addObserver(_AdLifecycle());

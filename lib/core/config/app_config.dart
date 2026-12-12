@@ -13,10 +13,11 @@ class AppConfig {
   // Monetization: AdMob ads + RevenueCat Pro.
   // RoidNet free-content rule: 35% free, capped at 100 questions, whichever
   // limit comes first; then the paywall, or one rewarded ad opens one lesson.
-  // Here: 10 of 31 lessons free (32%, within 35%) holding 30 quiz questions
-  // (within the 100 cap). Pro: all lessons, no ads.
+  // Here: 11 of 31 lessons free (35% rounded: (31*35+50)~/100, the dgsprep
+  // freeCountFor formula) holding 33 quiz questions (within the 100 cap).
+  // Pro: all lessons, no ads.
   static const bool adsEnabled = true;
-  static const int freeLessons = 10;
+  static const int freeLessons = 11;
 
   // Numeric App Store id (filled from App Store Connect; empty = unknown).
   static const String appStoreId = '6844227987';

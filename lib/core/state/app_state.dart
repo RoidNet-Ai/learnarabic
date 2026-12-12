@@ -9,7 +9,7 @@ final prefsProvider = Provider<SharedPreferences>(
 /// Values the settings controls can show. A stored value outside these lists
 /// would leave the language dropdown with no selected label.
 const Set<String> kThemeCodes = {'system', 'light', 'dark'};
-const Set<String> kLocaleCodes = {'system', 'en', 'ar'};
+const Set<String> kLocaleCodes = {'system', 'en', 'ar', 'tr'};
 
 class ProgressData {
   const ProgressData({

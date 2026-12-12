@@ -15,7 +15,7 @@ Entitlement: `pro`. Offerings: `default` (current), `welcome`. US Play prices: 6
 Code: lib/core/billing/billing.dart (BillingConfig), paywall matches by product-id contains.
 
 ## Monetization rule
-Free = 35% capped at 100 questions, whichever first. Here 10 of 31 lessons free (32%) with 30 quiz questions; then paywall, or one rewarded ad opens one lesson for the day. Ads: banner, native, interstitial, app open, rewarded (AdMob, UMP consent first; Pro removes ads).
+Free = 35% capped at 100 questions, whichever first. Here 11 of 31 lessons free (35% rounded) with 33 quiz questions; then paywall, or one rewarded ad opens one lesson for the day. Ads: banner, native, interstitial, app open, rewarded (AdMob, UMP consent first; Pro removes ads).
 
 ## Assets
 Play: fastlane/metadata/android/{en-US,ar,tr-TR} title/short/full/changelog, featureGraphic 1024x500, 8 phone screenshots 1080x1920, icon 512x512.

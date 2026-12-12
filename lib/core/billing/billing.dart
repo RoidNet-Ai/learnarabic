@@ -13,7 +13,8 @@ import '../state/app_state.dart';
 /// real lessons, question banks and answered states instead of rows with a lock
 /// on them. Only the capture workflow passes this define; a release build never
 /// sets it, so shipped users are gated exactly as before.
-const bool captureUnlocked = bool.fromEnvironment('SHOTS_UNLOCKED');
+const bool captureUnlocked =
+    !kReleaseMode && bool.fromEnvironment('SHOTS_UNLOCKED');
 
 class BillingConfig {
   BillingConfig._();
@@ -36,7 +37,9 @@ class BillingConfig {
   /// with "contains" because Google appends the base plan to subscription ids.
   static const String monthly = 'pro_monthly';
   static const String yearly = 'pro_yearly';
+  static const String yearlyDiscount = 'pro_yrdisc';
   static const String lifetime = 'pro_lifetime';
+  static const String lifetimeDiscount = 'pro_lifetime_discount';
 }
 
 class BillingState {
@@ -141,6 +144,9 @@ class BillingNotifier extends Notifier<BillingState> {
             : 'purchase',
       );
       return false;
+    } catch (_) {
+      state = state.copyWith(loading: false, error: 'purchase');
+      return false;
     }
   }
 
@@ -151,7 +157,7 @@ class BillingNotifier extends Notifier<BillingState> {
       _apply(await Purchases.restorePurchases());
       state = state.copyWith(loading: false);
       return state.pro;
-    } on PlatformException {
+    } catch (_) {
       state = state.copyWith(loading: false, error: 'restore');
       return false;
     }

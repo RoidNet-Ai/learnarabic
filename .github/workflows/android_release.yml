@@ -17,7 +17,7 @@ on:
       version_code:
         description: 'Version code (e.g. 1)'
         required: true
-        default: '15'
+        default: '16'
       build_type:
         description: 'Target Build Format'
         required: true
