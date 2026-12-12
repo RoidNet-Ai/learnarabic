@@ -66,8 +66,12 @@ void main() {
 
     // A locked lesson (5th in script unit: 4 free of 10) shows the lock
     // screen with rewarded-ad and Pro entries.
-    await tester.scrollUntilVisible(find.byIcon(Icons.lock_outline), 300,
-        scrollable: find.byType(Scrollable).first);
+    for (var i = 0;
+        i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+        i++) {
+      await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+      await tester.pumpAndSettle(const Duration(milliseconds: 500));
+    }
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
     final lockedTile = find
         .ancestor(
