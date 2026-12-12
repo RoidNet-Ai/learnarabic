@@ -39,6 +39,7 @@ class OnboardingPage extends ConsumerWidget {
                     value: 'system', label: Text(context.tr('langSystem'))),
                 const ButtonSegment(value: 'ar', label: Text('العربية')),
                 const ButtonSegment(value: 'en', label: Text('English')),
+                const ButtonSegment(value: 'tr', label: Text('Türkçe')),
               ],
               selected: {progress.localeCode},
               onSelectionChanged: (s) =>

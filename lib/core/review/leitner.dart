@@ -22,7 +22,8 @@ class Leitner {
       final j = jsonDecode(raw) as Map<String, dynamic>;
       return {
         for (final e in j.entries)
-          e.key: [for (final v in (e.value as List)) (v as num).toInt()],
+          if (e.value is List && (e.value as List).length >= 2)
+            e.key: [for (final v in (e.value as List)) (v as num).toInt()],
       };
     } catch (_) {
       return {};

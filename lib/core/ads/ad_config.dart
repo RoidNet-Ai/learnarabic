@@ -25,8 +25,9 @@ class AdConfig {
 
   static String get bannerUnitId {
     final prod = _ios ? _prodBannerIos : _prodBannerAndroid;
-    if (kReleaseMode && prod.isNotEmpty) return prod;
-    return _ios ? _testBannerIos : _testBannerAndroid;
+    if (prod.isNotEmpty) return prod;
+    // Release without a production id: format off, never test ads.
+    return kReleaseMode ? '' : (_ios ? _testBannerIos : _testBannerAndroid);
   }
 
   // Interstitial, app open and rewarded: real ids from CI secrets via
@@ -57,28 +58,21 @@ class AdConfig {
       'ca-app-pub-3940256099942544/1712485313';
 
   static String get interstitialUnitId {
-    if (_ios) {
-      return _prodInterIos.isNotEmpty ? _prodInterIos : _testInterIos;
-    }
-    return _prodInterAndroid.isNotEmpty ? _prodInterAndroid : _testInterAndroid;
+    final prod = _ios ? _prodInterIos : _prodInterAndroid;
+    if (prod.isNotEmpty) return prod;
+    return kReleaseMode ? '' : (_ios ? _testInterIos : _testInterAndroid);
   }
 
   static String get appOpenUnitId {
-    if (_ios) {
-      return _prodAppopenIos.isNotEmpty ? _prodAppopenIos : _testAppopenIos;
-    }
-    return _prodAppopenAndroid.isNotEmpty
-        ? _prodAppopenAndroid
-        : _testAppopenAndroid;
+    final prod = _ios ? _prodAppopenIos : _prodAppopenAndroid;
+    if (prod.isNotEmpty) return prod;
+    return kReleaseMode ? '' : (_ios ? _testAppopenIos : _testAppopenAndroid);
   }
 
   static String get rewardedUnitId {
-    if (_ios) {
-      return _prodRewardedIos.isNotEmpty ? _prodRewardedIos : _testRewardedIos;
-    }
-    return _prodRewardedAndroid.isNotEmpty
-        ? _prodRewardedAndroid
-        : _testRewardedAndroid;
+    final prod = _ios ? _prodRewardedIos : _prodRewardedAndroid;
+    if (prod.isNotEmpty) return prod;
+    return kReleaseMode ? '' : (_ios ? _testRewardedIos : _testRewardedAndroid);
   }
 
   static bool get hasInterstitial => interstitialUnitId.isNotEmpty;
@@ -97,12 +91,9 @@ class AdConfig {
   static const String _testNativeIos = 'ca-app-pub-3940256099942544/3986624511';
 
   static String get nativeUnitId {
-    if (_ios) {
-      return _prodNativeIos.isNotEmpty ? _prodNativeIos : _testNativeIos;
-    }
-    return _prodNativeAndroid.isNotEmpty
-        ? _prodNativeAndroid
-        : _testNativeAndroid;
+    final prod = _ios ? _prodNativeIos : _prodNativeAndroid;
+    if (prod.isNotEmpty) return prod;
+    return kReleaseMode ? '' : (_ios ? _testNativeIos : _testNativeAndroid);
   }
 
   static bool get hasNative => nativeUnitId.isNotEmpty;

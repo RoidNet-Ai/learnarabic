@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
@@ -32,11 +33,14 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   static const _order = [
     BillingConfig.monthly,
     BillingConfig.yearly,
+    BillingConfig.yearlyDiscount,
+    BillingConfig.lifetimeDiscount,
     BillingConfig.lifetime,
   ];
 
   String? _kind(Package p) {
     final id = p.storeProduct.identifier;
+    // Longest first: pro_lifetime_discount also contains pro_lifetime.
     for (final k in _order) {
       if (id.contains(k)) return k;
     }
@@ -71,7 +75,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     if (!widget.args.welcome &&
         !progress.welcomeShown &&
         billing.welcome != null &&
-        billing.welcome!.availablePackages.isNotEmpty) {
+        _packages(billing.welcome).isNotEmpty) {
       await notifier.markPaywall(welcome: true);
       if (!mounted) return;
       context.pushReplacement('/paywall',
@@ -168,8 +172,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       title: context.tr('plan_$k'),
                       price: pk[k]!.storeProduct.priceString,
                       note: switch (k) {
-                        BillingConfig.lifetime => context.tr('planLifetimeNote'),
-                        BillingConfig.yearly =>
+                        BillingConfig.lifetime ||
+                        BillingConfig.lifetimeDiscount =>
+                          context.tr('planLifetimeNote'),
+                        BillingConfig.yearly ||
+                        BillingConfig.yearlyDiscount =>
                           _perMonth(context, pk[k]!),
                         _ => context.tr('planRenewsMonthly'),
                       },
@@ -198,8 +205,25 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                     : () => ref.read(billingProvider.notifier).restore(),
                 child: Text(context.tr('restorePurchases')),
               ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: () => launchUrl(
+                        Uri.parse(AppConfig.privacyPolicyUrl)),
+                    child: Text(context.tr('privacyPolicy')),
+                  ),
+                  TextButton(
+                    onPressed: () =>
+                        launchUrl(Uri.parse(AppConfig.termsOfUseUrl)),
+                    child: Text(context.tr('termsOfUse')),
+                  ),
+                ],
+              ),
               Text(
-                sel != null && _kind(sel) != BillingConfig.lifetime
+                sel != null &&
+                        _kind(sel) != BillingConfig.lifetime &&
+                        _kind(sel) != BillingConfig.lifetimeDiscount
                     ? context.tr('legalSub')
                     : context.tr('legalOneOff'),
                 style: theme.textTheme.bodySmall,

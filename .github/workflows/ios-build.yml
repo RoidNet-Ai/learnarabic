@@ -90,8 +90,8 @@ jobs:
         env:
           ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
         run: |
-          if [ -n "$ADMOB_APP_ID_IOS" ]; then sed -i '' "s|^ADMOB_APPLICATION_ID=.*|ADMOB_APPLICATION_ID=$ADMOB_APP_ID_IOS|" ios/Flutter/Release.xcconfig; else echo "::warning::no ADMOB_APP_ID_IOS secret, test app id kept"; fi
-          grep ADMOB_APPLICATION_ID ios/Flutter/Release.xcconfig | sed 's|=.*|=<set>|'
+          if [ -n "$ADMOB_APP_ID_IOS" ]; then sed -i '' "s|^ADMOB_APP_ID=.*|ADMOB_APP_ID=$ADMOB_APP_ID_IOS|" ios/Flutter/Release.xcconfig; else echo "::warning::no ADMOB_APP_ID_IOS secret, test app id kept"; fi
+          grep ADMOB_APP_ID ios/Flutter/Release.xcconfig | sed 's|=.*|=<set>|'
       - run: flutter pub get
       - name: Build ipa
         env:
