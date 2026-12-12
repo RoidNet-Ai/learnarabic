@@ -325,6 +325,13 @@ def main():
                             'territory': {'data': {'type': 'territories', 'id': ter}}}}})
                     ok += 1 if s2 < 300 else 0
                 print(' ', pid, 'prices created', ok, '/', len(targets))
+        # Review note (required to leave MISSING_METADATA).
+        s, d = call('GET', f"/v1/subscriptions/{sub['id']}")
+        if s < 300 and not d['data']['attributes'].get('reviewNote'):
+            s2, _ = call('PATCH', f"/v1/subscriptions/{sub['id']}", {'data': {
+                'type': 'subscriptions', 'id': sub['id'],
+                'attributes': {'reviewNote': 'Pro subscription. Open the paywall or Settings.'}}})
+            print(' ', pid, 'set reviewNote ->', s2)
         # App Review screenshot (required to leave MISSING_METADATA).
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot")
         if s >= 300 or not d.get('data'):
