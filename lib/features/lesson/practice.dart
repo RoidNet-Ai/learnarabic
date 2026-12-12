@@ -22,12 +22,12 @@ class PracticeView extends StatefulWidget {
 }
 
 String _normalize(String s) {
-  var out = s.replaceAll(RegExp(r'[ً-ٰٓـ]'), '');
+  var out = s.replaceAll(RegExp(r'[\u064B-\u0653\u0670\u0640]'), '');
   out = out
-      .replaceAll(RegExp(r'[إأآ]'), 'ا')
-      .replaceAll('ى', 'ي')
-      .replaceAll('ة', 'ه')
-      .replaceAll(RegExp(r'[؟?،,.!؛:«»"()]'), '')
+      .replaceAll(RegExp(r'[\u0625\u0623\u0622]'), '\u0627')
+      .replaceAll('\u0649', '\u064A')
+      .replaceAll('\u0629', '\u0647')
+      .replaceAll(RegExp(r'[\u061F?\u060C,.!\u061B:\u00AB\u00BB"()]'), '')
       .trim();
   return out.replaceAll(RegExp(r'\s+'), ' ');
 }
@@ -230,7 +230,7 @@ class _PracticeViewState extends State<PracticeView> {
                         });
                         if (_matched.length == phrases.length) {
                           _finish(_matchMistakes == 0,
-                              phrases.map((p) => p.ar).join('، '));
+                              phrases.map((p) => p.ar).join('\u060C '));
                         }
                       } else {
                         setState(() => _matchMistakes++);
