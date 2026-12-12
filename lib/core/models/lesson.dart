@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
@@ -117,6 +119,16 @@ class LessonQuiz {
   final int ans;
 
   String prompt(String code) => _pick(code, q, qAr, qTr);
+
+  /// Display order of the choices for one presentation, shuffled with
+  /// [seed]. Returns original choice indices, so the correct answer is
+  /// tracked by index (i == ans) wherever it lands; the stored ans
+  /// distribution in the bank is never relied on for position.
+  List<int> shuffledOrder(int seed) {
+    final order = [for (var i = 0; i < choices.length; i++) i];
+    order.shuffle(Random(seed));
+    return order;
+  }
 
   /// Answer options in the app language. Falls back to the English options
   /// when a Turkish list is missing or does not line up.

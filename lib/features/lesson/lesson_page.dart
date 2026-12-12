@@ -79,6 +79,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
   }
   int _correct = 0;
   int? _picked;
+  int _seed = DateTime.now().microsecondsSinceEpoch;
   bool _recorded = false;
 
   Lesson get lesson => widget.lesson;
@@ -320,6 +321,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                   _correct = 0;
                   _picked = null;
                   _recorded = false;
+                  _seed++; // fresh choice order on retry
                 }),
                 child: Text(strings.t('quizRetry')),
               ),
@@ -336,6 +338,9 @@ class _LessonPageState extends ConsumerState<LessonPage> {
 
     final q = lesson.quiz[_qi];
     final answered = _picked != null;
+    // Choices shuffled per presentation; i stays the original index, so
+    // correctness (i == q.ans) is tracked wherever the answer lands.
+    final order = q.shuffledOrder(Object.hash(_seed, lesson.id, _qi));
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -352,7 +357,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: 20),
-        for (int i = 0; i < q.choices.length; i++)
+        for (final i in order)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: OutlinedButton(
