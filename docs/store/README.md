@@ -19,7 +19,7 @@ Free = 35% capped at 100 questions, whichever first. Here 10 of 31 lessons free 
 
 ## Assets
 Play: fastlane/metadata/android/{en-US,ar,tr-TR} title/short/full/changelog, featureGraphic 1024x500, 8 phone screenshots 1080x1920, icon 512x512.
-Apple: fastlane/metadata/ios/{en-US,ar-SA,tr} name/subtitle/keywords/promo/description/release notes/URLs; screenshots generated in-workflow from store/frames/apple/{en,ar,tr} (8 per locale) to APP_IPHONE_69 1320x2868 by tools/ios/make_screenshots.py. iPad: device family includes iPad; add 13-inch screenshots before submission or restrict to iPhone (decision pending, see app-privacy.md).
+Apple: fastlane/metadata/ios/{en-US,ar-SA,tr} name/subtitle/keywords/promo/description/release notes/URLs; screenshots generated in-workflow from store/frames/apple/{en,ar,tr} (8 per locale) to APP_IPHONE_67 1320x2868 by tools/ios/make_screenshots.py. iPad: device family includes iPad; add 13-inch screenshots before submission or restrict to iPhone (decision pending, see app-privacy.md).
 
 ## Workflows
 - play_state.yml / admob_state.yml: read-only state checks.

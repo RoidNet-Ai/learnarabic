@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build store/ios/screenshots/<locale>/APP_IPHONE_69/*.png from the real
+"""Build store/ios/screenshots/<locale>/APP_IPHONE_67/*.png from the real
 framed Apple screenshots in store/frames/apple/{ar,en,tr}, letterboxed onto
-the 6.9-inch canvas without altering the UI pixels' aspect. No fake UI is
+the 6.7-inch canvas without altering the UI pixels' aspect. No fake UI is
 drawn. Run by ios_publish.yml before publishing; output is not committed,
 the sources are.
 """
 import os
 from PIL import Image
 
-W, H = 1320, 2868  # 6.9-inch iPhone (APP_IPHONE_69)
+W, H = 1290, 2796  # 6.7-inch iPhone (APP_IPHONE_67)
 LOCALES = {  # ASC locale -> source dir
     "ar-SA": "store/frames/apple/ar",
     "en-US": "store/frames/apple/en",
@@ -32,7 +32,7 @@ def main():
             print(locale, "no source screenshots, skipped")
             continue
         files = sorted(f for f in os.listdir(src_dir) if f.lower().endswith(".png"))[:10]
-        dst = os.path.join("store/ios/screenshots", locale, "APP_IPHONE_69")
+        dst = os.path.join("store/ios/screenshots", locale, "APP_IPHONE_67")
         os.makedirs(dst, exist_ok=True)
         for i, name in enumerate(files, 1):
             canvas(os.path.join(src_dir, name)).save(os.path.join(dst, f"{i:02d}.png"))
