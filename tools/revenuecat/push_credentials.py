@@ -55,6 +55,7 @@ def main():
             'subscription_private_key': os.environ['ASC_SUBSCRIPTION_KEY_P8'].strip(),
             'subscription_key_id': os.environ['ASC_SUBSCRIPTION_KEY_ID'].strip(),
             'subscription_key_issuer': os.environ['ASC_SUBSCRIPTION_ISSUER_ID'].strip(),
+            'app_store_connect_vendor_number': os.environ.get('ASC_VENDOR_NUMBER', '').strip() or None,
         }})
     print('ios flags after update:', flags(ios))
 
