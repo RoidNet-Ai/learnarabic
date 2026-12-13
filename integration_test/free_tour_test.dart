@@ -49,11 +49,12 @@ void main() {
 
     // Finish onboarding -> home with locked lessons visible.
     await tester.tap(find.byType(FilledButton).last);
-    // Onboarding completion writes prefs through a platform channel; the
-    // disclaimer it leads to can be a frame late.
-    await until(tester, find.text('I understand'));
-    await tester.scrollUntilVisible(find.text('I understand'), 200,
-        scrollable: find.byType(Scrollable).first);
+    // Onboarding completion writes prefs through a platform channel, so the
+    // disclaimer it leads to can be a frame late. It is also below the fold on
+    // a device, and a text that has not been built yet cannot be waited for:
+    // scrollUntilFound takes a plain finder and drags until it matches.
+    await scrollUntilFound(tester, find.text('I understand'),
+        step: const Offset(0, -200));
     await tester.tap(find.text('I understand'));
     // Home reads the stored progress on the way in.
     await until(tester, find.byType(ListTile).first);
