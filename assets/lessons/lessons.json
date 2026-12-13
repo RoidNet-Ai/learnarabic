@@ -38,7 +38,7 @@
    "id": "l01",
    "unit": "script",
    "title_en": "Letters 1: alif, bā', tā', thā'",
-   "title_ar": "الحروف ١: ا ب ت ث",
+   "title_ar": "الحروف 1: ا ب ت ث",
    "title_tr": "Harfler 1: elif, be, te, se",
    "phrases": [
     {
@@ -130,9 +130,9 @@
     "point": "Writing direction",
     "point_ar": "اتجاه الكتابة",
     "point_tr": "Yazı yönü",
-    "explain": "Arabic is written and read from right to left. The alphabet has ٢٨ letters, and most of them join to the next letter. The letters ب ت ث share one shape and differ only by their dots: ب has one dot below, ت two dots above, and ث three dots above. ا (alif) is a long ā and does not join to the letter after it.",
+    "explain": "Arabic is written and read from right to left. The alphabet has 28 letters, and most of them join to the next letter. The letters ب ت ث share one shape and differ only by their dots: ب has one dot below, ت two dots above, and ث three dots above. ا (alif) is a long ā and does not join to the letter after it.",
     "explain_ar": "تُكتب العربية وتُقرأ من اليمين إلى اليسار، وفي أبجديتها ثمانية وعشرون حرفًا يتصل معظمها بالحرف الذي يليها. وتشترك الباء والتاء والثاء في هيكل واحد لا يميّز بينها إلا النقاط: للباء نقطة واحدة تحتها، وللتاء نقطتان فوقها، وللثاء ثلاث نقاط فوقها. أما الألف فهي صوت مدٍّ طويل (ā) ولا تتصل بالحرف الذي بعدها.",
-    "explain_tr": "Arapça sağdan sola yazılır ve okunur. Alfabede ٢٨ harf vardır ve çoğu kendinden sonraki harfe bağlanır. ب ت ث aynı gövdeyi paylaşır, yalnızca noktaları farklıdır: ب'nin altında bir, ت'nin üstünde iki, ث'nin üstünde üç nokta vardır. ا (elif) uzun â sesidir ve kendinden sonraki harfe bağlanmaz."
+    "explain_tr": "Arapça sağdan sola yazılır ve okunur. Alfabede 28 harf vardır ve çoğu kendinden sonraki harfe bağlanır. ب ت ث aynı gövdeyi paylaşır, yalnızca noktaları farklıdır: ب'nin altında bir, ت'nin üstünde iki, ث'nin üstünde üç nokta vardır. ا (elif) uzun â sesidir ve kendinden sonraki harfe bağlanmaz."
    },
    "dialogue": [
     {
@@ -343,7 +343,7 @@
    "id": "l02",
    "unit": "script",
    "title_en": "Letters 2: jīm, ḥā', khā', dāl",
-   "title_ar": "الحروف ٢: ج ح خ د",
+   "title_ar": "الحروف 2: ج ح خ د",
    "title_tr": "Harfler 2: cim, ha, hı, dal",
    "phrases": [
     {
@@ -648,7 +648,7 @@
    "id": "l03",
    "unit": "script",
    "title_en": "Letters 3: dhāl, rā', zāy, sīn",
-   "title_ar": "الحروف ٣: ذ ر ز س",
+   "title_ar": "الحروف 3: ذ ر ز س",
    "title_tr": "Harfler 3: zel, ra, ze, sin",
    "phrases": [
     {
@@ -953,7 +953,7 @@
    "id": "l04",
    "unit": "script",
    "title_en": "Letters 4: shīn, ṣād, ḍād, ṭā'",
-   "title_ar": "الحروف ٤: ش ص ض ط",
+   "title_ar": "الحروف 4: ش ص ض ط",
    "title_tr": "Harfler 4: şın, sad, dad, tı",
    "phrases": [
     {
@@ -1258,7 +1258,7 @@
    "id": "l05",
    "unit": "script",
    "title_en": "Letters 5: ẓā', ʿayn, ghayn, fā'",
-   "title_ar": "الحروف ٥: ظ ع غ ف",
+   "title_ar": "الحروف 5: ظ ع غ ف",
    "title_tr": "Harfler 5: zı, ayn, gayn, fe",
    "phrases": [
     {
@@ -1563,7 +1563,7 @@
    "id": "l06",
    "unit": "script",
    "title_en": "Letters 6: qāf, kāf, lām, mīm",
-   "title_ar": "الحروف ٦: ق ك ل م",
+   "title_ar": "الحروف 6: ق ك ل م",
    "title_tr": "Harfler 6: kaf, kef, lam, mim",
    "phrases": [
     {
@@ -1868,7 +1868,7 @@
    "id": "l07",
    "unit": "script",
    "title_en": "Letters 7: nūn, hā', wāw, yā'",
-   "title_ar": "الحروف ٧: ن ه و ي",
+   "title_ar": "الحروف 7: ن ه و ي",
    "title_tr": "Harfler 7: nun, he, vav, ye",
    "phrases": [
     {
@@ -1960,9 +1960,9 @@
     "point": "Consonants and long vowels",
     "point_ar": "الحروف الصحيحة وحروف المدّ",
     "point_tr": "Sessizler ve uzun sesliler",
-    "explain": "و and ي are consonants (w, y) and also long vowels (ū, ī). ا is the long vowel ā. ه is a light h, ن is n. With these four letters the alphabet of ٢٨ letters is complete.",
+    "explain": "و and ي are consonants (w, y) and also long vowels (ū, ī). ا is the long vowel ā. ه is a light h, ن is n. With these four letters the alphabet of 28 letters is complete.",
     "explain_ar": "الواو والياء حرفان صحيحان يُنطقان صامتين في أول الكلمة (w وy)، وهما أيضًا حرفا مدٍّ يطيلان الصوت (ū وī) إذا سكنا بعد حركة من جنسهما. والألف حرف مدٍّ للفتحة الطويلة (ā). والهاء صوت مهموس خفيف من أقصى الحلق، والنون صوت أنفي واضح. وبهذه الحروف الأربعة تكتمل الأبجدية العربية ذات الثمانية والعشرين حرفًا.",
-    "explain_tr": "و ve ي hem sessiz (v, y) hem de uzun sesli (û, î) olur. ا uzun â sesidir. ه yumuşak bir h, ن n sesidir. Bu dört harfle ٢٨ harfli alfabe tamamlanır."
+    "explain_tr": "و ve ي hem sessiz (v, y) hem de uzun sesli (û, î) olur. ا uzun â sesidir. ه yumuşak bir h, ن n sesidir. Bu dört harfle 28 harfli alfabe tamamlanır."
    },
    "dialogue": [
     {
@@ -4308,7 +4308,7 @@
    "id": "l13",
    "unit": "basics",
    "title_en": "Numbers 0 to 10",
-   "title_ar": "الأعداد من ٠ إلى ١٠",
+   "title_ar": "الأعداد من 0 إلى 10",
    "title_tr": "0'dan 10'a sayılar",
    "phrases": [
     {
@@ -4401,7 +4401,7 @@
     "point_ar": "الأرقام العربية وتذكير العدد وتأنيثه",
     "point_tr": "Arap rakamları ve sayıların cinsiyeti",
     "explain": "The digits used across most Arab countries are ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩, starting with zero; the Western digits 0-9 are also common, especially in North Africa. Digits are written left to right even inside Arabic text. The forms in this lesson are for counting alone. With a noun, one and two agree with its gender, while three to ten take the opposite gender: thalāthatu kutub (three books, masculine noun) but thalāthu nisā’ (three women).",
-    "explain_ar": "الأرقام المستخدمة في معظم الدول العربية هي ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩، وتبدأ بالصفر، والأرقام الغربية ٠-٩ شائعة أيضًا، خصوصًا في شمال إفريقيا. وتكتب الأرقام من اليسار إلى اليمين حتى داخل النص العربي. وصيغ هذا الدرس للعد وحده. أما مع الاسم فيوافق الواحد والاثنان جنسه، ويخالف المعدود من ثلاثة إلى عشرة: ثلاثة كتب، وثلاث نساء.",
+    "explain_ar": "الأرقام المستخدمة في معظم الدول العربية هي ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩، وتبدأ بالصفر، والأرقام الغربية 0-9 شائعة أيضًا، خصوصًا في شمال إفريقيا. وتكتب الأرقام من اليسار إلى اليمين حتى داخل النص العربي. وصيغ هذا الدرس للعد وحده. أما مع الاسم فيوافق الواحد والاثنان جنسه، ويخالف المعدود من ثلاثة إلى عشرة: ثلاثة كتب، وثلاث نساء.",
     "explain_tr": "Arap ülkelerinin çoğunda kullanılan rakamlar sıfırdan başlayan ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ dizisidir; Batı rakamları 0-9 da yaygındır, özellikle Kuzey Afrika'da. Rakamlar Arapça metnin içinde bile soldan sağa yazılır. Bu dersteki biçimler tek başına saymak içindir. Bir isimle birlikte bir ve iki ismin cinsiyetine uyar, üçten ona kadar sayılar ise ters cinsiyeti alır: thalāthatu kutub (üç kitap, eril isim), thalāthu nisā’ (üç kadın)."
    },
    "dialogue": [
@@ -4918,7 +4918,7 @@
    "id": "l34",
    "unit": "basics",
    "title_en": "Numbers 11 to 100",
-   "title_ar": "الأعداد من ١١ إلى ١٠٠",
+   "title_ar": "الأعداد من 11 إلى 100",
    "title_tr": "11'den 100'e sayılar",
    "phrases": [
     {
@@ -6230,7 +6230,7 @@
     "point": "al- and sun/moon letters",
     "point_ar": "أداة التعريف والحروف الشمسية والقمرية",
     "point_tr": "el- ile güneş ve ay harfleri",
-    "explain": "The article ال (al-) is written joined to the noun and makes it definite; an indefinite noun has no article and no word for 'a'. Before the ١٤ sun letters (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) the lām is not pronounced and the next letter is doubled: ash-shams, an-nūr. Before moon letters the lām is pronounced: al-qamar, al-bāb. The article itself does not change for masculine or feminine.",
+    "explain": "The article ال (al-) is written joined to the noun and makes it definite; an indefinite noun has no article and no word for 'a'. Before the 14 sun letters (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) the lām is not pronounced and the next letter is doubled: ash-shams, an-nūr. Before moon letters the lām is pronounced: al-qamar, al-bāb. The article itself does not change for masculine or feminine.",
     "explain_ar": "أداة التعريف «ال» تُكتب موصولة بالاسم وتجعله معرفة، أما الاسم النكرة فلا أداة له ولا توجد كلمة تقابل «a». وقبل الحروف الشمسية الأربعة عشر (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) لا تُنطق اللام ويُشدَّد الحرف الذي بعدها: «الشَّمْس»، «النُّور». وقبل الحروف القمرية تُنطق اللام: «الْقَمَر»، «الْبَاب». والأداة نفسها لا تتغير للمذكر والمؤنث.",
     "explain_tr": "Tanımlık ال (el-) isme bitişik yazılır ve ismi belirli yapar; belirsiz isim tanımlık almaz, 'bir' anlamına gelen ayrı bir kelime de yoktur. On dört güneş harfinden (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) önce lâm okunmaz ve sonraki harf ikizlenir: ash-shams, an-nūr. Ay harflerinden önce lâm okunur: al-qamar, al-bāb. Tanımlık eril ve dişil için değişmez."
    },
