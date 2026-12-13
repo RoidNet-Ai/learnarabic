@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'device_wait.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:learnarabic/app.dart';
 import 'package:learnarabic/core/billing/billing.dart';
@@ -47,16 +49,19 @@ void main() {
 
     // Finish onboarding -> home with locked lessons visible.
     await tester.tap(find.byType(FilledButton).last);
-    await tester.pumpAndSettle(const Duration(seconds: 2));
+    // Onboarding completion writes prefs through a platform channel; the
+    // disclaimer it leads to can be a frame late.
+    await until(tester, find.text('I understand'));
     await tester.scrollUntilVisible(find.text('I understand'), 200,
         scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('I understand'));
-    await tester.pumpAndSettle(const Duration(seconds: 2));
+    // Home reads the stored progress on the way in.
+    await until(tester, find.byType(ListTile).first);
 
     // First (free) lesson opens with phrases and a quiz entry.
     // (ListTile 0 is the review card.)
     await tester.tap(find.byType(ListTile).at(1));
-    await tester.pumpAndSettle(const Duration(seconds: 2));
+    await until(tester, find.text('Phrases'));
     expect(find.text('Phrases'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Lesson quiz'), 300,
         scrollable: find.byType(Scrollable).first);
@@ -81,7 +86,7 @@ void main() {
     await tester.ensureVisible(lockedTile);
     await tester.pumpAndSettle();
     await tester.tap(lockedTile);
-    await tester.pumpAndSettle(const Duration(seconds: 2));
+    await until(tester, find.text('Pro lesson'));
     expect(find.text('Pro lesson'), findsOneWidget);
     expect(find.textContaining('22 of 60 lessons'), findsOneWidget);
     expect(find.text('Watch an ad to open this lesson today'), findsOneWidget);
@@ -89,7 +94,8 @@ void main() {
 
     // Paywall opens from the lock screen.
     await tester.tap(find.text('Unlock all lessons'));
-    await tester.pumpAndSettle(const Duration(seconds: 2));
+    // The paywall fetches offerings before it renders its close button.
+    await until(tester, find.byIcon(Icons.close));
     expect(find.textContaining('lesson'), findsWidgets);
     expect(find.byIcon(Icons.close), findsOneWidget);
 
@@ -100,7 +106,7 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byIcon(Icons.settings_outlined).last);
-    await tester.pumpAndSettle(const Duration(seconds: 2));
+    await until(tester, find.text('System'));
     expect(find.byType(SegmentedButton<String>), findsNothing);
     expect(find.text('System'), findsOneWidget);
     expect(find.text('Light'), findsOneWidget);
