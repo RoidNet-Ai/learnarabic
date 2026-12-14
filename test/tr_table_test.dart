@@ -14,9 +14,11 @@ void main() {
     expect(keys, isNotEmpty);
     for (final k in keys) {
       expect(tr.t(k).trim(), isNotEmpty, reason: k);
-      expect(ph.allMatches(tr.t(k)).map((m) => m.group(0)).toSet(),
-          ph.allMatches(en.t(k)).map((m) => m.group(0)).toSet(),
-          reason: 'placeholders differ: $k');
+      expect(
+        ph.allMatches(tr.t(k)).map((m) => m.group(0)).toSet(),
+        ph.allMatches(en.t(k)).map((m) => m.group(0)).toSet(),
+        reason: 'placeholders differ: $k',
+      );
     }
   });
 
@@ -24,7 +26,9 @@ void main() {
     final turkish = RegExp(r'[çğıöşüÇĞİÖŞÜ]');
     final literal = RegExp(r"""(['"])((?:\\.|(?!\1).){2,})\1""");
     final offenders = <String>[];
-    for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
+    for (final f in Directory(
+      'lib',
+    ).listSync(recursive: true).whereType<File>()) {
       if (!f.path.endsWith('.dart')) continue;
       final rel = f.path.replaceAll('\\', '/');
       if (rel == 'lib/core/l10n/strings.dart') continue;
@@ -33,7 +37,8 @@ void main() {
         if (lines[i].trimLeft().startsWith('//')) continue;
         for (final m in literal.allMatches(lines[i])) {
           final text = m.group(2)!;
-          if (text.startsWith('package:') || text.startsWith('assets/')) continue;
+          if (text.startsWith('package:') || text.startsWith('assets/'))
+            continue;
           if (turkish.hasMatch(text)) offenders.add('$rel:${i + 1}  $text');
         }
       }
@@ -49,8 +54,8 @@ Set<String> _enKeys() {
   final start = src.indexOf("'en': {");
   final end = src.indexOf("'ar': {", start);
   final block = src.substring(start, end);
-  return RegExp(r"^\s+'([^']+)':", multiLine: true)
-      .allMatches(block)
-      .map((m) => m.group(1)!)
-      .toSet();
+  return RegExp(
+    r"^\s+'([^']+)':",
+    multiLine: true,
+  ).allMatches(block).map((m) => m.group(1)!).toSet();
 }

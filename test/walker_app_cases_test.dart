@@ -22,11 +22,21 @@ void main() {
   }
 
   test('the quiz counter is recognised, and nothing else is', () {
-    checkBool('counter as the app builds it',
-        walker.isQuizCounter('\u20661 / 3\u2069'), true);
-    checkBool('counter without the isolates', walker.isQuizCounter('2 / 3'), true);
-    checkBool('the lesson quiz button label',
-        walker.isQuizCounter('Lesson quiz'), false);
+    checkBool(
+      'counter as the app builds it',
+      walker.isQuizCounter('\u20661 / 3\u2069'),
+      true,
+    );
+    checkBool(
+      'counter without the isolates',
+      walker.isQuizCounter('2 / 3'),
+      true,
+    );
+    checkBool(
+      'the lesson quiz button label',
+      walker.isQuizCounter('Lesson quiz'),
+      false,
+    );
     checkBool('the quiz score line', walker.isQuizCounter('Quiz: 2/3'), false);
     checkBool('a bare number', walker.isQuizCounter('31'), false);
     checkBool('empty', walker.isQuizCounter(''), false);

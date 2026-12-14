@@ -157,11 +157,15 @@ class _PracticeViewState extends State<PracticeView> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Text(counterText(_ex + 1, 5),
-            style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          counterText(_ex + 1, 5),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
         const SizedBox(height: 8),
-        Text(context.tr(titles[_ex]),
-            style: Theme.of(context).textTheme.titleLarge),
+        Text(
+          context.tr(titles[_ex]),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
         const SizedBox(height: 20),
         switch (_ex) {
           0 => _match(context, code),
@@ -182,10 +186,7 @@ class _PracticeViewState extends State<PracticeView> {
             ),
           ),
           const SizedBox(height: 12),
-          FilledButton(
-            onPressed: _next,
-            child: Text(context.tr('continue')),
-          ),
+          FilledButton(onPressed: _next, child: Text(context.tr('continue'))),
         ],
       ],
     );
@@ -206,8 +207,7 @@ class _PracticeViewState extends State<PracticeView> {
           children: [
             for (var i = 0; i < phrases.length; i++)
               ChoiceChip(
-                label: Text(phrases[i].ar,
-                    textDirection: TextDirection.rtl),
+                label: Text(phrases[i].ar, textDirection: TextDirection.rtl),
                 selected: _selWord == i,
                 onSelected: _matched.contains(i) || _answered
                     ? null
@@ -229,8 +229,10 @@ class _PracticeViewState extends State<PracticeView> {
                           _selWord = null;
                         });
                         if (_matched.length == phrases.length) {
-                          _finish(_matchMistakes == 0,
-                              phrases.map((p) => p.ar).join('\u060C '));
+                          _finish(
+                            _matchMistakes == 0,
+                            phrases.map((p) => p.ar).join('\u060C '),
+                          );
                         }
                       } else {
                         setState(() => _matchMistakes++);
@@ -258,7 +260,8 @@ class _PracticeViewState extends State<PracticeView> {
           shown,
           textDirection: TextDirection.rtl,
           textAlign: TextAlign.right,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(height: 1.8),
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(height: 1.8),
         ),
         const SizedBox(height: 20),
         for (final c in choices)
@@ -267,8 +270,7 @@ class _PracticeViewState extends State<PracticeView> {
             child: OutlinedButton(
               onPressed: _answered
                   ? null
-                  : () => _finish(
-                      _normalize(c) == _normalize(answer), answer),
+                  : () => _finish(_normalize(c) == _normalize(answer), answer),
               child: Text(c, textDirection: TextDirection.rtl),
             ),
           ),
@@ -294,7 +296,8 @@ class _PracticeViewState extends State<PracticeView> {
             pickedWords.isEmpty ? '…' : pickedWords.join(' '),
             textDirection: TextDirection.rtl,
             textAlign: TextAlign.right,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(height: 1.8),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(height: 1.8),
           ),
         ),
         const SizedBox(height: 16),
@@ -330,9 +333,9 @@ class _PracticeViewState extends State<PracticeView> {
                 onPressed: _answered || _orderPicked.length != words.length
                     ? null
                     : () => _finish(
-                          pickedWords.join(' ') == words.join(' '),
-                          words.join(' '),
-                        ),
+                        pickedWords.join(' ') == words.join(' '),
+                        words.join(' '),
+                      ),
                 child: Text(context.tr('exCheck')),
               ),
             ),
@@ -369,9 +372,7 @@ class _PracticeViewState extends State<PracticeView> {
                 // No Arabic voice: say so and show the transliteration
                 // instead of leaving a silent, impossible exercise.
                 setState(() => _listenFallback = true);
-                messenger.showSnackBar(
-                  SnackBar(content: Text(unavailable)),
-                );
+                messenger.showSnackBar(SnackBar(content: Text(unavailable)));
               }
             },
           ),
@@ -381,9 +382,8 @@ class _PracticeViewState extends State<PracticeView> {
           Text(
             target.tr,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontStyle: FontStyle.italic,
-                ),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontStyle: FontStyle.italic),
           ),
         ],
         const SizedBox(height: 20),
@@ -393,8 +393,10 @@ class _PracticeViewState extends State<PracticeView> {
             child: OutlinedButton(
               onPressed: _answered
                   ? null
-                  : () => _finish(o.gloss(code) == target.gloss(code),
-                      target.gloss(code)),
+                  : () => _finish(
+                      o.gloss(code) == target.gloss(code),
+                      target.gloss(code),
+                    ),
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: Text(o.gloss(code)),
@@ -424,8 +426,10 @@ class _PracticeViewState extends State<PracticeView> {
           decoration: const InputDecoration(border: OutlineInputBorder()),
           onSubmitted: (_) {
             if (!_answered) {
-              _finish(_normalize(_write.text) == _normalize(target.ar),
-                  target.ar);
+              _finish(
+                _normalize(_write.text) == _normalize(target.ar),
+                target.ar,
+              );
             }
           },
         ),
@@ -434,7 +438,9 @@ class _PracticeViewState extends State<PracticeView> {
           onPressed: _answered
               ? null
               : () => _finish(
-                  _normalize(_write.text) == _normalize(target.ar), target.ar),
+                  _normalize(_write.text) == _normalize(target.ar),
+                  target.ar,
+                ),
           child: Text(context.tr('exCheck')),
         ),
       ],

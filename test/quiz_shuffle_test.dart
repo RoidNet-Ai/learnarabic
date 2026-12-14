@@ -20,7 +20,8 @@ void main() {
 
   test('correct answer is not always first across seeds', () {
     final positions = {
-      for (var seed = 0; seed < 50; seed++) q.shuffledOrder(seed).indexOf(q.ans)
+      for (var seed = 0; seed < 50; seed++)
+        q.shuffledOrder(seed).indexOf(q.ans),
     };
     expect(positions.length, greaterThan(1));
   });

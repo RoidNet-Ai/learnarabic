@@ -26,9 +26,11 @@ class _ReviewCardState extends ConsumerState<ReviewCard> {
       child: ListTile(
         leading: const Icon(Icons.replay_circle_filled_outlined),
         title: Text(context.tr('reviewCardTitle', {'n': '$due'})),
-        subtitle: Text(total == 0
-            ? context.tr('answersNone')
-            : context.tr('answersTally', {'c': '$right', 't': '$total'})),
+        subtitle: Text(
+          total == 0
+              ? context.tr('answersNone')
+              : context.tr('answersTally', {'c': '$right', 't': '$total'}),
+        ),
         trailing: const Icon(Icons.chevron_right),
         onTap: () async {
           await context.push('/review');

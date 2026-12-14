@@ -23,12 +23,12 @@ class Phrase {
   });
 
   factory Phrase.fromJson(Map<String, dynamic> j) => Phrase(
-        ar: j['ar'] as String,
-        tr: j['tr'] as String,
-        en: j['en'] as String,
-        glossTr: (j['gloss_tr'] as String?) ?? '',
-        glossAr: (j['gloss_ar'] as String?) ?? '',
-      );
+    ar: j['ar'] as String,
+    tr: j['tr'] as String,
+    en: j['en'] as String,
+    glossTr: (j['gloss_tr'] as String?) ?? '',
+    glossAr: (j['gloss_ar'] as String?) ?? '',
+  );
 
   /// Arabic script, with short vowels.
   final String ar;
@@ -63,13 +63,13 @@ class GrammarNote {
   });
 
   factory GrammarNote.fromJson(Map<String, dynamic> j) => GrammarNote(
-        point: j['point'] as String,
-        explain: j['explain'] as String,
-        pointTr: (j['point_tr'] as String?) ?? '',
-        explainTr: (j['explain_tr'] as String?) ?? '',
-        pointAr: (j['point_ar'] as String?) ?? '',
-        explainAr: (j['explain_ar'] as String?) ?? '',
-      );
+    point: j['point'] as String,
+    explain: j['explain'] as String,
+    pointTr: (j['point_tr'] as String?) ?? '',
+    explainTr: (j['explain_tr'] as String?) ?? '',
+    pointAr: (j['point_ar'] as String?) ?? '',
+    explainAr: (j['explain_ar'] as String?) ?? '',
+  );
 
   final String point;
   final String explain;
@@ -103,14 +103,14 @@ class LessonQuiz {
   });
 
   factory LessonQuiz.fromJson(Map<String, dynamic> j) => LessonQuiz(
-        q: j['q'] as String,
-        qAr: j['q_ar'] as String,
-        qTr: (j['q_tr'] as String?) ?? '',
-        choices: (j['choices'] as List).cast<String>(),
-        choicesTr: (j['choices_tr'] as List?)?.cast<String>() ?? const [],
-        choicesAr: (j['choices_ar'] as List?)?.cast<String>() ?? const [],
-        ans: j['ans'] as int,
-      );
+    q: j['q'] as String,
+    qAr: j['q_ar'] as String,
+    qTr: (j['q_tr'] as String?) ?? '',
+    choices: (j['choices'] as List).cast<String>(),
+    choicesTr: (j['choices_tr'] as List?)?.cast<String>() ?? const [],
+    choicesAr: (j['choices_ar'] as List?)?.cast<String>() ?? const [],
+    ans: j['ans'] as int,
+  );
 
   final String q;
   final String qAr;
@@ -153,13 +153,13 @@ class DialogueLine {
   });
 
   factory DialogueLine.fromJson(Map<String, dynamic> j) => DialogueLine(
-        speaker: (j['speaker'] as String?) ?? 'A',
-        ar: j['ar'] as String,
-        tr: j['tr'] as String,
-        en: j['en'] as String,
-        glossTr: (j['gloss_tr'] as String?) ?? '',
-        glossAr: (j['gloss_ar'] as String?) ?? '',
-      );
+    speaker: (j['speaker'] as String?) ?? 'A',
+    ar: j['ar'] as String,
+    tr: j['tr'] as String,
+    en: j['en'] as String,
+    glossTr: (j['gloss_tr'] as String?) ?? '',
+    glossAr: (j['gloss_ar'] as String?) ?? '',
+  );
 
   final String speaker;
   final String ar;
@@ -189,25 +189,25 @@ class Lesson {
   });
 
   factory Lesson.fromJson(Map<String, dynamic> j) => Lesson(
-        id: j['id'] as String,
-        unit: j['unit'] as String,
-        titleEn: j['title_en'] as String,
-        titleAr: j['title_ar'] as String,
-        titleTr: (j['title_tr'] as String?) ?? '',
-        phrases: (j['phrases'] as List)
-            .cast<Map<String, dynamic>>()
-            .map(Phrase.fromJson)
-            .toList(),
-        grammar: GrammarNote.fromJson(j['grammar'] as Map<String, dynamic>),
-        quiz: (j['quiz'] as List)
-            .cast<Map<String, dynamic>>()
-            .map(LessonQuiz.fromJson)
-            .toList(),
-        dialogue: ((j['dialogue'] as List?) ?? const [])
-            .cast<Map<String, dynamic>>()
-            .map(DialogueLine.fromJson)
-            .toList(),
-      );
+    id: j['id'] as String,
+    unit: j['unit'] as String,
+    titleEn: j['title_en'] as String,
+    titleAr: j['title_ar'] as String,
+    titleTr: (j['title_tr'] as String?) ?? '',
+    phrases: (j['phrases'] as List)
+        .cast<Map<String, dynamic>>()
+        .map(Phrase.fromJson)
+        .toList(),
+    grammar: GrammarNote.fromJson(j['grammar'] as Map<String, dynamic>),
+    quiz: (j['quiz'] as List)
+        .cast<Map<String, dynamic>>()
+        .map(LessonQuiz.fromJson)
+        .toList(),
+    dialogue: ((j['dialogue'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .map(DialogueLine.fromJson)
+        .toList(),
+  );
 
   final String id;
   final String unit;
@@ -254,11 +254,11 @@ class CourseUnit {
   });
 
   factory CourseUnit.fromJson(Map<String, dynamic> j) => CourseUnit(
-        id: j['id'] as String,
-        titleEn: j['title_en'] as String,
-        titleAr: j['title_ar'] as String,
-        titleTr: (j['title_tr'] as String?) ?? '',
-      );
+    id: j['id'] as String,
+    titleEn: j['title_en'] as String,
+    titleAr: j['title_ar'] as String,
+    titleTr: (j['title_tr'] as String?) ?? '',
+  );
 
   final String id;
   final String titleEn;

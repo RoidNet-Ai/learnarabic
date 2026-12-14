@@ -11,8 +11,9 @@ void main() {
   late Course course;
 
   setUpAll(() {
-    final j = jsonDecode(File('assets/lessons/lessons.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final j = jsonDecode(
+      File('assets/lessons/lessons.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final lessons = (j['lessons'] as List)
         .cast<Map<String, dynamic>>()
         .map(Lesson.fromJson)
@@ -28,17 +29,16 @@ void main() {
     course = Course(units: units, lessons: lessons);
   });
 
-  String bare(String s) =>
-      s.replaceAll(RegExp(r'[ً-ٰٓـ]'), '').trim();
+  String bare(String s) => s.replaceAll(RegExp(r'[ً-ٰٓـ]'), '').trim();
 
   test('corpus size: 60 lessons, 720 items, 480 questions, 240 dialogue', () {
     expect(course.lessons.length, 60);
-    final items =
-        course.lessons.fold(0, (sum, l) => sum + l.phrases.length);
-    final questions =
-        course.lessons.fold(0, (sum, l) => sum + l.quiz.length);
-    final dialogue =
-        course.lessons.fold(0, (sum, l) => sum + l.dialogue.length);
+    final items = course.lessons.fold(0, (sum, l) => sum + l.phrases.length);
+    final questions = course.lessons.fold(0, (sum, l) => sum + l.quiz.length);
+    final dialogue = course.lessons.fold(
+      0,
+      (sum, l) => sum + l.dialogue.length,
+    );
     expect(items, 720);
     expect(questions, 480);
     expect(dialogue, 240);
@@ -93,10 +93,16 @@ void main() {
     for (final l in course.lessons) {
       final seen = <String>{};
       for (final p in l.phrases) {
-        expect(seen.add(p.ar), isTrue,
-            reason: '${l.id} duplicate item ${p.ar}');
-        expect(bare(p.glossAr), isNot(bare(p.ar)),
-            reason: '${l.id} gloss_ar copies the item ${p.ar}');
+        expect(
+          seen.add(p.ar),
+          isTrue,
+          reason: '${l.id} duplicate item ${p.ar}',
+        );
+        expect(
+          bare(p.glossAr),
+          isNot(bare(p.ar)),
+          reason: '${l.id} gloss_ar copies the item ${p.ar}',
+        );
         expect(p.glossTr, isNotEmpty, reason: l.id);
         expect(p.tr, isNotEmpty, reason: l.id);
       }

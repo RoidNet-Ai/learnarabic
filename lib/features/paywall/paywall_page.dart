@@ -15,7 +15,10 @@ import '../../core/state/app_state.dart';
 enum PaywallSource { onboarding, result, limit, settings }
 
 class PaywallArgs {
-  const PaywallArgs({this.source = PaywallSource.settings, this.welcome = false});
+  const PaywallArgs({
+    this.source = PaywallSource.settings,
+    this.welcome = false,
+  });
   final PaywallSource source;
   final bool welcome;
 }
@@ -79,8 +82,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         _packages(billing.welcome).isNotEmpty) {
       await notifier.markPaywall(welcome: true);
       if (!mounted) return;
-      context.pushReplacement('/paywall',
-          extra: PaywallArgs(source: widget.args.source, welcome: true));
+      context.pushReplacement(
+        '/paywall',
+        extra: PaywallArgs(source: widget.args.source, welcome: true),
+      );
       return;
     }
     if (mounted) context.pop();
@@ -90,7 +95,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     final sp = p.storeProduct;
     return context.tr('perMonth', {
       'price':
-          '${sp.currencyCode} ${formatDecimal(Localizations.localeOf(context).languageCode, sp.price / 12)}'
+          '${sp.currencyCode} ${formatDecimal(Localizations.localeOf(context).languageCode, sp.price / 12)}',
     });
   }
 
@@ -151,8 +156,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                         ? const CircularProgressIndicator()
                         : Column(
                             children: [
-                              Text(context.tr('plansUnavailable'),
-                                  textAlign: TextAlign.center),
+                              Text(
+                                context.tr('plansUnavailable'),
+                                textAlign: TextAlign.center,
+                              ),
                               const SizedBox(height: 8),
                               OutlinedButton(
                                 onPressed: () => ref
@@ -174,10 +181,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       price: pk[k]!.storeProduct.priceString,
                       note: switch (k) {
                         BillingConfig.lifetime ||
-                        BillingConfig.lifetimeDiscount =>
-                          context.tr('planLifetimeNote'),
-                        BillingConfig.yearly ||
-                        BillingConfig.yearlyDiscount =>
+                        BillingConfig.lifetimeDiscount => context.tr(
+                          'planLifetimeNote',
+                        ),
+                        BillingConfig.yearly || BillingConfig.yearlyDiscount =>
                           _perMonth(context, pk[k]!),
                         _ => context.tr('planRenewsMonthly'),
                       },
@@ -188,17 +195,21 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   onPressed: billing.loading
                       ? null
                       : () async {
-                          final ok =
-                              await ref.read(billingProvider.notifier).buy(sel);
-                          if (ok && context.mounted && context.canPop()) context.pop();
+                          final ok = await ref
+                              .read(billingProvider.notifier)
+                              .buy(sel);
+                          if (ok && context.mounted && context.canPop())
+                            context.pop();
                         },
                   child: Text(context.tr('ctaContinue')),
                 ),
               if (billing.error == 'purchase' || billing.error == 'restore')
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text(context.tr('purchaseFailed'),
-                      style: TextStyle(color: theme.colorScheme.error)),
+                  child: Text(
+                    context.tr('purchaseFailed'),
+                    style: TextStyle(color: theme.colorScheme.error),
+                  ),
                 ),
               TextButton(
                 onPressed: billing.loading
@@ -210,8 +221,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   TextButton(
-                    onPressed: () => launchUrl(
-                        Uri.parse(AppConfig.privacyPolicyUrl)),
+                    onPressed: () =>
+                        launchUrl(Uri.parse(AppConfig.privacyPolicyUrl)),
                     child: Text(context.tr('privacyPolicy')),
                   ),
                   TextButton(
@@ -261,7 +272,9 @@ class _PlanCard extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-              color: selected ? cs.primary : Colors.transparent, width: 2),
+            color: selected ? cs.primary : Colors.transparent,
+            width: 2,
+          ),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
@@ -270,18 +283,27 @@ class _PlanCard extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             child: Row(
               children: [
-                Icon(selected ? Icons.radio_button_checked : Icons.radio_button_off,
-                    color: cs.primary),
+                Icon(
+                  selected
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_off,
+                  color: cs.primary,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(children: [
-                        Flexible(
-                            child: Text(title,
-                                style: Theme.of(context).textTheme.titleMedium)),
-                      ]),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              title,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 2),
                       Text(note, style: Theme.of(context).textTheme.bodySmall),
                     ],
@@ -289,8 +311,10 @@ class _PlanCard extends StatelessWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(left: 12),
-                  child: Text(price,
-                      style: Theme.of(context).textTheme.titleMedium),
+                  child: Text(
+                    price,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                 ),
               ],
             ),
@@ -321,15 +345,16 @@ class _FrtState extends ConsumerState<FirstResultPaywallTrigger> {
       if (!billing.gating || progress.resultPaywallShown) return;
       await ref.read(progressProvider.notifier).markPaywall(result: true);
       if (!mounted) return;
-      context.push('/paywall',
-          extra: const PaywallArgs(source: PaywallSource.result));
+      context.push(
+        '/paywall',
+        extra: const PaywallArgs(source: PaywallSource.result),
+      );
     });
   }
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
-
 
 /// Free vs Pro, so the user sees exactly what the paid plan changes.
 class _CompareTable extends ConsumerWidget {
@@ -345,13 +370,13 @@ class _CompareTable extends ConsumerWidget {
         Icons.menu_book_rounded,
         context.tr('pwRowLessons'),
         context.tr('pwLFree', {'n': '$freeCount'}),
-        context.tr('pwLPro')
+        context.tr('pwLPro'),
       ),
       (
         Icons.block_rounded,
         context.tr('pwRowAds'),
         context.tr('pwAFree'),
-        context.tr('pwAPro')
+        context.tr('pwAPro'),
       ),
     ];
     return Column(
@@ -361,12 +386,19 @@ class _CompareTable extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Row(
               children: [
-                Icon(Icons.check_circle_rounded, size: 22, color: scheme.primary),
+                Icon(
+                  Icons.check_circle_rounded,
+                  size: 22,
+                  color: scheme.primary,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     '${r.$2}: ${r.$4}',
-                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],

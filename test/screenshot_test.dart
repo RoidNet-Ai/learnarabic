@@ -30,7 +30,8 @@ Future<void> _loadFonts() async {
     ..addFont(b('assets/fonts/almarai/Almarai-ExtraBold.ttf'));
   await alm.load();
   final icons = File(
-      '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  );
   if (icons.existsSync()) {
     final l = FontLoader('MaterialIcons')
       ..addFont(Future.value(icons.readAsBytesSync().buffer.asByteData()));
@@ -61,8 +62,9 @@ Future<void> _pumpScreen(
       ),
     ),
   );
-  await tester
-      .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 900)));
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 900)),
+  );
   await tester.pumpAndSettle();
   await tester.pump(const Duration(milliseconds: 100));
 }
@@ -90,8 +92,9 @@ void main() {
     });
     final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;
 
-    final db = jsonDecode(File('assets/lessons/lessons.json')
-        .readAsStringSync()) as Map<String, dynamic>;
+    final db = jsonDecode(
+      File('assets/lessons/lessons.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final lessons = (db['lessons'] as List)
         .cast<Map<String, dynamic>>()
         .map(Lesson.fromJson)
@@ -102,9 +105,9 @@ void main() {
     final yusuf = lessons.firstWhere((s) => s.id == 'l09');
 
     Future<void> shot(String name) => expectLater(
-          find.byType(MaterialApp),
-          matchesGoldenFile('screenshots/$_lang/$name.png'),
-        );
+      find.byType(MaterialApp),
+      matchesGoldenFile('screenshots/$_lang/$name.png'),
+    );
 
     await _pumpScreen(tester, const HomePage(), prefs);
     await _pumpScreen(tester, const HomePage(), prefs);
@@ -116,8 +119,9 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    for (final lang in (Platform.environment['SHOT_LANGS']?.split(',') ??
-        const ['ar', 'en', 'tr'])) {
+    for (final lang
+        in (Platform.environment['SHOT_LANGS']?.split(',') ??
+            const ['ar', 'en', 'tr'])) {
       _lang = lang;
       await _pumpScreen(tester, const HomePage(), prefs);
       await shot('01_home');

@@ -17,8 +17,9 @@ import 'package:learnarabic/core/models/lesson.dart';
 void main() {
   late List<Lesson> lessons;
   setUpAll(() {
-    final j = jsonDecode(File('assets/lessons/lessons.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final j = jsonDecode(
+      File('assets/lessons/lessons.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     lessons = (j['lessons'] as List)
         .cast<Map<String, dynamic>>()
         .map(Lesson.fromJson)
@@ -29,12 +30,21 @@ void main() {
     expect(lessons.length, 60);
     var withAr = 0;
     for (final l in lessons) {
-      expect(l.grammar.pointAr, isNotEmpty,
-          reason: '${l.id} has no Arabic grammar note title');
-      expect(l.grammar.pointAr, isNot(l.grammar.point),
-          reason: '${l.id} Arabic note title is still the English one');
-      expect(l.grammar.pointFor('ar'), l.grammar.pointAr,
-          reason: '${l.id} does not select its Arabic note title');
+      expect(
+        l.grammar.pointAr,
+        isNotEmpty,
+        reason: '${l.id} has no Arabic grammar note title',
+      );
+      expect(
+        l.grammar.pointAr,
+        isNot(l.grammar.point),
+        reason: '${l.id} Arabic note title is still the English one',
+      );
+      expect(
+        l.grammar.pointFor('ar'),
+        l.grammar.pointAr,
+        reason: '${l.id} does not select its Arabic note title',
+      );
       withAr++;
     }
     // ignore: avoid_print
@@ -45,12 +55,21 @@ void main() {
   test('every grammar note explanation is Arabic', () {
     var withAr = 0;
     for (final l in lessons) {
-      expect(l.grammar.explainAr, isNotEmpty,
-          reason: '${l.id} has no Arabic grammar note explanation');
-      expect(l.grammar.explainAr, isNot(l.grammar.explain),
-          reason: '${l.id} Arabic explanation is still the English one');
-      expect(l.grammar.explainFor('ar'), l.grammar.explainAr,
-          reason: '${l.id} does not select its Arabic explanation');
+      expect(
+        l.grammar.explainAr,
+        isNotEmpty,
+        reason: '${l.id} has no Arabic grammar note explanation',
+      );
+      expect(
+        l.grammar.explainAr,
+        isNot(l.grammar.explain),
+        reason: '${l.id} Arabic explanation is still the English one',
+      );
+      expect(
+        l.grammar.explainFor('ar'),
+        l.grammar.explainAr,
+        reason: '${l.id} does not select its Arabic explanation',
+      );
       withAr++;
     }
     // ignore: avoid_print
@@ -63,12 +82,22 @@ void main() {
     for (final l in lessons) {
       for (final p in l.phrases) {
         total++;
-        expect(p.glossAr, isNotEmpty,
-            reason: '${l.id} phrase "${p.en}" has no Arabic gloss');
-        expect(p.glossAr, isNot(p.en),
-            reason: '${l.id} phrase "${p.en}" Arabic gloss is still the English one');
-        expect(p.gloss('ar'), p.glossAr,
-            reason: '${l.id} phrase "${p.en}" does not select its Arabic gloss');
+        expect(
+          p.glossAr,
+          isNotEmpty,
+          reason: '${l.id} phrase "${p.en}" has no Arabic gloss',
+        );
+        expect(
+          p.glossAr,
+          isNot(p.en),
+          reason:
+              '${l.id} phrase "${p.en}" Arabic gloss is still the English one',
+        );
+        expect(
+          p.gloss('ar'),
+          p.glossAr,
+          reason: '${l.id} phrase "${p.en}" does not select its Arabic gloss',
+        );
         withAr++;
       }
     }
@@ -101,8 +130,11 @@ void main() {
         if (q.choicesAr.length == q.choices.length &&
             q.choicesAr.isNotEmpty &&
             q.choicesAr.every((c) => c.trim().isNotEmpty)) {
-          expect(q.options('ar'), q.choicesAr,
-              reason: '$key does not select its Arabic options');
+          expect(
+            q.options('ar'),
+            q.choicesAr,
+            reason: '$key does not select its Arabic options',
+          );
           withAr++;
         } else {
           missing.add(key);
@@ -111,7 +143,11 @@ void main() {
     }
     // ignore: avoid_print
     print('option sets in Arabic: $withAr/$needAr');
-    expect(missing, isEmpty, reason: 'no Arabic options: ${missing.join(", ")}');
+    expect(
+      missing,
+      isEmpty,
+      reason: 'no Arabic options: ${missing.join(", ")}',
+    );
     expect(withAr, needAr);
   });
 }

@@ -12,8 +12,12 @@ class ReviewStore {
   static String idOf(String lessonId, int qIndex) => '$lessonId:$qIndex';
 
   static Future<void> record(
-      SharedPreferences p, String lessonId, int qIndex, bool correct,
-      [DateTime? now]) async {
+    SharedPreferences p,
+    String lessonId,
+    int qIndex,
+    bool correct, [
+    DateTime? now,
+  ]) async {
     await p.setInt(_kTotal, total(p) + 1);
     if (correct) await p.setInt(_kCorrect, ReviewStore.correct(p) + 1);
     await Leitner.record(p, idOf(lessonId, qIndex), correct, now);

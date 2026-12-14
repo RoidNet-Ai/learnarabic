@@ -13,11 +13,13 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   final lessons =
       (jsonDecode(File('assets/lessons/lessons.json').readAsStringSync())
-              as Map<String, dynamic>)['lessons'] as List<dynamic>;
+              as Map<String, dynamic>)['lessons']
+          as List<dynamic>;
   final rows = <Map<String, dynamic>>[
     for (final l in lessons)
-      for (final q in ((l as Map<String, dynamic>)['quiz'] as List<dynamic>? ??
-          const <dynamic>[]))
+      for (final q
+          in ((l as Map<String, dynamic>)['quiz'] as List<dynamic>? ??
+              const <dynamic>[]))
         q as Map<String, dynamic>,
   ];
 
@@ -35,7 +37,10 @@ void main() {
   test('no option list carries a length cue', () {
     final reds = <String>[];
     for (final key in optionKeys) {
-      final sub = [for (final q in rows) if (q[key] is List) q];
+      final sub = [
+        for (final q in rows)
+          if (q[key] is List) q,
+      ];
       if (sub.isEmpty) continue;
       final n = sub.length;
       final slots = (sub.first[key] as List).length;
@@ -52,7 +57,8 @@ void main() {
       final sd = math.sqrt(chance * (1 - chance) / n);
       final ceiling = math.max(1.5 * chance, chance + 3 * sd);
       final obs = longest / n;
-      final line = '$key n=$n chance=${(chance * 100).toStringAsFixed(1)}% '
+      final line =
+          '$key n=$n chance=${(chance * 100).toStringAsFixed(1)}% '
           'ceiling=${(ceiling * 100).toStringAsFixed(1)}% '
           'observed=${(obs * 100).toStringAsFixed(1)}% = '
           '${(obs / chance).toStringAsFixed(2)}x chance';
@@ -73,10 +79,16 @@ void main() {
     final expected = rows.length / slots;
     for (var s = 0; s < slots; s++) {
       final c = counts[s] ?? 0;
-      expect(c, greaterThanOrEqualTo(expected * 0.5),
-          reason: 'slot $s is starved: $counts');
-      expect(c, lessThanOrEqualTo(expected * 1.5),
-          reason: 'slot $s is overloaded: $counts');
+      expect(
+        c,
+        greaterThanOrEqualTo(expected * 0.5),
+        reason: 'slot $s is starved: $counts',
+      );
+      expect(
+        c,
+        lessThanOrEqualTo(expected * 1.5),
+        reason: 'slot $s is overloaded: $counts',
+      );
     }
   });
 }

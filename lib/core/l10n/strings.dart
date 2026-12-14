@@ -20,13 +20,11 @@ class Strings {
         var f = n == 1
             ? forms[0]
             : n == 2
-                ? forms[1]
-                : (n >= 3 && n <= 10)
-                    ? forms[2]
-                    : forms[3];
-        if (n == 2 &&
-            forms.length > 4 &&
-            _arObliqueContext(value, '{$k}')) {
+            ? forms[1]
+            : (n >= 3 && n <= 10)
+            ? forms[2]
+            : forms[3];
+        if (n == 2 && forms.length > 4 && _arObliqueContext(value, '{$k}')) {
           f = forms[4];
         }
         value = value.replaceAll('{$k}', f.replaceAll('N', '$n'));
@@ -64,16 +62,40 @@ class Strings {
   /// oblique two].
   static const Map<String, Map<String, List<String>>> _arCountForms = {
     'streakDays': {
-      'n': ['يوم واحد متتالٍ', 'يومان متتاليان', 'N أيام متتالية', 'N يومًا متتاليًا', 'يومين متتاليين']
+      'n': [
+        'يوم واحد متتالٍ',
+        'يومان متتاليان',
+        'N أيام متتالية',
+        'N يومًا متتاليًا',
+        'يومين متتاليين',
+      ],
     },
     'homeLessonsDone': {'done': lesson, 'total': lesson},
     'homeOfBank': {'total': lesson},
     'reviewCardTitle': {'n': question},
     'quizResult': {'n': answer},
   };
-  static const List<String> lesson = ['درس واحد', 'درسان', 'N دروس', 'N درسًا', 'درسين'];
-  static const List<String> question = ['سؤال واحد', 'سؤالان', 'N أسئلة', 'N سؤالًا', 'سؤالين'];
-  static const List<String> answer = ['إجابة واحدة', 'إجابتان', 'N إجابات', 'N إجابة', 'إجابتين'];
+  static const List<String> lesson = [
+    'درس واحد',
+    'درسان',
+    'N دروس',
+    'N درسًا',
+    'درسين',
+  ];
+  static const List<String> question = [
+    'سؤال واحد',
+    'سؤالان',
+    'N أسئلة',
+    'N سؤالًا',
+    'سؤالين',
+  ];
+  static const List<String> answer = [
+    'إجابة واحدة',
+    'إجابتان',
+    'N إجابات',
+    'N إجابة',
+    'إجابتين',
+  ];
 
   /// The whole table, for the shared locale-completeness guard.
   /// Test-facing only; nothing in the app reads it.
@@ -97,7 +119,8 @@ class Strings {
       'welcomeSub': '{n} offline lessons: the alphabet and writing first, then everyday phrases, core grammar, daily life and Egyptian, Gulf and Levantine speech.',
       'welcomeB1': 'The full alphabet and letter writing in 10 short lessons',
       'welcomeB2': 'Every phrase in Arabic script with transliteration',
-      'welcomeB3': 'Dialogue, varied practice and an 8-question quiz in every lesson',
+      'welcomeB3':
+          'Dialogue, varied practice and an 8-question quiz in every lesson',
       'onboardingDone': 'Start learning',
       'settingsLanguage': 'Language',
       'langTr': 'Türkçe',
@@ -149,19 +172,22 @@ class Strings {
       'reviewTitle': 'Review missed questions',
       'reviewCardTitle': 'Review: {n} due today',
       'answersNone': 'No answers recorded yet. Take a lesson quiz to start.',
-      'answersTally': '{c} of {t} quiz answers correct so far (on this device only).',
+      'answersTally':
+          '{c} of {t} quiz answers correct so far (on this device only).',
       'reviewStart': 'Review {n} due today',
       'reviewNote': 'Missed questions come back after 1, 2, 4, 8 and 16 days. This is a study aid, not a prediction of any result.',
       'missedList': 'Missed questions ({n})',
       'missedEmpty': 'Nothing missed yet.',
       'reviewDone': 'Review done: {c} of {t} correct',
       'reminderTitle': 'Daily reminder',
-      'reminderSubtitle': 'Optional. Asks for notification permission when you turn it on.',
+      'reminderSubtitle':
+          'Optional. Asks for notification permission when you turn it on.',
       'reminderTime': 'Reminder time',
       'reminderNotifTitle': 'Time to study',
       'reminderNotifBody': 'A short lesson and your due review are waiting.',
       'reminderChannel': 'Study reminders',
-      'reminderDenied': 'Notifications are not allowed, so the reminder stays off.',
+      'reminderDenied':
+          'Notifications are not allowed, so the reminder stays off.',
       // disclaimer
       'disclaimerTitle': 'Before we start',
       'adLabel': 'Ad',
@@ -205,14 +231,16 @@ class Strings {
       'perMonth': 'About {price} per month, renews every year until you cancel',
       'planLifetimeNote': 'One payment, forever',
       'legalSub': 'Monthly and yearly plans renew automatically at the price shown by the store until you cancel. Payment is charged to your store account. Manage or cancel any time in your store account settings, at least 24 hours before the renewal date.',
-      'legalOneOff': 'The lifetime option is a one-time purchase with no renewal.',
+      'legalOneOff':
+          'The lifetime option is a one-time purchase with no renewal.',
       'ctaContinue': 'Continue',
       'purchaseFailed': 'Purchase did not complete. You were not charged.',
       'restorePurchases': 'Restore purchases',
       'proActive': 'Pro is active. Happy learning!',
       'proUpgrade': 'Upgrade to Pro',
       'sampleTag': 'Free',
-      'customAppPitch': 'Pro opens all 60 lessons and quizzes and removes all ads.',
+      'customAppPitch':
+          'Pro opens all 60 lessons and quizzes and removes all ads.',
       'plan_monthly': 'Monthly',
       'plan_yearly': 'Yearly',
       'plan_lifetime': 'Lifetime',
@@ -284,7 +312,8 @@ class Strings {
       'watchAdUnlock': 'شاهد إعلاناً لفتح هذا الدرس اليوم',
       'adBonusUsed': 'مكافأة اليوم انتهت. تعود بعد منتصف الليل.',
       'freeTag': 'مجاني',
-      'savedEmpty': 'لا توجد دروس محفوظة بعد. اضغط على علامة الحفظ في أي درس لتجدها هنا.',
+      'savedEmpty':
+          'لا توجد دروس محفوظة بعد. اضغط على علامة الحفظ في أي درس لتجدها هنا.',
       'suggestedForYou': 'ابدأ بهذه الدروس',
       'reviewTitle': 'مراجعة الأسئلة الخاطئة',
       'reviewCardTitle': 'المراجعة اليوم: {n}',
@@ -337,7 +366,8 @@ class Strings {
       'paywallResultTitle': 'حافظ على سلسلة أيامك',
       'paywallSub': 'يفتح Pro الدروس الـ 60 كلها مع الحوارات والتمارين والاختبارات. اختر اشتراكًا أو شراءً لمرة واحدة.',
       'welcomeOffer': 'عرض ترحيبي للمتعلمين الجدد',
-      'plansUnavailable': 'الخطط غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.',
+      'plansUnavailable':
+          'الخطط غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.',
       'planRenewsMonthly': 'يتجدد كل شهر حتى تلغيه',
       'perMonth': 'نحو {price} شهريًا، ويتجدد كل سنة حتى تلغيه',
       'planLifetimeNote': 'دفعة واحدة، مدى الحياة',
@@ -349,7 +379,8 @@ class Strings {
       'proActive': 'Pro مفعّل. تعلّمًا سعيدًا!',
       'proUpgrade': 'الترقية إلى Pro',
       'sampleTag': 'مجاني',
-      'customAppPitch': 'يفتح Pro الدروس الـ 60 كلها مع الاختبارات ويزيل كل الإعلانات.',
+      'customAppPitch':
+          'يفتح Pro الدروس الـ 60 كلها مع الاختبارات ويزيل كل الإعلانات.',
       'plan_monthly': 'شهري',
       'plan_yearly': 'سنوي',
       'plan_lifetime': 'مدى الحياة',
@@ -438,7 +469,8 @@ class Strings {
       'reminderNotifTitle': 'Çalışma zamanı',
       'reminderNotifBody': 'Kısa bir ders ve tekrar listen seni bekliyor.',
       'reminderChannel': 'Çalışma hatırlatmaları',
-      'reminderDenied': 'Bildirimlere izin verilmedi, hatırlatma kapalı kalıyor.',
+      'reminderDenied':
+          'Bildirimlere izin verilmedi, hatırlatma kapalı kalıyor.',
       'disclaimerTitle': 'Başlamadan önce',
       'adLabel': 'Reklam',
       'listen': 'Dinle',
@@ -474,19 +506,22 @@ class Strings {
       'paywallResultTitle': 'Serini devam ettir',
       'paywallSub': 'Pro 60 dersin, diyalogların, alıştırmaların ve testlerin tamamını açar. Abonelik ya da tek seferlik satın alma seç.',
       'welcomeOffer': 'Yeni öğrenenler için karşılama teklifi',
-      'plansUnavailable': 'Planlar şu an yüklenemiyor. Bağlantını kontrol edip tekrar dene.',
+      'plansUnavailable':
+          'Planlar şu an yüklenemiyor. Bağlantını kontrol edip tekrar dene.',
       'planRenewsMonthly': 'İptal edene kadar her ay yenilenir',
       'perMonth': 'Ayda yaklaşık {price}, iptal edene kadar her yıl yenilenir',
       'planLifetimeNote': 'Tek ödeme, sonsuza kadar',
       'legalSub': 'Aylık ve yıllık planlar, sen iptal edene kadar mağazanın gösterdiği fiyatla otomatik yenilenir. Ödeme mağaza hesabından tahsil edilir. Yenileme tarihinden en az 24 saat önce olmak üzere mağaza hesap ayarlarından istediğin zaman yönetebilir veya iptal edebilirsin.',
-      'legalOneOff': 'Ömür boyu seçenek tek seferlik satın almadır, yenilenmez.',
+      'legalOneOff':
+          'Ömür boyu seçenek tek seferlik satın almadır, yenilenmez.',
       'ctaContinue': 'Devam',
       'purchaseFailed': 'Satın alma tamamlanmadı. Hesabından ücret alınmadı.',
       'restorePurchases': 'Satın alımları geri yükle',
       'proActive': 'Pro etkin. İyi çalışmalar!',
       'proUpgrade': 'Pro\'ya geç',
       'sampleTag': 'Ücretsiz',
-      'customAppPitch': 'Pro 60 dersin ve testlerin tamamını açar, tüm reklamları kaldırır.',
+      'customAppPitch':
+          'Pro 60 dersin ve testlerin tamamını açar, tüm reklamları kaldırır.',
       'plan_monthly': 'Aylık',
       'plan_yearly': 'Yıllık',
       'plan_lifetime': 'Ömür boyu',
@@ -511,5 +546,4 @@ extension Tr on BuildContext {
 /// Two numbers around a slash form a pair a right-to-left paragraph flips
 /// ("3 / 1"), so the whole counter is isolated with LRI/PDI instead of the
 /// numbers being reordered: that would read wrong in English.
-String counterText(int current, int total) =>
-    '\u2066$current / $total\u2069';
+String counterText(int current, int total) => '\u2066$current / $total\u2069';

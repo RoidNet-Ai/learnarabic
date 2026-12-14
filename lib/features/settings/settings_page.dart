@@ -47,12 +47,21 @@ class SettingsPage extends ConsumerWidget {
                     runSpacing: 8,
                     children: [
                       for (final (code, label, icon) in [
-                        ('system', context.tr('themeSystem'),
-                            Icons.brightness_auto_outlined),
-                        ('light', context.tr('themeLight'),
-                            Icons.light_mode_outlined),
-                        ('dark', context.tr('themeDark'),
-                            Icons.dark_mode_outlined),
+                        (
+                          'system',
+                          context.tr('themeSystem'),
+                          Icons.brightness_auto_outlined,
+                        ),
+                        (
+                          'light',
+                          context.tr('themeLight'),
+                          Icons.light_mode_outlined,
+                        ),
+                        (
+                          'dark',
+                          context.tr('themeDark'),
+                          Icons.dark_mode_outlined,
+                        ),
                       ])
                         ChoiceChip(
                           avatar: Icon(icon, size: 18),
@@ -74,14 +83,21 @@ class SettingsPage extends ConsumerWidget {
                     underline: const SizedBox.shrink(),
                     items: [
                       DropdownMenuItem(
-                          value: 'system',
-                          child: Text(context.tr('langSystem'))),
+                        value: 'system',
+                        child: Text(context.tr('langSystem')),
+                      ),
                       const DropdownMenuItem(
-                          value: 'en', child: Text('English')),
+                        value: 'en',
+                        child: Text('English'),
+                      ),
                       const DropdownMenuItem(
-                          value: 'ar', child: Text('العربية')),
+                        value: 'ar',
+                        child: Text('العربية'),
+                      ),
                       DropdownMenuItem(
-                          value: 'tr', child: Text(context.tr('langTr'))),
+                        value: 'tr',
+                        child: Text(context.tr('langTr')),
+                      ),
                     ],
                     onChanged: (v) {
                       if (v != null) {
@@ -106,9 +122,12 @@ class SettingsPage extends ConsumerWidget {
                     final origin = box == null
                         ? null
                         : box.localToGlobal(Offset.zero) & box.size;
-                    SharePlus.instance.share(ShareParams(
+                    SharePlus.instance.share(
+                      ShareParams(
                         text: AppConfig.playStoreUrl,
-                        sharePositionOrigin: origin));
+                        sharePositionOrigin: origin,
+                      ),
+                    );
                   },
                 ),
                 ListTile(
@@ -121,7 +140,9 @@ class SettingsPage extends ConsumerWidget {
                         await r.requestReview();
                       } else {
                         await r.openStoreListing(
-                            appStoreId: AppConfig.appStoreId, microsoftStoreId: '');
+                          appStoreId: AppConfig.appStoreId,
+                          microsoftStoreId: '',
+                        );
                       }
                     } catch (_) {
                       // Store not available yet.
@@ -131,13 +152,17 @@ class SettingsPage extends ConsumerWidget {
                 if (billing.configured) ...[
                   ListTile(
                     leading: const Icon(Icons.workspace_premium_outlined),
-                    title: Text(billing.pro
-                        ? context.tr('proActive')
-                        : context.tr('proUpgrade')),
+                    title: Text(
+                      billing.pro
+                          ? context.tr('proActive')
+                          : context.tr('proUpgrade'),
+                    ),
                     onTap: billing.pro
                         ? null
-                        : () => context.push('/paywall',
-                            extra: const PaywallArgs()),
+                        : () => context.push(
+                            '/paywall',
+                            extra: const PaywallArgs(),
+                          ),
                   ),
                   ListTile(
                     leading: const Icon(Icons.restore),
@@ -160,8 +185,9 @@ class SettingsPage extends ConsumerWidget {
                       content: Text(ctx.tr('settingsPrivacyBody')),
                       actions: [
                         TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: Text(ctx.tr('ok'))),
+                          onPressed: () => Navigator.pop(ctx),
+                          child: Text(ctx.tr('ok')),
+                        ),
                       ],
                     ),
                   ),
@@ -192,8 +218,9 @@ class SettingsPage extends ConsumerWidget {
                       content: Text(ctx.tr('settingsResetConfirm')),
                       actions: [
                         TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: Text(ctx.tr('cancel'))),
+                          onPressed: () => Navigator.pop(ctx),
+                          child: Text(ctx.tr('cancel')),
+                        ),
                         FilledButton(
                           onPressed: () async {
                             Navigator.pop(ctx);
@@ -213,8 +240,11 @@ class SettingsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           Center(
-              child: Text(context.tr('developedBy'),
-                  style: Theme.of(context).textTheme.bodySmall)),
+            child: Text(
+              context.tr('developedBy'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
         ],
       ),
     );

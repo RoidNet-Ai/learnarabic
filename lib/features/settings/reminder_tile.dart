@@ -22,12 +22,12 @@ class _ReminderTileState extends ConsumerState<ReminderTile> {
   int get _min => ref.read(prefsProvider).getInt(_kMin) ?? 19 * 60;
 
   Future<bool> _schedule() => ReminderService.instance.schedule(
-        hour: _min ~/ 60,
-        minute: _min % 60,
-        title: context.tr('reminderNotifTitle'),
-        body: context.tr('reminderNotifBody'),
-        channelName: context.tr('reminderChannel'),
-      );
+    hour: _min ~/ 60,
+    minute: _min % 60,
+    title: context.tr('reminderNotifTitle'),
+    body: context.tr('reminderNotifBody'),
+    channelName: context.tr('reminderChannel'),
+  );
 
   Future<void> _toggle(bool on) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -51,8 +51,9 @@ class _ReminderTileState extends ConsumerState<ReminderTile> {
 
   Future<void> _pickTime() async {
     final t = await showTimePicker(
-        context: context,
-        initialTime: TimeOfDay(hour: _min ~/ 60, minute: _min % 60));
+      context: context,
+      initialTime: TimeOfDay(hour: _min ~/ 60, minute: _min % 60),
+    );
     if (t == null) return;
     await ref.read(prefsProvider).setInt(_kMin, t.hour * 60 + t.minute);
     if (_on && mounted) await _schedule();
@@ -64,22 +65,24 @@ class _ReminderTileState extends ConsumerState<ReminderTile> {
     final hh = (_min ~/ 60).toString().padLeft(2, '0');
     final mm = (_min % 60).toString().padLeft(2, '0');
     return Card(
-      child: Column(children: [
-        SwitchListTile(
-          key: const Key('reminder_switch'),
-          secondary: const Icon(Icons.notifications_outlined),
-          title: Text(context.tr('reminderTitle')),
-          subtitle: Text(context.tr('reminderSubtitle')),
-          value: _on,
-          onChanged: _toggle,
-        ),
-        if (_on)
-          ListTile(
-            title: Text(context.tr('reminderTime')),
-            trailing: Text('$hh:$mm'),
-            onTap: _pickTime,
+      child: Column(
+        children: [
+          SwitchListTile(
+            key: const Key('reminder_switch'),
+            secondary: const Icon(Icons.notifications_outlined),
+            title: Text(context.tr('reminderTitle')),
+            subtitle: Text(context.tr('reminderSubtitle')),
+            value: _on,
+            onChanged: _toggle,
           ),
-      ]),
+          if (_on)
+            ListTile(
+              title: Text(context.tr('reminderTime')),
+              trailing: Text('$hh:$mm'),
+              onTap: _pickTime,
+            ),
+        ],
+      ),
     );
   }
 }

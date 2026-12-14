@@ -33,8 +33,11 @@ void main() {
   });
 
   test('a replace keeps the depth and still arrives', () {
-    check('depth 2 replace', walker.arrivalReason(lesson, replaced),
-        'the top of the stack changed to QuizPage');
+    check(
+      'depth 2 replace',
+      walker.arrivalReason(lesson, replaced),
+      'the top of the stack changed to QuizPage',
+    );
   });
 
   test('a tap that changed nothing does not arrive', () {
@@ -57,7 +60,9 @@ void main() {
   // framework.dart:6441, "check that it really is our descendant" - while building the
   // inherited widgets above the Navigator. stackTop now reads the route off the
   // _ModalScopeStatus ancestor without depending on it, and the case runs again.
-  testWidgets('a Navigator 1.0 push arrives, where the pages API is empty', (t) async {
+  testWidgets('a Navigator 1.0 push arrives, where the pages API is empty', (
+    t,
+  ) async {
     // The shape the predicate could not see: a plain Navigator, so widget.pages stays
     // empty however deep the stack goes. stackTop returned null, null reads as
     // unmeasured, and a tap that had worked was recorded as a gap - which is how a
@@ -70,24 +75,38 @@ void main() {
     // the app never has. The assertions below are unchanged: the stack must be readable
     // before and after, and the push must read as arrival.
     Widget page(String label) => Center(child: Text(label));
-    await t.pumpWidget(MaterialApp(
-      home: page('home'),
-    ));
+    await t.pumpWidget(MaterialApp(home: page('home')));
     final nav = t.state<NavigatorState>(find.byType(Navigator).first);
     final before = walker.stackTop(t);
-    nav.push(PageRouteBuilder<void>(
-      settings: const RouteSettings(name: '/detail'),
-      pageBuilder: (context, a1, a2) => page('detail'),
-    ));
+    nav.push(
+      PageRouteBuilder<void>(
+        settings: const RouteSettings(name: '/detail'),
+        pageBuilder: (context, a1, a2) => page('detail'),
+      ),
+    );
     await t.pumpAndSettle();
     final after = walker.stackTop(t);
     // ignore: avoid_print
-    print('navigator 1.0 push: before=$before after=$after '
-        'reason=${walker.arrivalReason(before, after)}');
-    expect(before, isNotNull, reason: 'the stack must be readable on a Navigator 1.0 app');
+    print(
+      'navigator 1.0 push: before=$before after=$after '
+      'reason=${walker.arrivalReason(before, after)}',
+    );
+    expect(
+      before,
+      isNotNull,
+      reason: 'the stack must be readable on a Navigator 1.0 app',
+    );
     expect(after, isNotNull, reason: 'a pushed route must be readable too');
-    expect(after!.depth, before!.depth + 1, reason: 'a push deepens the stack by one');
-    expect(walker.arrivalReason(before, after), isNotNull, reason: 'the push arrived');
+    expect(
+      after!.depth,
+      before!.depth + 1,
+      reason: 'a push deepens the stack by one',
+    );
+    expect(
+      walker.arrivalReason(before, after),
+      isNotNull,
+      reason: 'the push arrived',
+    );
   });
 
   test('an unmeasured navigator does not arrive', () {

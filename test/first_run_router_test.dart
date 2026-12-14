@@ -10,15 +10,19 @@ void main() {
   testWidgets('first run renders without throwing', (t) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    final container = ProviderContainer(overrides: [prefsProvider.overrideWithValue(prefs)]);
+    final container = ProviderContainer(
+      overrides: [prefsProvider.overrideWithValue(prefs)],
+    );
     addTearDown(container.dispose);
     t.view.physicalSize = const Size(1170, 2532);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
-    await t.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: const LearnArabicApp(),
-    ));
+    await t.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const LearnArabicApp(),
+      ),
+    );
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     expect(t.takeException(), isNull);

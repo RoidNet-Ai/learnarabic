@@ -35,7 +35,11 @@ class Leitner {
       DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ 86400000;
 
   static Map<String, List<int>> apply(
-      Map<String, List<int>> cur, String id, bool correct, int today) {
+    Map<String, List<int>> cur,
+    String id,
+    bool correct,
+    int today,
+  ) {
     final m = {for (final e in cur.entries) e.key: List<int>.of(e.value)};
     final entry = m[id];
     if (!correct) {
@@ -51,8 +55,12 @@ class Leitner {
     return m;
   }
 
-  static Future<void> record(SharedPreferences p, String id, bool correct,
-      [DateTime? now]) async {
+  static Future<void> record(
+    SharedPreferences p,
+    String id,
+    bool correct, [
+    DateTime? now,
+  ]) async {
     final m = apply(load(p), id, correct, dayNumber(now ?? DateTime.now()));
     await p.setString(_key, jsonEncode(m));
   }

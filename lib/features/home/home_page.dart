@@ -63,7 +63,9 @@ class HomePage extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 16, bottom: 4),
                       child: Text(
-                        unit.title(Localizations.localeOf(context).languageCode),
+                        unit.title(
+                          Localizations.localeOf(context).languageCode,
+                        ),
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(
                               color: Theme.of(context).colorScheme.primary,
@@ -171,7 +173,8 @@ class _LessonTileState extends ConsumerState<_LessonTile> {
                 // lesson's quiz shrinks, the old score would print as "10/3".
                 // The row describes the quiz the lesson has now, so clamp to it.
                 context.tr('quizScore', {
-                  'n': '${best > lesson.quiz.length ? lesson.quiz.length : best}',
+                  'n':
+                      '${best > lesson.quiz.length ? lesson.quiz.length : best}',
                 }),
                 style: const TextStyle(fontSize: 12),
               ),
@@ -220,7 +223,9 @@ class _LessonTileState extends ConsumerState<_LessonTile> {
       return;
     }
     var earned = false;
-    final shown = await FullScreenAds.showRewarded(onEarned: () => earned = true);
+    final shown = await FullScreenAds.showRewarded(
+      onEarned: () => earned = true,
+    );
     if (!mounted) return;
     if (!shown || !earned) {
       context.push('/paywall');
@@ -323,8 +328,7 @@ class _Hero extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      next.title(
-                          Localizations.localeOf(context).languageCode),
+                      next.title(Localizations.localeOf(context).languageCode),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: t.bodyMedium?.copyWith(color: Colors.white70),

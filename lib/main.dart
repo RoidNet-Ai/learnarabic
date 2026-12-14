@@ -64,7 +64,7 @@ Future<void> main() async {
       try {
         await MobileAds.instance.initialize();
         AdConfig.adsReady.value = true;
-      FullScreenAds.start();
+        FullScreenAds.start();
       } catch (e) {
         debugPrint('MobileAds init failed: $e');
         if (attempt < 4) {
@@ -83,16 +83,16 @@ Future<void> main() async {
         // ATT unavailable (Android / older iOS): ads proceed untracked.
       }
       ConsentInformation.instance.requestConsentInfoUpdate(
-      ConsentRequestParameters(),
-      () async {
-        await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
-        await startAdsWhenAllowed();
-      },
-      (_) {
-        // Consent-info failure (e.g. fresh AdMob app with no UMP message
-        // published yet) must not silently kill ads: start when allowed.
-        startAdsWhenAllowed();
-      },
+        ConsentRequestParameters(),
+        () async {
+          await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
+          await startAdsWhenAllowed();
+        },
+        (_) {
+          // Consent-info failure (e.g. fresh AdMob app with no UMP message
+          // published yet) must not silently kill ads: start when allowed.
+          startAdsWhenAllowed();
+        },
       );
     }
 
@@ -104,10 +104,12 @@ Future<void> main() async {
   // exception and the first frames of the stack instead of Flutter's grey box.
   ErrorWidget.builder = (details) => _BuildErrorCard(details);
 
-  runApp(ProviderScope(
-    overrides: [prefsProvider.overrideWithValue(prefs)],
-    child: const LearnArabicApp(),
-  ));
+  runApp(
+    ProviderScope(
+      overrides: [prefsProvider.overrideWithValue(prefs)],
+      child: const LearnArabicApp(),
+    ),
+  );
 }
 
 /// Shown in place of Flutter's grey box when a build throws.

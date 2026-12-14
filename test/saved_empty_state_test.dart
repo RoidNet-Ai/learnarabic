@@ -12,18 +12,22 @@ void main() {
   testWidgets('the empty Saved tab offers lessons to start', (tester) async {
     SharedPreferences.setMockInitialValues({'locale': 'ar'});
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(ProviderScope(
-      overrides: [prefsProvider.overrideWithValue(prefs)],
-      child: MaterialApp(
-        theme: AppTheme.build(Brightness.light),
-        locale: const Locale('ar'),
-        supportedLocales: const [Locale('ar'), Locale('en'), Locale('tr')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        home: const SavedPage(),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [prefsProvider.overrideWithValue(prefs)],
+        child: MaterialApp(
+          theme: AppTheme.build(Brightness.light),
+          locale: const Locale('ar'),
+          supportedLocales: const [Locale('ar'), Locale('en'), Locale('tr')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: const SavedPage(),
+        ),
       ),
-    ));
+    );
     for (var i = 0; i < 6; i++) {
-      await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 200)));
+      await tester.runAsync(
+        () => Future.delayed(const Duration(milliseconds: 200)),
+      );
       await tester.pump(const Duration(milliseconds: 200));
     }
     expect(find.textContaining('لا توجد دروس محفوظة'), findsOneWidget);

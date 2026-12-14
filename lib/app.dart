@@ -23,15 +23,19 @@ final _router = GoRouter(
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/home', builder: (_, _) => const HomePage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/saved', builder: (_, _) => const SavedPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
-        ]),
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/home', builder: (_, _) => const HomePage())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/saved', builder: (_, _) => const SavedPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
+          ],
+        ),
       ],
     ),
     // The lesson page needs the Lesson it was pushed with. A route can be
@@ -46,19 +50,13 @@ final _router = GoRouter(
           : const HomePage(),
     ),
     GoRoute(path: '/review', builder: (_, _) => const ReviewPage()),
-    GoRoute(
-      path: '/onboarding',
-      builder: (_, _) => const OnboardingPage(),
-    ),
+    GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
     GoRoute(
       path: '/paywall',
-      builder: (_, state) => PaywallPage(
-          args: state.extra as PaywallArgs? ?? const PaywallArgs()),
+      builder: (_, state) =>
+          PaywallPage(args: state.extra as PaywallArgs? ?? const PaywallArgs()),
     ),
-    GoRoute(
-      path: '/disclaimer',
-      builder: (_, _) => const DisclaimerPage(),
-    ),
+    GoRoute(path: '/disclaimer', builder: (_, _) => const DisclaimerPage()),
   ],
 );
 
@@ -144,9 +142,12 @@ class _ShellState extends State<_Shell> {
           return;
         }
         _lastBack = now;
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
             duration: const Duration(seconds: 2),
-            content: Text(context.tr('pressBackAgain'))));
+            content: Text(context.tr('pressBackAgain')),
+          ),
+        );
       },
       child: Scaffold(
         body: shell,
@@ -156,17 +157,20 @@ class _ShellState extends State<_Shell> {
               shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: [
             NavigationDestination(
-                icon: const Icon(Icons.auto_stories_outlined),
-                selectedIcon: const Icon(Icons.auto_stories),
-                label: context.tr('tabHome')),
+              icon: const Icon(Icons.auto_stories_outlined),
+              selectedIcon: const Icon(Icons.auto_stories),
+              label: context.tr('tabHome'),
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.bookmark_outline),
-                selectedIcon: const Icon(Icons.bookmark),
-                label: context.tr('tabSaved')),
+              icon: const Icon(Icons.bookmark_outline),
+              selectedIcon: const Icon(Icons.bookmark),
+              label: context.tr('tabSaved'),
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.settings_outlined),
-                selectedIcon: const Icon(Icons.settings),
-                label: context.tr('tabSettings')),
+              icon: const Icon(Icons.settings_outlined),
+              selectedIcon: const Icon(Icons.settings),
+              label: context.tr('tabSettings'),
+            ),
           ],
         ),
       ),

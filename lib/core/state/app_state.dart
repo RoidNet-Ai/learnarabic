@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final prefsProvider = Provider<SharedPreferences>(
-    (_) => throw UnimplementedError('override in main()'));
+  (_) => throw UnimplementedError('override in main()'),
+);
 
 /// Values the settings controls can show. A stored value outside these lists
 /// would leave the language dropdown with no selected label.
@@ -59,62 +60,64 @@ class ProgressData {
     List<String>? doneIds,
     Map<String, int>? quizBest,
     List<String>? savedIds,
-  }) =>
-      ProgressData(
-        themeCode: themeCode ?? this.themeCode,
-        localeCode: localeCode ?? this.localeCode,
-        onboarded: onboarded ?? this.onboarded,
-        disclaimerAccepted: disclaimerAccepted ?? this.disclaimerAccepted,
-        firstPaywallShown: firstPaywallShown ?? this.firstPaywallShown,
-        resultPaywallShown: resultPaywallShown ?? this.resultPaywallShown,
-        welcomeShown: welcomeShown ?? this.welcomeShown,
-        testWindow: testWindow ?? this.testWindow,
-        showPron: showPron ?? this.showPron,
-        streakDays: streakDays ?? this.streakDays,
-        lastActiveDay: lastActiveDay ?? this.lastActiveDay,
-        doneIds: doneIds ?? this.doneIds,
-        quizBest: quizBest ?? this.quizBest,
-        savedIds: savedIds ?? this.savedIds,
-      );
+  }) => ProgressData(
+    themeCode: themeCode ?? this.themeCode,
+    localeCode: localeCode ?? this.localeCode,
+    onboarded: onboarded ?? this.onboarded,
+    disclaimerAccepted: disclaimerAccepted ?? this.disclaimerAccepted,
+    firstPaywallShown: firstPaywallShown ?? this.firstPaywallShown,
+    resultPaywallShown: resultPaywallShown ?? this.resultPaywallShown,
+    welcomeShown: welcomeShown ?? this.welcomeShown,
+    testWindow: testWindow ?? this.testWindow,
+    showPron: showPron ?? this.showPron,
+    streakDays: streakDays ?? this.streakDays,
+    lastActiveDay: lastActiveDay ?? this.lastActiveDay,
+    doneIds: doneIds ?? this.doneIds,
+    quizBest: quizBest ?? this.quizBest,
+    savedIds: savedIds ?? this.savedIds,
+  );
 
   Map<String, dynamic> toJson() => {
-        'themeCode': themeCode,
-        'localeCode': localeCode,
-        'onboarded': onboarded,
-        'disclaimerAccepted': disclaimerAccepted,
-        'firstPaywallShown': firstPaywallShown,
-        'resultPaywallShown': resultPaywallShown,
-        'welcomeShown': welcomeShown,
-        'testWindow': testWindow,
-        'showPron': showPron,
-        'streakDays': streakDays,
-        'lastActiveDay': lastActiveDay,
-        'doneIds': doneIds,
-        'quizBest': quizBest,
-        'savedIds': savedIds,
-      };
+    'themeCode': themeCode,
+    'localeCode': localeCode,
+    'onboarded': onboarded,
+    'disclaimerAccepted': disclaimerAccepted,
+    'firstPaywallShown': firstPaywallShown,
+    'resultPaywallShown': resultPaywallShown,
+    'welcomeShown': welcomeShown,
+    'testWindow': testWindow,
+    'showPron': showPron,
+    'streakDays': streakDays,
+    'lastActiveDay': lastActiveDay,
+    'doneIds': doneIds,
+    'quizBest': quizBest,
+    'savedIds': savedIds,
+  };
 
   static ProgressData fromJson(Map<String, dynamic> j) => ProgressData(
-        themeCode: j['themeCode'] as String? ?? 'system',
-        localeCode: j['localeCode'] as String? ?? 'system',
-        onboarded: j['onboarded'] as bool? ?? false,
-        disclaimerAccepted: j['disclaimerAccepted'] as bool? ?? false,
-        firstPaywallShown: j['firstPaywallShown'] as bool? ?? false,
-        resultPaywallShown: j['resultPaywallShown'] as bool? ?? false,
-        welcomeShown: j['welcomeShown'] as bool? ?? false,
-        testWindow: j['testWindow'] as String? ?? '',
-        showPron: j['showPron'] as bool? ?? true,
-        streakDays: j['streakDays'] as int? ?? 0,
-        lastActiveDay: j['lastActiveDay'] as String? ?? '',
-        doneIds: (j['doneIds'] as List? ?? const []).cast<String>(),
-        quizBest: (j['quizBest'] as Map? ?? const {}).map((k, v) => MapEntry('$k', v as int)),
-        savedIds: (j['savedIds'] as List? ?? const []).cast<String>(),
-      );
+    themeCode: j['themeCode'] as String? ?? 'system',
+    localeCode: j['localeCode'] as String? ?? 'system',
+    onboarded: j['onboarded'] as bool? ?? false,
+    disclaimerAccepted: j['disclaimerAccepted'] as bool? ?? false,
+    firstPaywallShown: j['firstPaywallShown'] as bool? ?? false,
+    resultPaywallShown: j['resultPaywallShown'] as bool? ?? false,
+    welcomeShown: j['welcomeShown'] as bool? ?? false,
+    testWindow: j['testWindow'] as String? ?? '',
+    showPron: j['showPron'] as bool? ?? true,
+    streakDays: j['streakDays'] as int? ?? 0,
+    lastActiveDay: j['lastActiveDay'] as String? ?? '',
+    doneIds: (j['doneIds'] as List? ?? const []).cast<String>(),
+    quizBest: (j['quizBest'] as Map? ?? const {}).map(
+      (k, v) => MapEntry('$k', v as int),
+    ),
+    savedIds: (j['savedIds'] as List? ?? const []).cast<String>(),
+  );
+
   /// Replaces any stored value the controls cannot show with the default.
   ProgressData sanitized() => copyWith(
-        themeCode: kThemeCodes.contains(themeCode) ? themeCode : 'system',
-        localeCode: kLocaleCodes.contains(localeCode) ? localeCode : 'system',
-      );
+    themeCode: kThemeCodes.contains(themeCode) ? themeCode : 'system',
+    localeCode: kLocaleCodes.contains(localeCode) ? localeCode : 'system',
+  );
 }
 
 class ProgressNotifier extends Notifier<ProgressData> {
@@ -126,8 +129,9 @@ class ProgressNotifier extends Notifier<ProgressData> {
     final raw = prefs.getString(_key);
     if (raw == null) return const ProgressData();
     try {
-      final data =
-          ProgressData.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      final data = ProgressData.fromJson(
+        jsonDecode(raw) as Map<String, dynamic>,
+      );
       final clean = data.sanitized();
       if (clean.themeCode != data.themeCode ||
           clean.localeCode != data.localeCode) {
@@ -163,8 +167,11 @@ class ProgressNotifier extends Notifier<ProgressData> {
     await _save();
   }
 
-  Future<void> markPaywall(
-      {bool first = false, bool result = false, bool welcome = false}) async {
+  Future<void> markPaywall({
+    bool first = false,
+    bool result = false,
+    bool welcome = false,
+  }) async {
     if (first) state = state.copyWith(firstPaywallShown: true);
     if (result) state = state.copyWith(resultPaywallShown: true);
     if (welcome) state = state.copyWith(welcomeShown: true);
@@ -215,5 +222,6 @@ class ProgressNotifier extends Notifier<ProgressData> {
   }
 }
 
-final progressProvider =
-    NotifierProvider<ProgressNotifier, ProgressData>(ProgressNotifier.new);
+final progressProvider = NotifierProvider<ProgressNotifier, ProgressData>(
+  ProgressNotifier.new,
+);

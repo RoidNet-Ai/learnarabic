@@ -21,8 +21,9 @@ class SavedPage extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (course) {
-          final items =
-              course.lessons.where((s) => savedIds.contains(s.id)).toList();
+          final items = course.lessons
+              .where((s) => savedIds.contains(s.id))
+              .toList();
           if (items.isEmpty) {
             // An empty tab is a dead end, so the line that explains it stays
             // first and a short list of lessons not opened yet follows it.
@@ -37,8 +38,10 @@ class SavedPage extends ConsumerWidget {
                 Text(context.tr('savedEmpty'), textAlign: TextAlign.center),
                 if (suggested.isNotEmpty) ...[
                   const SizedBox(height: 28),
-                  Text(context.tr('suggestedForYou'),
-                      style: Theme.of(context).textTheme.titleSmall),
+                  Text(
+                    context.tr('suggestedForYou'),
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                   const SizedBox(height: 8),
                   for (final s in suggested)
                     Card(
@@ -61,7 +64,9 @@ class SavedPage extends ConsumerWidget {
               return Card(
                 child: ListTile(
                   leading: CircleAvatar(child: Text('${s.index + 1}')),
-                  title: Text(s.title(Localizations.localeOf(context).languageCode)),
+                  title: Text(
+                    s.title(Localizations.localeOf(context).languageCode),
+                  ),
                   onTap: () => context.push('/lesson', extra: s),
                 ),
               );

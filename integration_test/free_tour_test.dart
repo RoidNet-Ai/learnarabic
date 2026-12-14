@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'device_wait.dart';
+
 import 'package:integration_test/integration_test.dart';
 import 'package:learnarabic/app.dart';
 import 'package:learnarabic/core/billing/billing.dart';
@@ -20,8 +21,9 @@ class _FreeBilling extends BillingNotifier {
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('free tour: onboarding count, free lesson, lock, paywall',
-      (tester) async {
+  testWidgets('free tour: onboarding count, free lesson, lock, paywall', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({
       'learnarabic_progress_v1': jsonEncode({
         'themeCode': 'light',
@@ -33,13 +35,15 @@ void main() {
       }),
     });
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        prefsProvider.overrideWithValue(prefs),
-        billingProvider.overrideWith(_FreeBilling.new),
-      ],
-      child: const LearnArabicApp(),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          prefsProvider.overrideWithValue(prefs),
+          billingProvider.overrideWith(_FreeBilling.new),
+        ],
+        child: const LearnArabicApp(),
+      ),
+    );
     await tester.pumpAndSettle(const Duration(seconds: 2));
 
     // Onboarding: real lesson count, language chips intact.
@@ -53,8 +57,11 @@ void main() {
     // disclaimer it leads to can be a frame late. It is also below the fold on
     // a device, and a text that has not been built yet cannot be waited for:
     // scrollUntilFound takes a plain finder and drags until it matches.
-    await scrollUntilFound(tester, find.text('I understand'),
-        step: const Offset(0, -200));
+    await scrollUntilFound(
+      tester,
+      find.text('I understand'),
+      step: const Offset(0, -200),
+    );
     await tester.tap(find.text('I understand'));
     // Home reads the stored progress on the way in.
     await until(tester, find.byType(ListTile).first);
@@ -64,25 +71,31 @@ void main() {
     await tester.tap(find.byType(ListTile).at(1));
     await until(tester, find.text('Phrases'));
     expect(find.text('Phrases'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Lesson quiz'), 300,
-        scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.text('Lesson quiz'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Lesson quiz'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle(const Duration(seconds: 1));
 
     // A locked lesson (5th in script unit: 4 free of 10) shows the lock
     // screen with rewarded-ad and Pro entries.
-    for (var i = 0;
-        i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
-        i++) {
+    for (
+      var i = 0;
+      i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+      i++
+    ) {
       await tester.drag(find.byType(ListView).first, const Offset(0, -500));
       await tester.pumpAndSettle(const Duration(milliseconds: 500));
     }
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
     final lockedTile = find
         .ancestor(
-            of: find.byIcon(Icons.lock_outline).first,
-            matching: find.byType(ListTile))
+          of: find.byIcon(Icons.lock_outline).first,
+          matching: find.byType(ListTile),
+        )
         .first;
     await tester.ensureVisible(lockedTile);
     await tester.pumpAndSettle();

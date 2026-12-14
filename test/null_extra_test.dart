@@ -39,8 +39,9 @@ void main() {
     );
   }
 
-  testWidgets('/lesson with no extra lands on home instead of throwing',
-      (tester) async {
+  testWidgets('/lesson with no extra lands on home instead of throwing', (
+    tester,
+  ) async {
     final container = await boot();
     addTearDown(container.dispose);
     await tester.pumpWidget(
@@ -58,12 +59,17 @@ void main() {
     // pump in between.
     for (var i = 0; i < 20; i++) {
       await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
       await tester.pump(const Duration(milliseconds: 100));
     }
 
     expect(tester.takeException(), isNull, reason: 'no exception on /lesson');
-    expect(find.byType(LessonPage), findsNothing, reason: 'lesson page not built');
+    expect(
+      find.byType(LessonPage),
+      findsNothing,
+      reason: 'lesson page not built',
+    );
     expect(find.byType(HomePage), findsOneWidget, reason: 'home is shown');
   });
 }

@@ -23,7 +23,8 @@ class _FakeBilling extends BillingNotifier {
   BillingState build() => _s;
 }
 
-Package _pkg(String id, double price, String ps, String cur, [String? title]) => Package(
+Package _pkg(String id, double price, String ps, String cur, [String? title]) =>
+    Package(
       id,
       PackageType.custom,
       StoreProduct(id, 'd', title ?? id, price, ps, cur),
@@ -52,7 +53,8 @@ void main() {
         ..addFont(f('assets/fonts/almarai/Almarai-Regular.ttf'))
         ..addFont(f('assets/fonts/almarai/Almarai-Bold.ttf'));
       await alm.load();
-      final icons = FontLoader('MaterialIcons')..addFont(bytes('MaterialIcons-Regular.otf'));
+      final icons = FontLoader('MaterialIcons')
+        ..addFont(bytes('MaterialIcons-Regular.otf'));
       await icons.load();
 
       tester.view.physicalSize = const Size(1170, 3600);
@@ -61,11 +63,16 @@ void main() {
       SharedPreferences.setMockInitialValues({'locale': 'en'});
       final prefs = await SharedPreferences.getInstance();
 
-      final offering = Offering('default', 'default', const <String, Object>{}, [
-        _pkg('pro_monthly', 6.99, '\u00246.99', 'USD', 'Monthly'),
-        _pkg('pro_yearly', 39.99, '\u002439.99', 'USD', 'Yearly'),
-        _pkg('pro_lifetime', 79.99, '\u002479.99', 'USD', 'Lifetime'),
-      ]);
+      final offering = Offering(
+        'default',
+        'default',
+        const <String, Object>{},
+        [
+          _pkg('pro_monthly', 6.99, '\u00246.99', 'USD', 'Monthly'),
+          _pkg('pro_yearly', 39.99, '\u002439.99', 'USD', 'Yearly'),
+          _pkg('pro_lifetime', 79.99, '\u002479.99', 'USD', 'Lifetime'),
+        ],
+      );
       final state = BillingState(configured: true, current: offering);
 
       final key = GlobalKey();
@@ -81,7 +88,8 @@ void main() {
               debugShowCheckedModeBanner: false,
               theme: AppTheme.build(Brightness.light),
               home: const PaywallPage(
-                  args: PaywallArgs(source: PaywallSource.settings)),
+                args: PaywallArgs(source: PaywallSource.settings),
+              ),
             ),
           ),
         ),

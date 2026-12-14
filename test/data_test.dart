@@ -6,8 +6,9 @@ import 'package:learnarabic/core/models/lesson.dart';
 
 void main() {
   test('course is well formed', () {
-    final j = jsonDecode(File('assets/lessons/lessons.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final j = jsonDecode(
+      File('assets/lessons/lessons.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final unitIds = (j['units'] as List)
         .cast<Map<String, dynamic>>()
         .map(CourseUnit.fromJson)
@@ -37,8 +38,11 @@ void main() {
         expect(q.ans, inInclusiveRange(0, 2));
         // Every prompt has an Arabic version, and the locale picks it.
         expect(q.qAr.trim(), isNotEmpty, reason: '${l.id}/${q.q}');
-        expect(RegExp(r'[\u0600-\u06FF]').hasMatch(q.qAr), isTrue,
-            reason: 'no Arabic script in ${l.id}/${q.q}');
+        expect(
+          RegExp(r'[\u0600-\u06FF]').hasMatch(q.qAr),
+          isTrue,
+          reason: 'no Arabic script in ${l.id}/${q.q}',
+        );
         expect(q.qAr, isNot(q.q), reason: '${l.id}/${q.q}');
         expect(q.prompt('ar'), q.qAr, reason: '${l.id}/${q.q}');
         expect(q.prompt('en'), q.q, reason: '${l.id}/${q.q}');
@@ -55,6 +59,7 @@ void main() {
       final block = src.substring(start, end > 0 ? end : src.length);
       return key.allMatches(block).map((m) => m.group(1)).toSet();
     }
+
     expect(keysOf('en').difference(keysOf('ar')), isEmpty);
     expect(keysOf('ar').difference(keysOf('en')), isEmpty);
   });

@@ -17,8 +17,9 @@ import 'package:learnarabic/core/theme/app_theme.dart';
 import 'package:learnarabic/features/review/review_page.dart';
 
 List<Lesson> _loadLessons() {
-  final db = jsonDecode(File('assets/lessons/lessons.json').readAsStringSync())
-      as Map<String, dynamic>;
+  final db = jsonDecode(
+    File('assets/lessons/lessons.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final lessons = (db['lessons'] as List)
       .cast<Map<String, dynamic>>()
       .map(Lesson.fromJson)
@@ -41,14 +42,19 @@ void expectCounterOrder(WidgetTester tester, int current, int total) {
   final totalStart = label.indexOf(' / ') + 3;
   final a = para
       .getBoxesForSelection(
-          TextSelection(baseOffset: curStart, extentOffset: curStart + 1))
+        TextSelection(baseOffset: curStart, extentOffset: curStart + 1),
+      )
       .first;
   final b = para
       .getBoxesForSelection(
-          TextSelection(baseOffset: totalStart, extentOffset: totalStart + 1))
+        TextSelection(baseOffset: totalStart, extentOffset: totalStart + 1),
+      )
       .first;
-  expect(a.left, lessThan(b.left),
-      reason: 'counter $current / $total reads right to left');
+  expect(
+    a.left,
+    lessThan(b.left),
+    reason: 'counter $current / $total reads right to left',
+  );
 }
 
 const reviewIds = ['l09:2', 'l05:1', 'l01:0', 'l29:1'];
@@ -65,8 +71,9 @@ void main() {
 
   // Both locales in one test: the course asset loads once, so the second pass
   // reads the same data the app would.
-  testWidgets('review list and session read in the UI language',
-      (tester) async {
+  testWidgets('review list and session read in the UI language', (
+    tester,
+  ) async {
     for (final lang in ['ar', 'en']) {
       SharedPreferences.setMockInitialValues({});
       final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;
@@ -77,25 +84,31 @@ void main() {
       tester.view.physicalSize = const Size(1170, 2532);
       tester.view.devicePixelRatio = 3.0;
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(ProviderScope(
-        overrides: [prefsProvider.overrideWithValue(prefs)],
-        child: MaterialApp(
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.build(Brightness.light),
-          locale: Locale(lang),
-          supportedLocales: const [Locale('en'), Locale('ar')],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          home: const ReviewPage(),
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [prefsProvider.overrideWithValue(prefs)],
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.build(Brightness.light),
+            locale: Locale(lang),
+            supportedLocales: const [Locale('en'), Locale('ar')],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            home: const ReviewPage(),
+          ),
         ),
-      ));
+      );
       await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 300)));
+        () => Future<void>.delayed(const Duration(milliseconds: 300)),
+      );
       await tester.pump();
       await tester.pump();
 
       for (final id in reviewIds) {
-        expect(find.text(quizOf(id).prompt(lang)), findsOneWidget,
-            reason: 'review list item $id in $lang');
+        expect(
+          find.text(quizOf(id).prompt(lang)),
+          findsOneWidget,
+          reason: 'review list item $id in $lang',
+        );
       }
 
       await tester.tap(find.byKey(const Key('review_start')));
@@ -103,12 +116,16 @@ void main() {
       for (var i = 0; i < reviewIds.length; i++) {
         final q = quizOf(reviewIds[i]);
         expectCounterOrder(tester, i + 1, reviewIds.length);
-        expect(find.text(q.prompt(lang)), findsOneWidget,
-            reason: 'review question $i in $lang');
+        expect(
+          find.text(q.prompt(lang)),
+          findsOneWidget,
+          reason: 'review question $i in $lang',
+        );
         // The option text is the one the UI language selects; in ar that is
         // the Arabic list now, so the tap finder follows it.
         await tester.tap(
-            find.widgetWithText(OutlinedButton, q.options(lang)[q.ans]));
+          find.widgetWithText(OutlinedButton, q.options(lang)[q.ans]),
+        );
         await tester.pumpAndSettle();
         await tester.tap(find.byType(FilledButton).first);
         await tester.pumpAndSettle();

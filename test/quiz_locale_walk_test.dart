@@ -17,8 +17,9 @@ import 'package:learnarabic/core/theme/app_theme.dart';
 import 'package:learnarabic/features/lesson/lesson_page.dart';
 
 List<Lesson> _loadLessons() {
-  final db = jsonDecode(File('assets/lessons/lessons.json').readAsStringSync())
-      as Map<String, dynamic>;
+  final db = jsonDecode(
+    File('assets/lessons/lessons.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final lessons = (db['lessons'] as List)
       .cast<Map<String, dynamic>>()
       .map(Lesson.fromJson)
@@ -38,17 +39,19 @@ Future<void> _pump(
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(ProviderScope(
-    overrides: [prefsProvider.overrideWithValue(prefs)],
-    child: MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(Brightness.light),
-      locale: Locale(lang),
-      supportedLocales: const [Locale('en'), Locale('ar')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: child,
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [prefsProvider.overrideWithValue(prefs)],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.build(Brightness.light),
+        locale: Locale(lang),
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: child,
+      ),
     ),
-  ));
+  );
   // Frames, not pumpAndSettle: a screen that loads the course from an asset
   // bundle shows a spinner while it does, and a spinner never settles.
   for (var i = 0; i < 8; i++) {
@@ -68,14 +71,19 @@ void expectCounterOrder(WidgetTester tester, int current, int total) {
   final totalStart = label.indexOf(' / ') + 3;
   final a = para
       .getBoxesForSelection(
-          TextSelection(baseOffset: curStart, extentOffset: curStart + 1))
+        TextSelection(baseOffset: curStart, extentOffset: curStart + 1),
+      )
       .first;
   final b = para
       .getBoxesForSelection(
-          TextSelection(baseOffset: totalStart, extentOffset: totalStart + 1))
+        TextSelection(baseOffset: totalStart, extentOffset: totalStart + 1),
+      )
       .first;
-  expect(a.left, lessThan(b.left),
-      reason: 'counter $current / $total reads right to left');
+  expect(
+    a.left,
+    lessThan(b.left),
+    reason: 'counter $current / $total reads right to left',
+  );
 }
 
 void main() {
@@ -83,8 +91,9 @@ void main() {
   final lessons = _loadLessons();
 
   for (final lang in ['ar', 'en']) {
-    testWidgets('lesson quiz runs in $lang with the $lang prompt',
-        (tester) async {
+    testWidgets('lesson quiz runs in $lang with the $lang prompt', (
+      tester,
+    ) async {
       SharedPreferences.setMockInitialValues({
         'learnarabic_progress_v1': jsonEncode({
           'themeCode': 'system',
@@ -103,7 +112,10 @@ void main() {
       final lesson = lessons.firstWhere((l) => l.id == 'l09');
       await _pump(tester, LessonPage(lesson: lesson), prefs, lang);
       await tester.fling(
-          find.byType(ListView).first, const Offset(0, -6000), 10000);
+        find.byType(ListView).first,
+        const Offset(0, -6000),
+        10000,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.quiz_outlined));
       await tester.pumpAndSettle();
@@ -112,16 +124,23 @@ void main() {
         final q = lesson.quiz[i];
         final shown = q.prompt(lang);
         expectCounterOrder(tester, i + 1, lesson.quiz.length);
-        expect(find.text(shown), findsOneWidget,
-            reason: 'question ${i + 1} of l09 in $lang');
+        expect(
+          find.text(shown),
+          findsOneWidget,
+          reason: 'question ${i + 1} of l09 in $lang',
+        );
         if (lang == 'ar') {
-          expect(find.text(q.q), findsNothing,
-              reason: 'English prompt still on screen in ar: ${q.q}');
+          expect(
+            find.text(q.q),
+            findsNothing,
+            reason: 'English prompt still on screen in ar: ${q.q}',
+          );
         }
         // The option text is the one the UI language selects, so the tap
         // finder has to follow it: in ar that is the Arabic list now.
         await tester.tap(
-            find.widgetWithText(OutlinedButton, q.options(lang)[q.ans]));
+          find.widgetWithText(OutlinedButton, q.options(lang)[q.ans]),
+        );
         await tester.pumpAndSettle();
         expect(find.text(shown), findsOneWidget);
         await tester.tap(find.byType(FilledButton).first);

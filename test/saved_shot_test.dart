@@ -21,11 +21,11 @@ void main() {
     skip: Platform.environment['SAVED_SHOT'] == null,
     (tester) async {
       final sdk = Platform.environment['FLUTTER_ROOT']!;
-      Future<ByteData> bytes(String n) async => File(
-              '$sdk/bin/cache/artifacts/material_fonts/$n')
-          .readAsBytesSync()
-          .buffer
-          .asByteData();
+      Future<ByteData> bytes(String n) async =>
+          File('$sdk/bin/cache/artifacts/material_fonts/$n')
+              .readAsBytesSync()
+              .buffer
+              .asByteData();
       Future<ByteData> f(String p) async =>
           File(p).readAsBytesSync().buffer.asByteData();
       final main = FontLoader('Fira Sans')
@@ -57,7 +57,11 @@ void main() {
               theme: AppTheme.build(Brightness.light),
               locale: const Locale('ar'),
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
-              supportedLocales: const [Locale('ar'), Locale('en'), Locale('tr')],
+              supportedLocales: const [
+                Locale('ar'),
+                Locale('en'),
+                Locale('tr'),
+              ],
               home: const SavedPage(),
             ),
           ),
@@ -66,7 +70,9 @@ void main() {
       // The course comes from an asset bundle, so the isolate has to be let
       // through before the page can leave its spinner.
       for (var i = 0; i < 6; i++) {
-        await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 200)));
+        await tester.runAsync(
+          () => Future.delayed(const Duration(milliseconds: 200)),
+        );
         await tester.pump(const Duration(milliseconds: 200));
       }
       expect(find.byType(SavedPage), findsOneWidget);

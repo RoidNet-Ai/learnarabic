@@ -1,6 +1,7 @@
 import '../../core/lesson_ad_unlock.dart';
 import '../../core/ads/native_ad_card.dart';
 import '../../core/tts/speak.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -69,14 +70,17 @@ class _LessonPageState extends ConsumerState<LessonPage> {
     final shown = await FullScreenAds.showRewarded(onEarned: _adUnlock);
     if (!mounted) return;
     if (!shown) {
-      context.push('/paywall',
-          extra: const PaywallArgs(source: PaywallSource.limit));
+      context.push(
+        '/paywall',
+        extra: const PaywallArgs(source: PaywallSource.limit),
+      );
       return;
     }
     final now = await LessonAdUnlock.unlocked();
     if (!mounted) return;
     setState(() => _adUnlocked = now);
   }
+
   int _correct = 0;
   int? _picked;
   int _seed = DateTime.now().microsecondsSinceEpoch;
@@ -92,7 +96,9 @@ class _LessonPageState extends ConsumerState<LessonPage> {
     final locked = billing.gating && !free && !_adUnlocked.contains(lesson.id);
 
     return Scaffold(
-      appBar: AppBar(title: Text(lesson.title(Localizations.localeOf(context).languageCode))),
+      appBar: AppBar(
+        title: Text(lesson.title(Localizations.localeOf(context).languageCode)),
+      ),
       body: locked
           ? Center(
               child: Padding(
@@ -143,10 +149,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               ),
             )
           : _qi == -2
-          ? PracticeView(
-              lesson: lesson,
-              onDone: () => setState(() => _qi = -1),
-            )
+          ? PracticeView(lesson: lesson, onDone: () => setState(() => _qi = -1))
           : _qi == -1
           ? _lessonBody(context, all)
           : _quiz(context),
@@ -214,8 +217,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
           ),
         if (lesson.dialogue.isNotEmpty) ...[
           const SizedBox(height: 16),
-          Text(context.tr('dialogueTitle'),
-              style: theme.textTheme.titleMedium),
+          Text(context.tr('dialogueTitle'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           for (final d in lesson.dialogue)
             Card(
@@ -230,8 +232,10 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                       children: [
                         CircleAvatar(
                           radius: 14,
-                          child: Text(d.speaker,
-                              style: const TextStyle(fontSize: 12)),
+                          child: Text(
+                            d.speaker,
+                            style: const TextStyle(fontSize: 12),
+                          ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
@@ -239,8 +243,9 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                             d.ar,
                             textDirection: TextDirection.rtl,
                             textAlign: TextAlign.right,
-                            style: theme.textTheme.titleMedium
-                                ?.copyWith(height: 1.8),
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              height: 1.8,
+                            ),
                           ),
                         ),
                         SpeakPhraseButton(text: d.ar),
@@ -423,8 +428,9 @@ class _LessonPageState extends ConsumerState<LessonPage> {
         const SizedBox(height: 8),
         Text(
           q.prompt(strings.code),
-          textDirection:
-              strings.code == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+          textDirection: strings.code == 'ar'
+              ? TextDirection.rtl
+              : TextDirection.ltr,
           textAlign: strings.code == 'ar' ? TextAlign.right : TextAlign.left,
           style: Theme.of(context).textTheme.titleLarge,
         ),
@@ -451,8 +457,12 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                         _picked = i;
                         if (i == q.ans) _correct++;
                       });
-                      ReviewStore.record(ref.read(prefsProvider), lesson.id,
-                          _qi, i == q.ans);
+                      ReviewStore.record(
+                        ref.read(prefsProvider),
+                        lesson.id,
+                        _qi,
+                        i == q.ans,
+                      );
                     },
               child: Align(
                 alignment: Alignment.centerLeft,

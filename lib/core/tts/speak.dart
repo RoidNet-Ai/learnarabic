@@ -70,9 +70,9 @@ class SpeakPhraseButton extends StatelessWidget {
       onPressed: () async {
         final ok = await ArabicTts.speak(text);
         if (!ok && context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(context.tr('ttsUnavailable'))),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(context.tr('ttsUnavailable'))));
         }
       },
     );

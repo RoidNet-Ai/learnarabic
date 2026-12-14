@@ -48,24 +48,33 @@ void main() {
   testWidgets('the bar is read as widgets, not as pixels', (t) async {
     await t.pumpWidget(shell(rtl: true));
     await t.pumpAndSettle();
-    expect(find.byType(NavigationDestination), findsNWidgets(3),
-        reason: 'a walker importing another material library finds none of '
-            'these and silently falls back to guessing from pixels');
+    expect(
+      find.byType(NavigationDestination),
+      findsNWidgets(3),
+      reason:
+          'a walker importing another material library finds none of '
+          'these and silently falls back to guessing from pixels',
+    );
     expect(walker.navTargets(t).length, 3);
   });
 
-  testWidgets('in Arabic the lessons tab is the rightmost, and is found',
-      (t) async {
+  testWidgets('in Arabic the lessons tab is the rightmost, and is found', (
+    t,
+  ) async {
     await t.pumpWidget(shell(rtl: true));
     await t.pumpAndSettle();
     final tabs = walker.navTargets(t);
     final home = walker.requireHomeTab(t, tabs);
-    expect(home.dx, greaterThan(tabs[1].dx),
-        reason: 'the Arabic bar is mirrored; the leftmost target is settings');
+    expect(
+      home.dx,
+      greaterThan(tabs[1].dx),
+      reason: 'the Arabic bar is mirrored; the leftmost target is settings',
+    );
   });
 
-  testWidgets('in English the lessons tab is the leftmost, and is found',
-      (t) async {
+  testWidgets('in English the lessons tab is the leftmost, and is found', (
+    t,
+  ) async {
     await t.pumpWidget(shell(rtl: false));
     await t.pumpAndSettle();
     final tabs = walker.navTargets(t);
@@ -73,21 +82,30 @@ void main() {
     expect(home.dx, lessThan(tabs[1].dx));
   });
 
-  testWidgets('an unreadable bar stops the walk instead of walking from the left',
-      (t) async {
-    await t.pumpWidget(shell(rtl: true, withLessonsTab: false));
-    await t.pumpAndSettle();
-    final tabs = walker.navTargets(t);
-    expect(walker.homeTab(t), isNull);
-    expect(() => walker.requireHomeTab(t, tabs), throwsStateError,
-        reason: 'the old fallback walked from the leftmost tab, shot settings '
-            'as tab1 and dropped the lessons tab as a duplicate frame');
-  });
+  testWidgets(
+    'an unreadable bar stops the walk instead of walking from the left',
+    (t) async {
+      await t.pumpWidget(shell(rtl: true, withLessonsTab: false));
+      await t.pumpAndSettle();
+      final tabs = walker.navTargets(t);
+      expect(walker.homeTab(t), isNull);
+      expect(
+        () => walker.requireHomeTab(t, tabs),
+        throwsStateError,
+        reason:
+            'the old fallback walked from the leftmost tab, shot settings '
+            'as tab1 and dropped the lessons tab as a duplicate frame',
+      );
+    },
+  );
 
   group('a system sheet is retaken, not shipped', () {
     // No dismissRounds here on purpose: the walker's own default is what the
     // capture runs with, so a change to it has to fail these tests.
-    Future<bool> run(List<AppLifecycleState?> states, {List<String>? log}) async {
+    Future<bool> run(
+      List<AppLifecycleState?> states, {
+      List<String>? log,
+    }) async {
       var i = 0;
       var dismissed = 0;
       return walker.awaitForeground(
@@ -106,38 +124,50 @@ void main() {
       expect(log, isEmpty);
     });
 
-    test('a sheet that closes on its own is waited out, not dismissed', () async {
-      final log = <String>[];
-      expect(
-          await run([AppLifecycleState.inactive, AppLifecycleState.inactive,
-              AppLifecycleState.resumed], log: log),
-          isTrue);
-      expect(log, isEmpty);
-    });
+    test(
+      'a sheet that closes on its own is waited out, not dismissed',
+      () async {
+        final log = <String>[];
+        expect(
+          await run([
+            AppLifecycleState.inactive,
+            AppLifecycleState.inactive,
+            AppLifecycleState.resumed,
+          ], log: log),
+          isTrue,
+        );
+        expect(log, isEmpty);
+      },
+    );
 
     test('a sheet is dismissed and the app comes back', () async {
       final log = <String>[];
       expect(
-          await run([
-            AppLifecycleState.inactive, AppLifecycleState.inactive,
-            AppLifecycleState.inactive, // first wait runs out
-            AppLifecycleState.inactive, AppLifecycleState.resumed, // after dismiss
-          ], log: log),
-          isTrue);
+        await run([
+          AppLifecycleState.inactive, AppLifecycleState.inactive,
+          AppLifecycleState.inactive, // first wait runs out
+          AppLifecycleState.inactive,
+          AppLifecycleState.resumed, // after dismiss
+        ], log: log),
+        isTrue,
+      );
       expect(log, ['dismiss 1']);
     });
 
-    test('a sheet that never closes fails the capture, after both rounds',
-        () async {
-      final log = <String>[];
-      expect(await run([AppLifecycleState.paused], log: log), isFalse);
-      expect(log, ['dismiss 1', 'dismiss 2']);
-    });
+    test(
+      'a sheet that never closes fails the capture, after both rounds',
+      () async {
+        final log = <String>[];
+        expect(await run([AppLifecycleState.paused], log: log), isFalse);
+        expect(log, ['dismiss 1', 'dismiss 2']);
+      },
+    );
 
     test('no dismisser means no retake, so the caller decides', () async {
       var i = 0;
       final ok = await walker.awaitForeground(
-        state: () => i++ == 0 ? AppLifecycleState.paused : AppLifecycleState.paused,
+        state: () =>
+            i++ == 0 ? AppLifecycleState.paused : AppLifecycleState.paused,
         pump: (_) async {},
       );
       expect(ok, isFalse);
