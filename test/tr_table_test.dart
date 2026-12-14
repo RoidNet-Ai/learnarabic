@@ -37,8 +37,9 @@ void main() {
         if (lines[i].trimLeft().startsWith('//')) continue;
         for (final m in literal.allMatches(lines[i])) {
           final text = m.group(2)!;
-          if (text.startsWith('package:') || text.startsWith('assets/'))
+          if (text.startsWith('package:') || text.startsWith('assets/')) {
             continue;
+          }
           if (turkish.hasMatch(text)) offenders.add('$rel:${i + 1}  $text');
         }
       }

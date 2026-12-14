@@ -198,8 +198,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           final ok = await ref
                               .read(billingProvider.notifier)
                               .buy(sel);
-                          if (ok && context.mounted && context.canPop())
+                          if (ok && context.mounted && context.canPop()) {
                             context.pop();
+                          }
                         },
                   child: Text(context.tr('ctaContinue')),
                 ),

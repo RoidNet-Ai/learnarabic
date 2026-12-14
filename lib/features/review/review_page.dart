@@ -67,8 +67,9 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
         error: (e, _) => Center(child: Text('$e')),
         data: (c) {
           final s = _session;
-          if (s != null)
+          if (s != null) {
             return _sessionView(context, c.lessons, s, prefs, lang);
+          }
           return _overview(context, c.lessons, prefs, lang);
         },
       ),
