@@ -18,7 +18,7 @@ void main() {
 
   Future<ProviderContainer> boot() async {
     SharedPreferences.setMockInitialValues({
-      'progress_v1': jsonEncode({
+      'learnarabic_progress_v1': jsonEncode({
         'attempts': <String, int>{},
         'correct': <String, int>{},
         'missedStreak': <String, int>{},
