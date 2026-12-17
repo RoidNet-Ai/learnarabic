@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../state/app_state.dart';
 
@@ -21,8 +22,19 @@ const bool captureUnlocked =
 class BillingConfig {
   BillingConfig._();
 
-  static const String androidKey = String.fromEnvironment('RC_ANDROID_KEY');
-  static const String iosKey = String.fromEnvironment('RC_IOS_KEY');
+  /// This app's own RevenueCat public keys (read from the project on
+  /// 2026-12-17). A public key is made to ship inside the app: it can only
+  /// read this project's offerings, never the account. A build can still
+  /// override them with `--dart-define`, and an empty define falls back here
+  /// instead of blanking the key.
+  static const String _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
+  static const String _iosDefine = String.fromEnvironment('RC_IOS_KEY');
+  static const String _androidBuiltIn = 'goog_ERTjTKOleeJDWKmwZeeivULfALx';
+  static const String _iosBuiltIn = 'appl_GhBqeVAsPHZayyZSxPcbEtYDvaR';
+
+  static const String androidKey =
+      _androidDefine == '' ? _androidBuiltIn : _androidDefine;
+  static const String iosKey = _iosDefine == '' ? _iosBuiltIn : _iosDefine;
 
   /// Entitlement identifier configured in RevenueCat.
   static const String entitlement = 'pro';
@@ -47,6 +59,7 @@ class BillingConfig {
 class BillingState {
   const BillingState({
     this.configured = false,
+    this.grandfathered = false,
     this.pro = false,
     this.current,
     this.welcome,
@@ -55,6 +68,12 @@ class BillingState {
   });
 
   final bool configured;
+
+  /// True for a device that already had this app before the store key shipped.
+  /// Those readers keep the access they have today: the free tier only starts
+  /// to bite for fresh installs, because taking lessons away from people who
+  /// were happily using the app is not a fix, it is a bait and switch.
+  final bool grandfathered;
   final bool pro;
   final Offering? current;
   final Offering? welcome;
@@ -67,10 +86,14 @@ class BillingState {
   /// locked instead of the whole course unlocking. A build with no key at
   /// all (local/dev) never gates.
   bool get gating =>
-      !captureUnlocked && BillingConfig.apiKey.isNotEmpty && !pro;
+      !captureUnlocked &&
+      BillingConfig.apiKey.isNotEmpty &&
+      !grandfathered &&
+      !pro;
 
   BillingState copyWith({
     bool? configured,
+    bool? grandfathered,
     bool? pro,
     Offering? current,
     Offering? welcome,
@@ -79,6 +102,7 @@ class BillingState {
     bool clearError = false,
   }) => BillingState(
     configured: configured ?? this.configured,
+    grandfathered: grandfathered ?? this.grandfathered,
     pro: pro ?? this.pro,
     current: current ?? this.current,
     welcome: welcome ?? this.welcome,
@@ -94,8 +118,18 @@ class BillingNotifier extends Notifier<BillingState> {
   BillingState build() {
     final prefs = ref.watch(prefsProvider);
     Future.microtask(_init);
-    return BillingState(pro: prefs.getBool(_proKey) ?? false);
+    return BillingState(
+      pro: prefs.getBool(_proKey) ?? false,
+      grandfathered: _wasAlreadyInstalled(prefs),
+    );
   }
+
+  /// A device that already ran this app has written something to its own
+  /// storage; a fresh install has nothing stored until the app writes it on
+  /// first launch. The check is the stored state itself, not a version flag,
+  /// so it cannot be wrong about a reader who was here yesterday.
+  static bool _wasAlreadyInstalled(SharedPreferences prefs) =>
+      prefs.getKeys().isNotEmpty;
 
   Future<void> _init() async {
     final key = BillingConfig.apiKey;
