@@ -23,7 +23,7 @@ class AdConfig {
     final prod = _ios ? _prodBannerIos : _prodBannerAndroid;
     if (prod.isNotEmpty) return prod;
     // Release without a production id: format off, never test ads.
-    return kReleaseMode ? '' : ('');
+    return '';
   }
 
   // Interstitial, app open and rewarded: real ids from CI secrets via
@@ -50,19 +50,19 @@ class AdConfig {
   static String get interstitialUnitId {
     final prod = _ios ? _prodInterIos : _prodInterAndroid;
     if (prod.isNotEmpty) return prod;
-    return kReleaseMode ? '' : (_testInterIos);
+    return '';
   }
 
   static String get appOpenUnitId {
     final prod = _ios ? _prodAppopenIos : _prodAppopenAndroid;
     if (prod.isNotEmpty) return prod;
-    return kReleaseMode ? '' : (_testAppopenIos);
+    return '';
   }
 
   static String get rewardedUnitId {
     final prod = _ios ? _prodRewardedIos : _prodRewardedAndroid;
     if (prod.isNotEmpty) return prod;
-    return kReleaseMode ? '' : (_testRewardedIos);
+    return '';
   }
 
   static bool get hasInterstitial => interstitialUnitId.isNotEmpty;
@@ -81,7 +81,7 @@ class AdConfig {
   static String get nativeUnitId {
     final prod = _ios ? _prodNativeIos : _prodNativeAndroid;
     if (prod.isNotEmpty) return prod;
-    return kReleaseMode ? '' : (_testNativeIos);
+    return '';
   }
 
   static bool get hasNative => nativeUnitId.isNotEmpty;
