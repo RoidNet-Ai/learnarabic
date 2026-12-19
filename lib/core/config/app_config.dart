@@ -1,3 +1,5 @@
+import '../ads/ad_config.dart';
+
 /// Central app configuration. All app-wide values flow through here;
 /// nothing is hardcoded in widgets.
 class AppConfig {
@@ -17,7 +19,7 @@ class AppConfig {
   // ad opens one lesson. Units here: script 4/10, basics 4/10, grammar 5/15,
   // daily 5/15, dialect 4/10 free lessons = 22 of 60 (176 of 480 questions).
   // Pro: all lessons, no ads.
-  static const bool adsEnabled = true;
+  static bool get adsEnabled => AdConfig.isConfigured;
   static const int freePercent = 35;
   static const int freeQuestionCapPerUnit = 100;
 
