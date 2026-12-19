@@ -23,7 +23,7 @@ class AdConfig {
     final prod = _ios ? _prodBannerIos : _prodBannerAndroid;
     if (prod.isNotEmpty) return prod;
     // Release without a production id: format off, never test ads.
-    return kReleaseMode ? '' : (_testBannerIos);
+    return kReleaseMode ? '' : ('');
   }
 
   // Interstitial, app open and rewarded: real ids from CI secrets via
