@@ -76,9 +76,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>This identifier allows Learn Arabic to deliver tailored advertisements and measure ad performance.</string>
-	<key>SKAdNetworkItems</key>
+<key>SKAdNetworkItems</key>
 	<array>
 	<!-- Google -->
 	<dict><key>SKAdNetworkIdentifier</key><string>cstr6suwn9.skadnetwork</string></dict>
