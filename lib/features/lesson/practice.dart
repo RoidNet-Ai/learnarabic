@@ -12,10 +12,19 @@ import '../../core/tts/speak.dart';
 /// The multiple-choice quiz stays separate (lesson_page) and Leitner
 /// review keeps covering missed quiz questions.
 class PracticeView extends StatefulWidget {
-  const PracticeView({super.key, required this.lesson, required this.onDone});
+  const PracticeView({
+    super.key,
+    required this.lesson,
+    required this.onDone,
+    this.seed,
+  });
 
   final Lesson lesson;
   final VoidCallback onDone;
+
+  /// Fixes the tile order for a capture; unset in the app, where the order
+  /// comes from a per-process hash so it is not the same every launch.
+  final int? seed;
 
   @override
   State<PracticeView> createState() => _PracticeViewState();
@@ -33,6 +42,11 @@ String _normalize(String s) {
 }
 
 class _PracticeViewState extends State<PracticeView> {
+  /// The capture passes a fixed seed; the app leaves it unset, so the salt is
+  /// taken from the clock once per presentation and the order still changes
+  /// between launches.
+  late final int _salt = widget.seed ?? DateTime.now().microsecondsSinceEpoch;
+
   int _ex = 0; // 0 match, 1 fill, 2 order, 3 listen, 4 write, 5 done
   int _correct = 0;
   bool _answered = false;
@@ -94,7 +108,7 @@ class _PracticeViewState extends State<PracticeView> {
     }..removeWhere((w) => _normalize(w) == _normalize(answer));
     final distractors = pool.take(2).toList();
     final choices = [answer, ...distractors]
-      ..shuffle(Random(Object.hash(lesson.id, 'fill')));
+      ..shuffle(Random(stableHash([_salt, lesson.id, 'fill'])));
     return (shown.join(' '), answer, choices);
   }
 
@@ -195,7 +209,7 @@ class _PracticeViewState extends State<PracticeView> {
   Widget _match(BuildContext context, String code) {
     final phrases = _matchPhrases(code);
     final glossOrder = [for (var i = 0; i < phrases.length; i++) i]
-      ..shuffle(Random(Object.hash(lesson.id, 'match')));
+      ..shuffle(Random(stableHash([_salt, lesson.id, 'match'])));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -281,7 +295,7 @@ class _PracticeViewState extends State<PracticeView> {
   Widget _order(BuildContext context) {
     final words = _orderWords();
     final tiles = [for (var i = 0; i < words.length; i++) i]
-      ..shuffle(Random(Object.hash(lesson.id, 'order')));
+      ..shuffle(Random(stableHash([_salt, lesson.id, 'order'])));
     final pickedWords = [for (final i in _orderPicked) words[i]];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -356,7 +370,7 @@ class _PracticeViewState extends State<PracticeView> {
         options.add(p);
       }
     }
-    options.shuffle(Random(Object.hash(lesson.id, 'listen')));
+    options.shuffle(Random(stableHash([_salt, lesson.id, 'listen'])));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

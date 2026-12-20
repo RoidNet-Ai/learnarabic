@@ -300,3 +300,20 @@ final courseProvider = FutureProvider<Course>((ref) async {
       .toList();
   return Course(units: units, lessons: lessons);
 });
+
+/// A hash that is the same in every run.
+///
+/// Object.hash is salted per process on purpose, so a shuffle seeded from it
+/// gives a different order on every launch. That is fine for a learner and
+/// fatal for a captured frame: two runs of the same code produce two different
+/// pictures, so no frame can be compared with the last one. Every shuffle seed
+/// in this app is built from this instead.
+int stableHash(List<Object?> parts) {
+  var h = 0x811c9dc5;
+  for (final part in parts) {
+    for (final unit in part.toString().codeUnits) {
+      h = ((h ^ unit) * 0x01000193) & 0x3fffffff;
+    }
+  }
+  return h;
+}

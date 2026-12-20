@@ -192,7 +192,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
     final (l, qi) = f;
     final q = l.quiz[qi];
     final answered = _picked != null;
-    final order = q.shuffledOrder(Object.hash(_seed, l.id, qi));
+    final order = q.shuffledOrder(stableHash([_seed, l.id, qi]));
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [

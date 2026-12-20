@@ -16,7 +16,12 @@ import '../paywall/paywall_page.dart';
 import 'practice.dart';
 
 class LessonPage extends ConsumerStatefulWidget {
-  const LessonPage({super.key, required this.lesson});
+  const LessonPage({super.key, required this.lesson, this.seed});
+
+  /// Fixes the choice order for a capture. Unset in the app, where the order is
+  /// reseeded from the clock on every presentation so a learner never learns a
+  /// position instead of the word.
+  final int? seed;
   final Lesson lesson;
 
   @override
@@ -83,7 +88,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
 
   int _correct = 0;
   int? _picked;
-  int _seed = DateTime.now().microsecondsSinceEpoch;
+  late int _seed = widget.seed ?? DateTime.now().microsecondsSinceEpoch;
   bool _recorded = false;
 
   Lesson get lesson => widget.lesson;
@@ -149,7 +154,11 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               ),
             )
           : _qi == -2
-          ? PracticeView(lesson: lesson, onDone: () => setState(() => _qi = -1))
+          ? PracticeView(
+              lesson: lesson,
+              seed: widget.seed,
+              onDone: () => setState(() => _qi = -1),
+            )
           : _qi == -1
           ? _lessonBody(context, all)
           : _quiz(context),
@@ -417,7 +426,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
     final answered = _picked != null;
     // Choices shuffled per presentation; i stays the original index, so
     // correctness (i == q.ans) is tracked wherever the answer lands.
-    final order = q.shuffledOrder(Object.hash(_seed, lesson.id, _qi));
+    final order = q.shuffledOrder(stableHash([_seed, lesson.id, _qi]));
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
