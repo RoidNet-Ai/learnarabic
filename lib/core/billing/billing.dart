@@ -136,17 +136,27 @@ class BillingNotifier extends Notifier<BillingState> {
     if (key.isEmpty) return;
     try {
       await Purchases.configure(PurchasesConfiguration(key));
+      // The provider can be gone by the time the store answers: this future is
+      // started from build() and nothing awaits it. Touching state after that
+      // throws UnmountedRefException, which is how the review locale test went
+      // red - the exception, not a string, was what failed it.
+      if (!ref.mounted) return;
       state = state.copyWith(configured: true);
       Purchases.addCustomerInfoUpdateListener(_apply);
-      _apply(await Purchases.getCustomerInfo());
+      final info = await Purchases.getCustomerInfo();
+      if (!ref.mounted) return;
+      _apply(info);
       await refreshOfferings();
     } catch (_) {
-      state = state.copyWith(error: 'init');
+      if (ref.mounted) state = state.copyWith(error: 'init');
     }
   }
 
   /// One RevenueCat entitlement covers subscriptions and lifetime.
   void _apply(CustomerInfo info) {
+    // Also reached from the store's own listener, which outlives a disposed
+    // provider in tests and on a hot restart.
+    if (!ref.mounted) return;
     final pro = info.entitlements.active.containsKey(BillingConfig.entitlement);
     ref.read(prefsProvider).setBool(_proKey, pro);
     state = state.copyWith(pro: pro);
@@ -157,13 +167,14 @@ class BillingNotifier extends Notifier<BillingState> {
     state = state.copyWith(loading: true, clearError: true);
     try {
       final offerings = await Purchases.getOfferings();
+      if (!ref.mounted) return;
       state = state.copyWith(
         current: offerings.current,
         welcome: offerings.all[BillingConfig.welcomeOffering],
         loading: false,
       );
     } catch (_) {
-      state = state.copyWith(loading: false, error: 'offerings');
+      if (ref.mounted) state = state.copyWith(loading: false, error: 'offerings');
     }
   }
 
