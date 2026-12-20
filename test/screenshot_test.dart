@@ -29,14 +29,19 @@ Future<void> _loadFonts() async {
     ..addFont(b('assets/fonts/almarai/Almarai-Bold.ttf'))
     ..addFont(b('assets/fonts/almarai/Almarai-ExtraBold.ttf'));
   await alm.load();
-  final icons = File(
-    '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-  );
-  if (icons.existsSync()) {
-    final l = FontLoader('MaterialIcons')
-      ..addFont(Future.value(icons.readAsBytesSync().buffer.asByteData()));
-    await l.load();
+  // A missing icon font is fatal, not skipped. Without it every icon in every
+  // frame is an empty box and the capture still passes, which is the one
+  // outcome worse than a red run: a set that ships.
+  final root = Platform.environment['FLUTTER_ROOT'];
+  final icons = root == null || root.isEmpty
+      ? null
+      : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (icons == null || !icons.existsSync()) {
+    throw StateError('MaterialIcons font not found under FLUTTER_ROOT: $root');
   }
+  final l = FontLoader('MaterialIcons')
+    ..addFont(Future.value(icons.readAsBytesSync().buffer.asByteData()));
+  await l.load();
 }
 
 String _lang = 'ar';
