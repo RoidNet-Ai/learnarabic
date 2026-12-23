@@ -16,10 +16,21 @@ jobs:
       - run: pip install --quiet pillow arabic-reshaper python-bidi
       - run: python3 tools/store/make_frames.py
       - name: Push framed screenshots to branch
+        # A lane that renders nothing and exits 0 looks exactly like a lane that
+        # worked: this job once "succeeded" with no artifact and no branch, and
+        # the frames on main stayed a week old. The step now fails when no frame
+        # changed, and prints how many it did land when it succeeds.
         run: |
+          set -euo pipefail
           git config user.name "RoidNet CI"
           git config user.email "ci@roidnet.com"
           git checkout -B store-shots-10
           git add test/screenshots store/frames fastlane/metadata/android
-          git commit -m "Store screenshots: 10 framed per locale from expanded app" || echo "nothing to commit"
+          frames=$(git diff --cached --name-only | grep -c '\.png$' || true)
+          echo "framed PNGs staged: $frames"
+          if [ "${frames:-0}" -eq 0 ]; then
+            echo "::error::the shot lane rendered and staged no PNG; that is a broken lane, not a no-op"
+            exit 1
+          fi
+          git commit -m "Store screenshots: 10 framed per locale from expanded app"
           git push -f origin store-shots-10
