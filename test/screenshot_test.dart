@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:learnarabic/core/models/lesson.dart';
+import 'package:learnarabic/core/review/review_store.dart';
 import 'package:learnarabic/core/state/app_state.dart';
 import 'package:learnarabic/core/theme/app_theme.dart';
 import 'package:learnarabic/features/home/home_page.dart';
@@ -96,6 +97,17 @@ void main() {
       }),
     });
     final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;
+
+    // The rows below say "Done - Quiz: 3/8" and "Quiz: 2/8", so the review card
+    // has to have those answers behind it. Without this the card read "Review: 0
+    // due today - No answers recorded yet" two rows under a finished quiz, which
+    // is the demo contradicting itself inside one frame. 16 answers, 5 right, and
+    // the 13 missed ones scheduled from two days ago so they are due today.
+    final seededAt = DateTime.now().subtract(const Duration(days: 2));
+    for (var i = 0; i < 8; i++) {
+      await ReviewStore.record(prefs, 'l01', i, i < 3, seededAt);
+      await ReviewStore.record(prefs, 'l03', i, i < 2, seededAt);
+    }
 
     final db = jsonDecode(
       File('assets/lessons/lessons.json').readAsStringSync(),
