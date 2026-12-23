@@ -98,11 +98,11 @@ void main() {
     });
     final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;
 
-    // The rows below say "Done - Quiz: 3/8" and "Quiz: 2/8", so the review card
-    // has to have those answers behind it. Without this the card read "Review: 0
-    // due today - No answers recorded yet" two rows under a finished quiz, which
-    // is the demo contradicting itself inside one frame. 16 answers, 5 right, and
-    // the 13 missed ones scheduled from two days ago so they are due today.
+    // The rows below say "Done - Quiz: 3/8" and "Quiz: 2/8", so the
+    // review card has to have those answers behind it. Without this the
+    // card read "Review: 0 due today - No answers recorded yet" two rows
+    // under a finished quiz, the demo contradicting itself in one frame.
+    // 16 answers, 5 right, missed ones scheduled from two days back.
     final seededAt = DateTime.now().subtract(const Duration(days: 2));
     for (var i = 0; i < 8; i++) {
       await ReviewStore.record(prefs, 'l01', i, i < 3, seededAt);
