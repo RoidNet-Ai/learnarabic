@@ -8,10 +8,37 @@ LAT=f'{R}/assets/fonts/firasans/FiraSans-Bold.ttf'; LATR=f'{R}/assets/fonts/fira
 ARB=f'{R}/assets/fonts/almarai/Almarai-ExtraBold.ttf'; ARR=f'{R}/assets/fonts/almarai/Almarai-Regular.ttf'
 S=f'{R}/test/screenshots'
 files=['01_home','02_letters','03_greetings','04_greetings_more','05_grammar_lesson','06_grammar_note','07_quiz','08_settings']
-caps={
-'en-US':[('From the alphabet to dialects','A clear path from the first letter'),('Learn the letters one by one','Examples with transliteration'),('Real phrases with meaning','Arabic script, sounds like, English'),('Greetings and replies','Learn them in pairs, like locals do'),('Grammar in plain words','Short notes right inside each lesson'),('Masculine, feminine and more','Tips where you need them'),('Quick quiz after every lesson','Check what you just learned'),('Works offline, light and dark','Study anywhere on your phone')],
-'tr-TR':[('Alfabeden lehçelere dersler','İlk harften başlayan net bir yol'),('Harfleri tek tek öğren','Okunuşlu örneklerle'),('Anlamıyla gerçek kalıplar','Arapça yazı, okunuş, anlam'),('Selamlaşma ve cevapları','Çiftler halinde öğren'),('Dilbilgisi sade anlatımla','Her dersin içinde kısa notlar'),('Eril, dişil ve daha fazlası','İhtiyacın olan yerde ipuçları'),('Her dersten sonra mini test','Öğrendiklerini hemen sına'),('İnternetsiz, açık ve koyu tema','Telefonunda her yerde çalış')],
-'ar':[('دروس من الحروف إلى اللهجات','طريق واضح من الحرف الأول'),('تعلّم الحروف واحداً واحداً','أمثلة مع النطق بالحروف اللاتينية'),('عبارات حقيقية بمعانيها','الخط العربي والنطق والمعنى'),('التحيات وردودها','تعلّمها في أزواج كما يفعل أهلها'),('القواعد بكلمات بسيطة','ملاحظات قصيرة داخل كل درس'),('المذكر والمؤنث وأكثر','نصائح في المكان الذي تحتاجها'),('اختبار سريع بعد كل درس','تأكد مما تعلمته للتو'),('بدون إنترنت، فاتح وداكن','ادرس في أي مكان على هاتفك')]}
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location(
+    "set_config", os.path.join(R, "store", "screenshots", "tools", "set_config.py"))
+_cfg = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_cfg)
+caps = {k: list(v) for k, v in _cfg.CAPTIONS.items()}
+
+
+def refuse_claims():
+    """Run the fleet's copy gates before drawing anything.
+
+    Refuses rather than skipping when the sheet is not importable: a gate that
+    silently skips is how a free claim shipped in another app's art.
+    """
+    sheet = os.environ.get("SHEET_DIR") or os.path.abspath(
+        os.path.join(R, "..", "roidnet-workflows", "store-sheet"))
+    if os.path.isdir(os.path.join(sheet, "store-sheet")):
+        sheet = os.path.join(sheet, "store-sheet")
+    if not os.path.isdir(os.path.join(sheet, "sheet")):
+        raise SystemExit("copy gates not importable: set SHEET_DIR to a "
+                         "roidnet-workflows checkout (looked in %s)" % sheet)
+    sys.path.insert(0, sheet)
+    from sheet import gates
+    bad = gates.no_price_claims(_cfg.as_frames()) or []
+    if bad:
+        for x in (bad if isinstance(bad, (list, tuple)) else [bad]):
+            print("REFUSED:", x)
+        raise SystemExit(1)
+    print("copy gates: clean")
+
+refuse_claims()
 for loc in ('en-US','tr-TR','ar'):
     rtl=loc=='ar'; raw='ar' if rtl else ('tr' if loc=='tr-TR' else 'en')
     od=f'{R}/fastlane/metadata/android/{loc}/images'; os.makedirs(od+'/phoneScreenshots',exist_ok=True)
