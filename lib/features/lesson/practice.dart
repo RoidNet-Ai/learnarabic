@@ -101,7 +101,7 @@ class _PracticeViewState extends State<PracticeView> {
       }
     }
     final answer = words[blank];
-    final shown = [...words]..[blank] = '＿＿＿';
+    final shown = [...words]..[blank] = '___';
     final pool = <String>{
       for (final p in lesson.phrases) p.ar.split(' ').first,
       for (final d in lesson.dialogue) ...d.ar.split(' '),
