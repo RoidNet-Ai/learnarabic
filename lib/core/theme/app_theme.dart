@@ -48,7 +48,7 @@ class AppTheme {
           ? const Color(0xFFF6F2FA)
           : null,
       fontFamily: 'Fira Sans',
-      fontFamilyFallback: const ['Almarai'],
+      fontFamilyFallback: const ['Almarai', 'AppGlyphs'],
       useMaterial3: true,
       colorScheme: scheme,
       cardTheme: CardThemeData(
