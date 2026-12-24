@@ -78,8 +78,10 @@ Future<void> _pumpScreen(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  // The body used to start `if (Platform.environment['STORE_SHOTS'] != '1')
+  // return;`, which reports as a pass with no frame compared. A skip is the
+  // same decision, reported.
   testWidgets('generate store screenshots', (tester) async {
-    if (Platform.environment['STORE_SHOTS'] != '1') return;
     await _loadFonts();
 
     SharedPreferences.setMockInitialValues({
@@ -169,5 +171,5 @@ void main() {
       await _pumpScreen(tester, const SettingsPage(), prefs);
       await shot('08_settings');
     }
-  });
+  }, skip: Platform.environment['STORE_SHOTS'] != '1');
 }
