@@ -18,30 +18,27 @@ class _PricedBilling extends BillingNotifier {
   _PricedBilling(this.offering);
   final Offering offering;
   @override
-  BillingState build() => BillingState(
-        configured: true,
-        current: offering,
-        grandfathered: true,
-      );
+  BillingState build() =>
+      BillingState(configured: true, current: offering, grandfathered: true);
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   String progress() => jsonEncode({
-        'attempts': <String, int>{},
-        'correct': <String, int>{},
-        'missedStreak': <String, int>{},
-        'bookmarks': <String>[],
-        'exams': <dynamic>[],
-        'daily': <String, int>{},
-        'themeCode': 'system',
-        'dailyGoal': 20,
-        'localeCode': 'tr',
-        'onboarded': true,
-        'track': 'learnarabic',
-        'disclaimerAccepted': true,
-      });
+    'attempts': <String, int>{},
+    'correct': <String, int>{},
+    'missedStreak': <String, int>{},
+    'bookmarks': <String>[],
+    'exams': <dynamic>[],
+    'daily': <String, int>{},
+    'themeCode': 'system',
+    'dailyGoal': 20,
+    'localeCode': 'tr',
+    'onboarded': true,
+    'track': 'learnarabic',
+    'disclaimerAccepted': true,
+  });
 
   Future<ProviderContainer> boot(Map<String, Object> seed) async {
     SharedPreferences.setMockInitialValues(seed);
@@ -59,8 +56,11 @@ void main() {
     // away, so the test judges the branch and not a disposal race.
     await Future<void>.delayed(const Duration(milliseconds: 50));
     expect(billing.grandfathered, isFalse);
-    expect(billing.gating, isTrue,
-        reason: 'a new install with a store key is held to the free tier');
+    expect(
+      billing.gating,
+      isTrue,
+      reason: 'a new install with a store key is held to the free tier',
+    );
   });
 
   testWidgets('the paywall prices the plans RevenueCat actually serves', (
@@ -69,37 +69,52 @@ void main() {
     // The exact identifiers the RoidNet Learnarabic project serves: bundle
     // prefixed, with Google's base plan suffix on the subscriptions.
     Package pkg(String id, String price) => Package.fromJson({
-          'identifier': r'$rc_monthly',
-          'packageType': 'MONTHLY',
-          'product': {
-            'identifier': id,
-            'description': 'Pro',
-            'title': 'Pro',
-            'price': 19.99,
-            'priceString': price,
-            'currencyCode': 'USD',
-            'productCategory': 'SUBSCRIPTION',
-          },
-          'presentedOfferingContext': {'offeringIdentifier': 'default'},
-        });
-    final offering = Offering('default', 'Default', const {}, [
-      pkg('com.roidnet.learnarabic.pro_monthly:monthly', r'$3.99'),
-      pkg('com.roidnet.learnarabic.pro_yearly:yearly', r'$19.99'),
-    ], monthly: null, annual: null);
+      'identifier': r'$rc_monthly',
+      'packageType': 'MONTHLY',
+      'product': {
+        'identifier': id,
+        'description': 'Pro',
+        'title': 'Pro',
+        'price': 19.99,
+        'priceString': price,
+        'currencyCode': 'USD',
+        'productCategory': 'SUBSCRIPTION',
+      },
+      'presentedOfferingContext': {'offeringIdentifier': 'default'},
+    });
+    final offering = Offering(
+      'default',
+      'Default',
+      const {},
+      [
+        pkg('com.roidnet.learnarabic.pro_monthly:monthly', r'$3.99'),
+        pkg('com.roidnet.learnarabic.pro_yearly:yearly', r'$19.99'),
+      ],
+      monthly: null,
+      annual: null,
+    );
 
-    SharedPreferences.setMockInitialValues({'learnarabic_progress_v1': progress()});
+    SharedPreferences.setMockInitialValues({
+      'learnarabic_progress_v1': progress(),
+    });
     final prefs = await SharedPreferences.getInstance();
-    final container = ProviderContainer(overrides: [
-      prefsProvider.overrideWithValue(prefs),
-      billingProvider.overrideWith(() => _PricedBilling(offering)),
-    ]);
+    final container = ProviderContainer(
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        billingProvider.overrideWith(() => _PricedBilling(offering)),
+      ],
+    );
     addTearDown(container.dispose);
-    await tester.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: MaterialApp(
-        home: PaywallPage(args: const PaywallArgs(source: PaywallSource.settings)),
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          home: PaywallPage(
+            args: const PaywallArgs(source: PaywallSource.settings),
+          ),
+        ),
       ),
-    ));
+    );
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('3.99'), findsWidgets);
     expect(find.textContaining('19.99'), findsWidgets);
@@ -111,7 +126,10 @@ void main() {
     final billing = container.read(billingProvider);
     await Future<void>.delayed(const Duration(milliseconds: 50));
     expect(billing.grandfathered, isTrue);
-    expect(billing.gating, isFalse,
-        reason: 'nothing is taken away from a reader who was here yesterday');
+    expect(
+      billing.gating,
+      isFalse,
+      reason: 'nothing is taken away from a reader who was here yesterday',
+    );
   });
 }

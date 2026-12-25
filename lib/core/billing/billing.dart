@@ -32,8 +32,9 @@ class BillingConfig {
   static const String _androidBuiltIn = 'goog_ERTjTKOleeJDWKmwZeeivULfALx';
   static const String _iosBuiltIn = 'appl_GhBqeVAsPHZayyZSxPcbEtYDvaR';
 
-  static const String androidKey =
-      _androidDefine == '' ? _androidBuiltIn : _androidDefine;
+  static const String androidKey = _androidDefine == ''
+      ? _androidBuiltIn
+      : _androidDefine;
   static const String iosKey = _iosDefine == '' ? _iosBuiltIn : _iosDefine;
 
   /// Entitlement identifier configured in RevenueCat.
@@ -174,7 +175,9 @@ class BillingNotifier extends Notifier<BillingState> {
         loading: false,
       );
     } catch (_) {
-      if (ref.mounted) state = state.copyWith(loading: false, error: 'offerings');
+      if (ref.mounted) {
+        state = state.copyWith(loading: false, error: 'offerings');
+      }
     }
   }
 
