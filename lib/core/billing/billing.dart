@@ -175,8 +175,9 @@ class BillingNotifier extends Notifier<BillingState> {
         loading: false,
       );
     } catch (_) {
-      if (ref.mounted)
+      if (ref.mounted) {
         state = state.copyWith(loading: false, error: 'offerings');
+      }
     }
   }
 
