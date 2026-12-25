@@ -75,7 +75,6 @@ Future<void> main() async {
 
     // ATT first (iOS): ask after the app is active, before the ads SDK.
     Future<void> requestAttThenConsent() async {
-
       ConsentInformation.instance.requestConsentInfoUpdate(
         ConsentRequestParameters(),
         () async {
