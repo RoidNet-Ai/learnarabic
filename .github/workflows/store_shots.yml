@@ -15,6 +15,22 @@ jobs:
         run: flutter test test/screenshot_test.dart --update-goldens
       - run: pip install --quiet pillow arabic-reshaper python-bidi
       - run: python3 tools/store/make_frames.py
+      # The rendered frames leave this job as an artifact as well as a branch.
+      # A branch is a claim about what the run produced; an artifact is the bytes
+      # themselves, and without it nobody can compare a run against what is
+      # committed - which is how a harness that renders solid blocks stayed
+      # invisible. `if: always()` because the frames that matter most are the
+      # ones a failing run produced.
+      - name: Upload the rendered frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-frames
+          path: |
+            test/screenshots
+            store/frames
+            fastlane/metadata/android
+          if-no-files-found: warn
       - name: Push framed screenshots to branch
         # A lane that renders nothing and exits 0 looks exactly like a lane that
         # worked: this job once "succeeded" with no artifact and no branch, and
