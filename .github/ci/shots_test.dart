@@ -473,6 +473,31 @@ Route<dynamic>? _routeOf(Element e) {
 // Copied from the walkers the iOS agent landed in eight repos rather than written again
 // here: a Navigator 1.0 app has no pages, this walker used to return null for it, null
 // reads as unmeasured, and two screens went unphotographed and were blamed on the app.
+/// Which screen the frame just taken is on: the current route, and the first
+/// real title drawn near the top of it.
+String screenMarker(WidgetTester t) {
+  final top = stackTop(t)?.top ?? '';
+  final route = top.replaceFirst(RegExp(r'#[^#]*$'), '');
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  final cutoff = size.height * 0.22;
+  final looksNumeric = RegExp(r'^[0-9:.,/ %+-]+$');
+  var title = '';
+  var bestY = double.infinity;
+  for (final e in find.byType(Text).evaluate().take(40)) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+    if (s.length < 4 || looksNumeric.hasMatch(s)) continue;
+    final ro = e.renderObject;
+    if (ro is! RenderBox || !ro.hasSize) continue;
+    final y = ro.localToGlobal(Offset.zero).dy;
+    if (y > cutoff || y >= bestY) continue;
+    bestY = y;
+    title = s.length > 48 ? s.substring(0, 48) : s;
+  }
+  if (title.isEmpty) return route;
+  return route.isEmpty ? title : '$route :: $title';
+}
+
 StackTop? stackTop(WidgetTester t) {
   final f = find.byType(Navigator);
   if (f.evaluate().isEmpty) return null;
@@ -600,8 +625,14 @@ void main() {
         capturedBytes.add(bytes);
         final p = '$dirPath/${(++n).toString().padLeft(2, '0')}.png';
         File(p).writeAsBytesSync(bytes);
-        // The guard reads this: which screen each file is.
-        File('$dirPath/manifest.txt').writeAsStringSync('$p $label#$n\n', mode: FileMode.append);
+        // The guard reads this: which screen each file is. The marker is the
+        // screen the walker is standing on, read from the tree at the moment the
+        // frame was taken - two ids on one screen cannot be told from two
+        // screens by their filenames alone.
+        final mk = screenMarker(t);
+        File('$dirPath/manifest.txt').writeAsStringSync(
+            '$p $label#$n${mk.isEmpty ? '' : ' marker=$mk'}\n',
+            mode: FileMode.append);
         debugPrint('SHOT $n $label');
         return true;
       }
