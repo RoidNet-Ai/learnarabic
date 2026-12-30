@@ -28,6 +28,8 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
     final billing = ref.watch(billingProvider);
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final isArabic = languageCode == 'ar';
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('settingsTitle'))),
       body: ListView(
@@ -204,10 +206,20 @@ class SettingsPage extends ConsumerWidget {
                   title: Text(context.tr('website')),
                   onTap: () => _openUrl(AppConfig.website),
                 ),
+                // Contact by market (owner rule, 2026-12-18): Arabic UI
+                // gets the WhatsApp button only; other languages get
+                // support email first, WhatsApp secondary. The number
+                // is never shown as text.
+                if (!isArabic)
+                  ListTile(
+                    leading: const Icon(Icons.mail_outline),
+                    title: Text(context.tr('contactEmail')),
+                    onTap: () => _openUrl(AppConfig.getSupportEmailUrl()),
+                  ),
                 ListTile(
                   leading: const Icon(Icons.chat_outlined),
                   title: Text(context.tr('contactWhatsapp')),
-                  onTap: () => _openUrl(AppConfig.whatsapp),
+                  onTap: () => _openUrl(AppConfig.getWhatsappUrl(languageCode)),
                 ),
                 ListTile(
                   leading: const Icon(Icons.delete_forever_outlined),

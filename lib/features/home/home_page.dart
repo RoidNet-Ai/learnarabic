@@ -77,15 +77,6 @@ class HomePage extends ConsumerWidget {
                       const SizedBox(height: 6),
                     ],
                   ],
-                  if (billing.gating)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: Text(
-                        context.tr('customAppPitch'),
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ),
                 ],
               ),
             ),

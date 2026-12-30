@@ -212,6 +212,7 @@ class Strings {
       'developedBy': 'Developed by RoidNet',
       'website': 'Website',
       'contactWhatsapp': 'Contact us on WhatsApp',
+      'contactEmail': 'Email support',
       // paywall
       'paywallTitle': 'Unlock all 60 lessons',
       'paywallLimitTitle': 'Free lessons finished',
@@ -239,8 +240,6 @@ class Strings {
       'proActive': 'Pro is active. Happy learning!',
       'proUpgrade': 'Upgrade to Pro',
       'sampleTag': 'Free',
-      'customAppPitch':
-          'Pro opens all 60 lessons and quizzes and removes all ads.',
       'plan_monthly': 'Monthly',
       'plan_yearly': 'Yearly',
       'plan_lifetime': 'Lifetime',
@@ -353,6 +352,7 @@ class Strings {
       'developedBy': 'تطوير RoidNet',
       'website': 'الموقع',
       'contactWhatsapp': 'تواصل معنا عبر واتساب',
+      'contactEmail': 'راسلنا بالبريد الإلكتروني',
       'paywallTitle': 'افتح الدروس الـ 60 كلها',
       'paywallLimitTitle': 'انتهت الدروس المجانية',
       'pwColFree': 'مجاني',
@@ -379,8 +379,6 @@ class Strings {
       'proActive': 'Pro مفعّل. تعلّمًا سعيدًا!',
       'proUpgrade': 'الترقية إلى Pro',
       'sampleTag': 'مجاني',
-      'customAppPitch':
-          'يفتح Pro الدروس الـ 60 كلها مع الاختبارات ويزيل كل الإعلانات.',
       'plan_monthly': 'شهري',
       'plan_yearly': 'سنوي',
       'plan_lifetime': 'مدى الحياة',
@@ -493,6 +491,7 @@ class Strings {
       'developedBy': 'RoidNet tarafından geliştirildi',
       'website': 'Web sitesi',
       'contactWhatsapp': 'WhatsApp\'tan bize ulaş',
+      'contactEmail': 'E-posta ile destek',
       'paywallTitle': '60 dersin tamamını aç',
       'paywallLimitTitle': 'Ücretsiz dersler bitti',
       'pwColFree': 'Ücretsiz',
@@ -520,8 +519,6 @@ class Strings {
       'proActive': 'Pro etkin. İyi çalışmalar!',
       'proUpgrade': 'Pro\'ya geç',
       'sampleTag': 'Ücretsiz',
-      'customAppPitch':
-          'Pro 60 dersin ve testlerin tamamını açar, tüm reklamları kaldırır.',
       'plan_monthly': 'Aylık',
       'plan_yearly': 'Yıllık',
       'plan_lifetime': 'Ömür boyu',

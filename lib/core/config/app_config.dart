@@ -9,6 +9,7 @@ class AppConfig {
   static const String packageName = 'com.roidnet.learnarabic';
   static const String packageSuffix = 'learnarabic';
   static const String appName = 'Learn Arabic';
+  static const String appNameAr = 'تعلم العربية';
   static const String storeTitle = 'Learn Arabic from Zero';
   static const String developerName = 'RoidNet';
 
@@ -46,8 +47,6 @@ class AppConfig {
   // Links (all external links carry UTM tracking).
   static const String website =
       'https://roidnet.com/?utm_source=$packageSuffix';
-  static const String whatsapp =
-      'https://wa.me/963933025098?utm_source=$packageSuffix';
   static const String playStoreUrl =
       'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
 
@@ -72,13 +71,23 @@ class AppConfig {
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String supportEmail = 'info@roidnet.com';
   static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
+
+  /// Contact by market (owner rule, 2026-12-18): the Arabic UI gets a
+  /// WhatsApp button with the development-services message; every other
+  /// UI language gets support email first and WhatsApp only as a
+  /// secondary app-support channel, never selling development services.
+  /// The number itself is never shown as text in the UI.
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
-    final waName = appName;
     final message = isArabic
-        ? 'السلام عليكم، أنا قادم من تطبيق ($waName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
-        : 'Hello, I am coming from ($waName) app and I want to inquire about custom app development services.';
+        ? 'السلام عليكم، أنا قادم من تطبيق ($appNameAr) وأرغب في الاستفسار عن خدمات تطوير التطبيقات المخصصة.'
+        : 'Hello, I need help with the ($appName) app.';
     return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
+  }
+
+  /// Support email link for the non-Arabic UI (primary contact there).
+  static String getSupportEmailUrl() {
+    final subject = Uri.encodeComponent('$appName support');
+    return 'mailto:$supportEmail?subject=$subject';
   }
 }
