@@ -46,17 +46,16 @@ class AdConfig {
 
   /// Dart-define names missing (empty) for this platform, in format order.
   static List<String> get missingDefineNames => <String>[
-        if (bannerUnitId.isEmpty)
-          _ios ? 'AD_BANNER_IOS' : 'AD_BANNER_ANDROID',
-        if (interstitialUnitId.isEmpty)
-          _ios ? 'ADMOB_INTERSTITIAL_IOS' : 'ADMOB_INTERSTITIAL_ANDROID',
-        if (appOpenUnitId.isEmpty)
-          _ios ? 'ADMOB_APPOPEN_IOS' : 'ADMOB_APPOPEN_ANDROID',
-        if (rewardedUnitId.isEmpty)
-          _ios ? 'ADMOB_REWARDED_IOS' : 'ADMOB_REWARDED_ANDROID',
-        if (nativeUnitId.isEmpty)
-          _ios ? 'ADMOB_NATIVE_IOS' : 'ADMOB_NATIVE_ANDROID',
-      ];
+    if (bannerUnitId.isEmpty) _ios ? 'AD_BANNER_IOS' : 'AD_BANNER_ANDROID',
+    if (interstitialUnitId.isEmpty)
+      _ios ? 'ADMOB_INTERSTITIAL_IOS' : 'ADMOB_INTERSTITIAL_ANDROID',
+    if (appOpenUnitId.isEmpty)
+      _ios ? 'ADMOB_APPOPEN_IOS' : 'ADMOB_APPOPEN_ANDROID',
+    if (rewardedUnitId.isEmpty)
+      _ios ? 'ADMOB_REWARDED_IOS' : 'ADMOB_REWARDED_ANDROID',
+    if (nativeUnitId.isEmpty)
+      _ios ? 'ADMOB_NATIVE_IOS' : 'ADMOB_NATIVE_ANDROID',
+  ];
 
   /// Logs every missing define once; safe in release (no crash).
   static void logMissingUnits() {
@@ -70,10 +69,10 @@ class AdConfig {
   }
 
   static String get bannerUnitId => _checked(
-        'banner',
-        _ios ? _prodBannerIos : _prodBannerAndroid,
-        _ios ? 'AD_BANNER_IOS' : 'AD_BANNER_ANDROID',
-      );
+    'banner',
+    _ios ? _prodBannerIos : _prodBannerAndroid,
+    _ios ? 'AD_BANNER_IOS' : 'AD_BANNER_ANDROID',
+  );
 
   static bool get hasBanner => bannerUnitId.isNotEmpty;
 
@@ -99,22 +98,22 @@ class AdConfig {
   );
 
   static String get interstitialUnitId => _checked(
-        'interstitial',
-        _ios ? _prodInterIos : _prodInterAndroid,
-        _ios ? 'ADMOB_INTERSTITIAL_IOS' : 'ADMOB_INTERSTITIAL_ANDROID',
-      );
+    'interstitial',
+    _ios ? _prodInterIos : _prodInterAndroid,
+    _ios ? 'ADMOB_INTERSTITIAL_IOS' : 'ADMOB_INTERSTITIAL_ANDROID',
+  );
 
   static String get appOpenUnitId => _checked(
-        'appOpen',
-        _ios ? _prodAppopenIos : _prodAppopenAndroid,
-        _ios ? 'ADMOB_APPOPEN_IOS' : 'ADMOB_APPOPEN_ANDROID',
-      );
+    'appOpen',
+    _ios ? _prodAppopenIos : _prodAppopenAndroid,
+    _ios ? 'ADMOB_APPOPEN_IOS' : 'ADMOB_APPOPEN_ANDROID',
+  );
 
   static String get rewardedUnitId => _checked(
-        'rewarded',
-        _ios ? _prodRewardedIos : _prodRewardedAndroid,
-        _ios ? 'ADMOB_REWARDED_IOS' : 'ADMOB_REWARDED_ANDROID',
-      );
+    'rewarded',
+    _ios ? _prodRewardedIos : _prodRewardedAndroid,
+    _ios ? 'ADMOB_REWARDED_IOS' : 'ADMOB_REWARDED_ANDROID',
+  );
 
   static bool get hasInterstitial => interstitialUnitId.isNotEmpty;
   static bool get hasAppOpen => appOpenUnitId.isNotEmpty;
@@ -130,10 +129,10 @@ class AdConfig {
   );
 
   static String get nativeUnitId => _checked(
-        'native',
-        _ios ? _prodNativeIos : _prodNativeAndroid,
-        _ios ? 'ADMOB_NATIVE_IOS' : 'ADMOB_NATIVE_ANDROID',
-      );
+    'native',
+    _ios ? _prodNativeIos : _prodNativeAndroid,
+    _ios ? 'ADMOB_NATIVE_IOS' : 'ADMOB_NATIVE_ANDROID',
+  );
 
   static bool get hasNative => nativeUnitId.isNotEmpty;
 

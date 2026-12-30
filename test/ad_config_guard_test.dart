@@ -30,13 +30,11 @@ void main() {
       expect(src, contains(name), reason: name);
     }
     expect(src, isNot(contains('3940256099942544')));
-    final banner =
-        File('lib/core/ads/banner_ad_bar.dart').readAsStringSync();
+    final banner = File('lib/core/ads/banner_ad_bar.dart').readAsStringSync();
     expect(banner, contains('AdConfig.hasBanner'));
   });
 
-  test('without defines, formats are off and missing names are reported',
-      () {
+  test('without defines, formats are off and missing names are reported', () {
     final isIos = defaultTargetPlatform == TargetPlatform.iOS;
     expect(AdConfig.bannerUnitId, isEmpty);
     expect(AdConfig.hasBanner, isFalse);
