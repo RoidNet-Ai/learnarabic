@@ -1,6 +1,8 @@
 name: Temp dart format (delete me)
 on:
   workflow_dispatch:
+  push:
+    branches: [fix/empty-ad-unit-guard]
 permissions:
   contents: write
 jobs:
